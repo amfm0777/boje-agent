@@ -19,8 +19,8 @@
 
 ## Estado
 
-- **Hito actual:** M0 — Esqueleto.
-- **Hecho:** estructura, config YAML validada, `/api/health`, 4 tests + Ruff + mypy en verde, web Next.js compila.
-- **Siguiente paso:** verificar `docker compose up --build` y que `/api/health` responde 200; crear repo en GitHub y commit de M0; empezar M1.
-- **Bloqueos / pendiente del usuario:** arrancar Docker Desktop; crear el repo en GitHub (no hay `.git` todavía).
-- **Última actualización:** 2026-12-11.
+- **Hito actual:** M1 — Ingesta puntual + extracción + anclas (sin empezar).
+- **Hecho:** M0 completo. Repo privado `amfm0777/boje-agent`; CI en verde (Ruff, mypy, 5 tests, build web, `docker compose up --wait` + `/api/health` 200). Corregido el worker (Typer colapsaba el subcomando y el contenedor salía con código 2).
+- **Siguiente paso:** M1 — descargar 2 PDFs de BOE y 2 de BOJA en `backend/tests/fixtures/`, inspeccionar maquetación y escribir `fetch`/`extract`/`segment` con anclas.
+- **Bloqueos / pendiente del usuario:** ninguno (Docker Desktop local sigue parado, pero la pila se valida en CI).
+- **Última actualización:** 2026-12-12.
