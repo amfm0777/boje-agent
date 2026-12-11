@@ -7,6 +7,11 @@ import typer
 app = typer.Typer(help="Herramientas de BOE·BOJA Claro.")
 
 
+@app.callback()
+def main() -> None:
+    """Herramientas de BOE·BOJA Claro."""
+
+
 @app.command()
 def worker() -> None:
     """Mantiene el contenedor worker disponible hasta implementar la cola en M6."""
