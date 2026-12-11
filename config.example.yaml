@@ -17,7 +17,7 @@ sources:
     schedule: "0 9 * * 1-6"
   - id: boja
     name: "Boletín Oficial de la Junta de Andalucía"
-    root: "https://www.juntadeandalucia.es/eboja/"
+    root: "https://www.juntadeandalucia.es/boja/"
     mode: root
     crawl:
       max_depth: 4
@@ -39,6 +39,10 @@ crawler:
   timeout_s: 30
   max_pdf_mb: 50
   retries: 3
+
+# ---------- Almacenamiento local (PDF originales y documentos procesados) ----------
+storage:
+  path: "./data/store"
 
 llm:
   provider: anthropic

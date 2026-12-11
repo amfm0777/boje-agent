@@ -88,9 +88,14 @@ class SummaryConfig(StrictModel):
     )
 
 
+class StorageConfig(StrictModel):
+    path: Path = Path("data/store")
+
+
 class AppConfig(StrictModel):
     sources: list[SourceConfig] = Field(min_length=1)
     crawler: CrawlerConfig = Field(default_factory=CrawlerConfig)
+    storage: StorageConfig = Field(default_factory=StorageConfig)
     llm: LlmConfig = Field(default_factory=LlmConfig)
     embeddings: EmbeddingsConfig = Field(default_factory=EmbeddingsConfig)
     summary: SummaryConfig = Field(default_factory=SummaryConfig)

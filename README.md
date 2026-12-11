@@ -70,7 +70,7 @@ sources:
     mode: root                              # root | urls | api
     api:                                    # opcional: si existe API de datos abiertos, se prefiere a rastrear
       enabled: true
-      sumario_url: "https://www.boe.es/datosabiertos/api/boe/sumario/{yyyymmdd}"   # VERIFICAR
+      sumario_url: "https://www.boe.es/datosabiertos/api/boe/sumario/{yyyymmdd}"   # verificado (Accept: application/json)
     crawl:
       max_depth: 3
       allow_patterns: ["^https://www\\.boe\\.es/boe/dias/.*\\.pdf$"]
@@ -80,7 +80,7 @@ sources:
 
   - id: boja
     name: "Boletín Oficial de la Junta de Andalucía"
-    root: "https://www.juntadeandalucia.es/eboja/"   # VERIFICAR estructura real
+    root: "https://www.juntadeandalucia.es/boja/"    # índices /boja/AAAA/NNN/ y /boja/AAAAMMDD.html
     mode: root
     crawl:
       max_depth: 4
@@ -141,6 +141,7 @@ boeclaro crawl --source boja --since 2026-12-01
 # Modo URLs puntuales (desde config o línea de comandos)
 boeclaro ingest --source puntuales
 boeclaro ingest --url https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-XXXXX.pdf
+boeclaro ingest --file ./descargas/BOJA26-238-00014.pdf   # PDF local
 
 # Reprocesar un documento (p. ej. tras cambiar el prompt)
 boeclaro reprocess --doc BOE-A-2026-XXXXX --only summarize
@@ -151,6 +152,12 @@ boeclaro scheduler
 ```
 
 En ambos modos se aplica la misma tubería; solo cambia el paso `discover`.
+
+**Fuentes comprobadas (2026-12-12):**
+- BOE: la API de sumario diario devuelve JSON con `identificador`, `titulo` y `url_pdf` de cada disposición. Los PDF están en `/boe/dias/AAAA/MM/DD/pdfs/`, que `robots.txt` permite.
+- BOJA: `/boja/AAAA/` lista los días (`/boja/AAAAMMDD.html`), cada día enlaza al boletín `/boja/AAAA/NNN/` y este a los PDF (`BOJAAA-NNN-NNNNN-…pdf`). También hay feeds por sección en `/boja/distribucion/s*.xml`.
+
+**Estado de M1:** hasta M4 la ingesta guarda en un almacén local (`storage.path`): el PDF original por SHA-256, `documents/<id>.json` con los párrafos y sus anclas, e `index.json` para deduplicar por hash y reutilizar `ETag`/`Last-Modified`.
 
 ### 4.2 Tubería por documento
 

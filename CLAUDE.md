@@ -19,8 +19,9 @@
 
 ## Estado
 
-- **Hito actual:** M1 — Ingesta puntual + extracción + anclas (sin empezar).
-- **Hecho:** M0 completo. Repo privado `amfm0777/boje-agent`; CI en verde (Ruff, mypy, 5 tests, build web, `docker compose up --wait` + `/api/health` 200). Corregido el worker (Typer colapsaba el subcomando y el contenedor salía con código 2).
-- **Siguiente paso:** M1 — descargar 2 PDFs de BOE y 2 de BOJA en `backend/tests/fixtures/`, inspeccionar maquetación y escribir `fetch`/`extract`/`segment` con anclas.
-- **Bloqueos / pendiente del usuario:** ninguno (Docker Desktop local sigue parado, pero la pila se valida en CI).
+- **Hito actual:** M1 — Ingesta puntual + extracción + anclas (hecho; pendiente de CI verde).
+- **Hecho:** M0 completo (CI verde con `docker compose up` + `/api/health`). M1: 5 PDFs reales en `backend/tests/fixtures/` (3 BOE, 2 BOJA); `agent/fetch.py` (robots.txt, rate limit, reintentos, ETag, límite de tamaño), `extract.py` (PyMuPDF, cabeceras/pies por repetición + fórmulas fijas, tablas con filetes como párrafo, OCR opcional con ocrmypdf), `segment.py` (párrafos por sangría/línea corta/salto/patrones jurídicos, anclas `{doc}#p{pág}-{orden}`, `heading_path`, `boxes`), `storage.py` (almacén local provisional) y `boeclaro ingest --url/--file/--source`. 49 tests, Ruff y mypy en verde. Web exportada en estático y `publish.ps1` para publicar (como webAmparo).
+- **Decisiones:** la persistencia en Postgres + Alembic se aplaza a M4; en M1 se guarda en `storage.path` (JSON + PDF por SHA-256). Fuentes comprobadas: API de sumario del BOE OK; BOJA en `/boja/AAAA/NNN/` (no `/eboja/`).
+- **Siguiente paso:** M2 — capa `llm/` (Anthropic y OpenAI-compatible), prompt §4.4 versionado, `verify.py` con rapidfuzz.
+- **Bloqueos / pendiente del usuario:** conectar el repo en Cloudflare Pages (root `web`, build `npm run build`, salida `out`, `NODE_VERSION=22`). Decidir dónde se aloja la API (Cloudflare solo sirve la web estática).
 - **Última actualización:** 2026-12-12.
