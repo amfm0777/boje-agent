@@ -334,6 +334,24 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
+### Publicar
+
+```powershell
+.\publish.ps1 -CommitMessage "Describe el cambio"
+```
+
+El script trae los cambios remotos, pasa Ruff, mypy, los tests (sin `llm`) y el
+build de la web, se niega a subir `.env` u otros secretos, hace commit y push a
+`main`. Cloudflare Pages despliega la web estática al detectar el push:
+
+- Root directory: `web`
+- Build command: `npm run build`
+- Build output directory: `out`
+- Variable de entorno: `NODE_VERSION=22`
+
+La web es una exportación estática de Next.js; la API (FastAPI + Postgres +
+worker) necesita un servidor propio y se configurará con `NEXT_PUBLIC_API_URL`.
+
 ---
 
 ## Instrucciones para Claude Code
