@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---------- Python (cada carpeta con pyproject.toml) ----------
+      - uses: actions/setup-python@v5
+        if: hashFiles('**/pyproject.toml') != ''
+        with:
+          python-version: '3.12'
+      - name: Python - lint, tipos y tests
+        if: hashFiles('**/pyproject.toml') != ''
+        run: |
+          set -e
+          for f in $(git ls-files '*pyproject.toml'); do
+            d=$(dirname "$f"); echo "== $d =="
+            (cd "$d"
+              pip install -e ".[dev]" || pip install -e .
+              if python -m ruff --version >/dev/null 2>&1; then python -m ruff check .; fi
+              if python -m mypy --version >/dev/null 2>&1; then python -m mypy .; fi
+              if ls tests >/dev/null 2>&1; then python -m pytest -q -m "not llm"; fi)
+          done
+
+      # ---------- Node (cada carpeta con package.json) ----------
+      - uses: actions/setup-node@v4
+        if: hashFiles('**/package.json') != ''
+        with:
+          node-version: '22'
+      - name: Node - build y tests
+        if: hashFiles('**/package.json') != ''
+        run: |
+          set -e
+          for f in $(git ls-files '*package.json'); do
+            d=$(dirname "$f"); echo "== $d =="
+            (cd "$d"
+              if [ -f package-lock.json ]; then npm ci; else npm install; fi
+              npm run lint --if-present
+              npm run build --if-present
+              npm test --if-present)
+          done
+
+      # ---------- Docker Compose: arranca la pila y espera a los healthchecks ----------
+      - name: Docker Compose - arranque
+        if: hashFiles('docker-compose.yml', 'compose.yml', 'compose.yaml') != ''
+        run: |
+          [ -f .env.example ] && [ ! -f .env ] && cp .env.example .env
+          docker compose up -d --build --wait --wait-timeout 300
+          docker compose ps
+          # Health check opcional: pon la URL en .github/healthcheck-url (p. ej. http://localhost:8000/api/health)
+          if [ -f .github/healthcheck-url ]; then curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$(cat .github/healthcheck-url)"; fi
+      - name: Docker Compose - logs si falla
+        if: failure() && hashFiles('docker-compose.yml', 'compose.yml', 'compose.yaml') != ''
+        run: docker compose logs --no-color | tail -n 300

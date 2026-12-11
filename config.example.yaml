@@ -1,0 +1,65 @@
+sources:
+  - id: boe
+    name: "Boletín Oficial del Estado"
+    root: "https://www.boe.es/"
+    mode: root
+    api:
+      enabled: true
+      sumario_url: "https://www.boe.es/datosabiertos/api/boe/sumario/{yyyymmdd}"
+    crawl:
+      max_depth: 3
+      allow_patterns:
+        - "^https://www\\.boe\\.es/boe/dias/.*\\.pdf$"
+      deny_patterns:
+        - "/buscar/"
+        - "\\?.*print"
+      same_domain_only: true
+    schedule: "0 9 * * 1-6"
+  - id: boja
+    name: "Boletín Oficial de la Junta de Andalucía"
+    root: "https://www.juntadeandalucia.es/eboja/"
+    mode: root
+    crawl:
+      max_depth: 4
+      allow_patterns:
+        - "\\.pdf$"
+      same_domain_only: true
+    schedule: "0 10 * * 1-5"
+  - id: puntuales
+    name: "URLs concretas"
+    mode: urls
+    urls:
+      - "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-XXXXX.pdf"
+      - "https://www.juntadeandalucia.es/eboja/2026/XXX/BOJA26-XXX-XXXXX.pdf"
+
+crawler:
+  user_agent: "BOEBOJAClaro/0.1 (+contacto@tudominio.es)"
+  respect_robots_txt: true
+  rate_limit_rps: 1
+  timeout_s: 30
+  max_pdf_mb: 50
+  retries: 3
+
+llm:
+  provider: anthropic
+  model: "claude-sonnet-5-5"
+  base_url: null
+  api_key_env: "ANTHROPIC_API_KEY"
+  max_input_tokens: 150000
+  temperature: 0.2
+
+embeddings:
+  provider: local
+  model: "intfloat/multilingual-e5-base"
+  dim: 768
+
+summary:
+  reading_level: calle
+  max_points: 8
+  include_fields:
+    - que_es
+    - a_quien_afecta
+    - que_cambia
+    - plazos
+    - cuantias
+    - entrada_en_vigor

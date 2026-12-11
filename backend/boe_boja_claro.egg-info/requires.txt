@@ -1,0 +1,12 @@
+fastapi<1,>=0.115
+pydantic<3,>=2.9
+PyYAML<7,>=6
+typer<1,>=0.12
+uvicorn[standard]<1,>=0.30
+
+[dev]
+httpx2<3,>=2
+mypy<2,>=1.11
+pytest<9,>=8.3
+ruff<1,>=0.6
+types-PyYAML<7,>=6

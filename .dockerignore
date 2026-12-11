@@ -1,0 +1,11 @@
+.git
+.env
+config.yaml
+**/__pycache__
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+backend/.coverage
+web/.next
+web/node_modules

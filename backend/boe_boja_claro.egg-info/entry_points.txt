@@ -1,0 +1,2 @@
+[console_scripts]
+boeclaro = boeclaro.cli:app
