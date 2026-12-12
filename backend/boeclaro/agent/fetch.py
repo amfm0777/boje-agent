@@ -25,6 +25,13 @@ class FetchError(Exception):
 
 
 @dataclass(frozen=True)
+class FetchedPage:
+    url: str
+    text: str
+    content_type: str
+
+
+@dataclass(frozen=True)
 class FetchedPdf:
     url: str
     content: bytes
@@ -117,13 +124,22 @@ class Fetcher:
         if last_modified:
             headers["If-Modified-Since"] = last_modified
 
+        return self._with_retries(url, lambda: self._download(url, headers))
+
+    def fetch_page(self, url: str, accept: str = "text/html") -> FetchedPage | None:
+        """Descarga una página HTML o JSON. Devuelve ``None`` si responde 404."""
+        if not self.allowed(url):
+            raise FetchError(f"robots.txt no permite descargar {url}")
+        return self._with_retries(url, lambda: self._get_page(url, accept))
+
+    def _with_retries[T](self, url: str, attempt_once: Callable[[], T | int]) -> T:
         last_error = ""
         for attempt in range(self.config.retries + 1):
             if attempt:
                 self._sleep(2.0**attempt)
             self._throttle(url)
             try:
-                result = self._download(url, headers)
+                result = attempt_once()
             except httpx.TransportError as exc:
                 last_error = str(exc)
                 continue
@@ -133,6 +149,22 @@ class Fetcher:
             return result
         raise FetchError(
             f"No se pudo descargar {url} tras {self.config.retries + 1} intentos: {last_error}"
+        )
+
+    def _get_page(self, url: str, accept: str) -> FetchedPage | None | int:
+        response = self.client.get(url, headers={"Accept": accept})
+        if response.status_code == 404:
+            return None
+        if response.status_code in RETRY_STATUS:
+            return response.status_code
+        if response.status_code != 200:
+            raise FetchError(f"{url} respondió HTTP {response.status_code}")
+        if len(response.content) > self.config.max_pdf_mb * 1024 * 1024:
+            raise FetchError(f"{url} supera max_pdf_mb ({self.config.max_pdf_mb} MB)")
+        return FetchedPage(
+            url=str(response.url),
+            text=response.text,
+            content_type=response.headers.get("Content-Type", ""),
         )
 
     def _download(self, url: str, headers: dict[str, str]) -> FetchedPdf | None | int:

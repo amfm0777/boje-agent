@@ -34,6 +34,8 @@ class SourceConfig(StrictModel):
     urls: list[HttpUrl] = Field(default_factory=list)
     api: ApiSourceConfig | None = None
     crawl: CrawlConfig = Field(default_factory=CrawlConfig)
+    # Cómo se descubren los PDF en modo root/api: None = sumario si api.enabled, si no rastreo.
+    discovery: Literal["boe_api", "boja", "crawl"] | None = None
     schedule: str | None = None
 
     @model_validator(mode="after")
@@ -46,7 +48,21 @@ class SourceConfig(StrictModel):
             self.api is None or not self.api.enabled or self.api.sumario_url is None
         ):
             raise ValueError("mode 'api' requiere api.enabled y api.sumario_url")
+        if self.discovery == "boe_api" and (self.api is None or self.api.sumario_url is None):
+            raise ValueError("discovery 'boe_api' requiere api.sumario_url")
+        if self.discovery in ("boja", "crawl") and self.root is None:
+            raise ValueError(f"discovery '{self.discovery}' requiere root")
         return self
+
+    @property
+    def discovery_strategy(self) -> Literal["boe_api", "boja", "crawl", "urls"]:
+        if self.mode == "urls":
+            return "urls"
+        if self.discovery is not None:
+            return self.discovery
+        if self.api is not None and self.api.enabled and self.api.sumario_url:
+            return "boe_api"
+        return "crawl"
 
 
 class CrawlerConfig(StrictModel):

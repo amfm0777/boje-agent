@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DonateButton from "../components/DonateButton";
 import "./globals.css";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
           <Link href="/" className="brand">
             BOE·BOJA Claro
           </Link>
+          <DonateButton />
         </header>
         <div id="contenido">{children}</div>
         <footer className="disclaimer" role="note">

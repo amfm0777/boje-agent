@@ -135,8 +135,9 @@ Variables de entorno (`.env`): `DATABASE_URL`, `ANTHROPIC_API_KEY` u `OPENAI_API
 
 ```bash
 # Modo root: rastrea a partir de la raíz configurada
-boeclaro crawl --source boe
-boeclaro crawl --source boja --since 2026-12-01
+boeclaro crawl --source boe                          # sumario de hoy
+boeclaro crawl --source boe --date 2026-12-11 --dry-run   # solo listar
+boeclaro crawl --source boja --since 2026-12-01 --limit 20
 
 # Modo URLs puntuales (desde config o línea de comandos)
 boeclaro ingest --source puntuales
@@ -160,6 +161,8 @@ En ambos modos se aplica la misma tubería; solo cambia el paso `discover`.
 **Fuentes comprobadas (2026-12-12):**
 - BOE: la API de sumario diario devuelve JSON con `identificador`, `titulo` y `url_pdf` de cada disposición. Los PDF están en `/boe/dias/AAAA/MM/DD/pdfs/`, que `robots.txt` permite.
 - BOJA: `/boja/AAAA/` lista los días (`/boja/AAAAMMDD.html`), cada día enlaza al boletín `/boja/AAAA/NNN/` y este a los PDF (`BOJAAA-NNN-NNNNN-…pdf`). También hay feeds por sección en `/boja/distribucion/s*.xml`.
+
+**Estado de M3:** `boeclaro crawl` elige la estrategia con `discovery` (o la deduce): `boe_api` lee el sumario JSON del día (210 PDF el 11-12-2026); `boja` va de la página del día al índice del boletín y sus secciones, y se queda con las disposiciones (descarta el PDF del sumario; 110 PDF el 10-12-2026 con 139 peticiones); `crawl` es el BFS genérico. Los PDF cuya URL ya está en el almacén no se vuelven a pedir. La frontera se guarda en `storage.path/crawl/` tras cada página: si el proceso se corta (o se alcanza `--limit` / `--max-pages`), la siguiente ejecución continúa; `--fresh` la descarta.
 
 **Estado de M1:** hasta M4 la ingesta guarda en un almacén local (`storage.path`): el PDF original por SHA-256, `documents/<id>.json` con los párrafos y sus anclas, e `index.json` para deduplicar por hash y reutilizar `ETag`/`Last-Modified`.
 
@@ -370,6 +373,7 @@ build de la web, se niega a subir `.env` u otros secretos, hace commit y push a
 - Build command: `npm run build`
 - Build output directory: `out`
 - Variable de entorno: `NODE_VERSION=22`
+- Botón de donación: `NEXT_PUBLIC_PAYPAL_DONATE_URL` con el enlace de PayPal (`https://www.paypal.com/donate/?hosted_button_id=…` o `https://paypal.me/usuario`). Sin esa variable el botón no aparece.
 
 La web es una exportación estática de Next.js; la API (FastAPI + Postgres +
 worker) necesita un servidor propio y se configurará con `NEXT_PUBLIC_API_URL`.

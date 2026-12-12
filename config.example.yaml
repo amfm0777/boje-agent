@@ -19,10 +19,14 @@ sources:
     name: "Boletín Oficial de la Junta de Andalucía"
     root: "https://www.juntadeandalucia.es/boja/"
     mode: root
+    discovery: boja            # página del día → índice del boletín → PDF (verificado)
     crawl:
-      max_depth: 4
+      max_depth: 2             # índice del boletín → secciones → PDF
       allow_patterns:
-        - "\\.pdf$"
+        - "^https://www\\.juntadeandalucia\\.es/boja/\\d{4}/\\d+/.*\\.pdf$"
+      deny_patterns:
+        - "/boja/buscador/"
+        - "-verificacion$"     # enlaces de verificación sin contenido (404)
       same_domain_only: true
     schedule: "0 10 * * 1-5"
   - id: puntuales

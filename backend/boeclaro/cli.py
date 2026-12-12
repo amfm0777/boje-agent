@@ -3,16 +3,23 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterator
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from threading import Event
 from typing import Annotated
 
 import typer
 
+from boeclaro.agent.discover import Discovered
+from boeclaro.agent.discover.boe_api import discover_boe
+from boeclaro.agent.discover.boja import discover_boja
+from boeclaro.agent.discover.root_crawler import DEFAULT_MAX_PAGES, FrontierStore, RootCrawler
+from boeclaro.agent.discover.url_list import discover_urls
 from boeclaro.agent.fetch import Fetcher, FetchError
 from boeclaro.agent.ingest import IngestResult, ingest_file, ingest_url
 from boeclaro.agent.summarize import PROMPT_VERSION, SummarizeError, Summarizer
-from boeclaro.config import AppConfig, load_config
+from boeclaro.config import AppConfig, SourceConfig, load_config
 from boeclaro.llm.base import LlmClient, LlmError, make_client
 from boeclaro.storage import LocalStore
 
@@ -28,6 +35,7 @@ ConfigOption = Annotated[
 def main() -> None:
     """Herramientas de BOE·BOJA Claro."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def _report(origin: str, result: IngestResult) -> None:
@@ -70,6 +78,106 @@ def ingest(
             except FetchError as exc:
                 failures += 1
                 typer.echo(f"Error: {exc}", err=True)
+    if failures:
+        raise typer.Exit(code=1)
+
+
+def _days(day: date | None, since: date | None) -> list[date]:
+    today = date.today()
+    if since is not None:
+        if since > today:
+            raise typer.BadParameter("--since no puede ser una fecha futura", param_hint="--since")
+        return [since + timedelta(days=n) for n in range((today - since).days + 1)]
+    return [day or today]
+
+
+def _discover(
+    source: SourceConfig,
+    fetcher: Fetcher,
+    frontiers: FrontierStore,
+    days: list[date],
+    *,
+    fresh: bool,
+    max_pages: int,
+) -> Iterator[Discovered]:
+    strategy = source.discovery_strategy
+    if strategy == "urls":
+        yield from discover_urls(source)
+    elif strategy == "crawl":
+        assert source.root is not None  # validado al cargar la configuración
+        crawler = RootCrawler(fetcher, source.crawl, source.id, frontiers, max_pages=max_pages)
+        yield from crawler.run([str(source.root)], key=source.id, fresh=fresh)
+    else:
+        for day in days:
+            if strategy == "boe_api":
+                yield from discover_boe(fetcher, source, day)
+            else:
+                yield from discover_boja(fetcher, source, day, frontiers, fresh=fresh)
+
+
+@app.command()
+def crawl(
+    source: Annotated[str, typer.Option(help="Id de la fuente del YAML.")],
+    day: Annotated[
+        datetime | None,
+        typer.Option("--date", formats=["%Y-%m-%d"], help="Día del boletín (por defecto, hoy)."),
+    ] = None,
+    since: Annotated[
+        datetime | None,
+        typer.Option(formats=["%Y-%m-%d"], help="Desde este día hasta hoy, ambos incluidos."),
+    ] = None,
+    limit: Annotated[
+        int | None, typer.Option(min=1, help="Máximo de PDF nuevos a procesar.")
+    ] = None,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Solo lista lo descubierto; no descarga PDF.")
+    ] = False,
+    fresh: Annotated[
+        bool, typer.Option(help="Descarta la frontera guardada y empieza de cero.")
+    ] = False,
+    max_pages: Annotated[
+        int, typer.Option(min=1, help="Páginas HTML como máximo por rastreo.")
+    ] = DEFAULT_MAX_PAGES,
+    config: ConfigOption = None,
+) -> None:
+    """Descubre PDF (sumario del BOE, boletín del BOJA o rastreo) e ingiere los nuevos."""
+    cfg = load_config(config)
+    matches = [s for s in cfg.sources if s.id == source]
+    if not matches:
+        raise typer.BadParameter(f"No existe la fuente '{source}'", param_hint="--source")
+    days = _days(day.date() if day else None, since.date() if since else None)
+    store = LocalStore(cfg.storage.path)
+    frontiers = FrontierStore(cfg.storage.path)
+
+    found = known = failures = 0
+    with Fetcher(cfg.crawler) as fetcher:
+        discovered = _discover(
+            matches[0], fetcher, frontiers, days, fresh=fresh, max_pages=max_pages
+        )
+        try:
+            for item in discovered:
+                if not dry_run and store.find_by_url(item.url) is not None:
+                    known += 1  # los PDF oficiales no cambian: no se vuelven a pedir
+                    continue
+                if limit is not None and found >= limit:
+                    break
+                found += 1
+                if dry_run:
+                    label = f"{item.identifier}: " if item.identifier else ""
+                    typer.echo(f"{label}{item.url}")
+                    continue
+                try:
+                    _report(item.url, ingest_url(store, fetcher, item.url, item.source_id))
+                except FetchError as exc:
+                    failures += 1
+                    typer.echo(f"Error: {exc}", err=True)
+        except FetchError as exc:
+            failures += 1
+            typer.echo(f"Error en el descubrimiento: {exc}", err=True)
+    if dry_run:
+        typer.echo(f"{source}: {found} PDF descubiertos")
+    else:
+        typer.echo(f"{source}: {found - failures} PDF nuevos, {known} ya conocidos")
     if failures:
         raise typer.Exit(code=1)
 

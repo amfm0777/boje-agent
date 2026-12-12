@@ -44,6 +44,10 @@ a {
 }
 
 .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--line);
   background: #fff;
@@ -53,6 +57,31 @@ a {
   color: var(--green);
   text-decoration: none;
   font-size: 1.1rem;
+}
+
+.donate {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: #ffc439;
+  color: #111;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.donate:hover {
+  background: #f2b62f;
+}
+.donate:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .disclaimer {

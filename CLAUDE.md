@@ -19,9 +19,10 @@
 
 ## Estado
 
-- **Hito actual:** M2 — Resumen con citas verificadas (código y tests hechos; falta el test real con LLM).
+- **Hito actual:** M3 — Modo root (rastreo): hecho. M2 sigue a falta del test real con LLM.
 - **Hecho:** M0 y M1 completos (CI verde). M2: `llm/` (Anthropic con salida estructurada + `fallbacks="default"`, y OpenAI-compatible), `agent/summarize.py` (prompt §4.4 `resumen-v1`, reintento con el error de validación, map-reduce por secciones), `agent/verify.py` (rapidfuzz ≥ 85), resúmenes en `summaries/<id>.json`, `boeclaro summarize --doc/--all/--force`. 64 tests + Ruff + mypy en verde. Scripts: `commit.ps1` (commit + push) y `publish.ps1` (checks + `commit.ps1`).
+- **M3 y web:** `agent/discover/` (`boe_api.py` sumario JSON, `boja.py` día → boletín → secciones, `root_crawler.py` BFS con frontera reanudable en `storage.path/crawl/`, `url_list.py`) y `boeclaro crawl --source/--date/--since/--limit/--dry-run/--fresh`; probado en real (BOE 210 PDF, BOJA 110). Vista previa web (portada + ficha con resaltado por párrafo, `boeclaro export-web`). Botón de donación PayPal configurable con `NEXT_PUBLIC_PAYPAL_DONATE_URL`. 85 tests en verde.
 - **Decisiones:** Postgres + Alembic en M4; hasta entonces, almacén local en `storage.path`. En Windows usar `backend/.venv` (el Python de la Store falla con rutas largas al instalar `anthropic`). Con Claude no se envía `temperature`.
-- **Siguiente paso:** ejecutar el test real (`BOECLARO_LLM_TESTS=1 pytest -m llm` con credenciales) y revisar la calidad de un resumen; luego M3 — crawler (robots, rate limit, frontier persistente), `discover/boe_api.py` con el sumario JSON y `discover/boja.py` con `/boja/AAAA/NNN/`.
-- **Bloqueos / pendiente del usuario:** credenciales de Anthropic (`ant auth login` o `ANTHROPIC_API_KEY` en `.env`) para el test real. Conectar Cloudflare Pages (root `web`, build `npm run build`, salida `out`, `NODE_VERSION=22`). Decidir dónde se aloja la API.
+- **Siguiente paso:** test real con LLM (`BOECLARO_LLM_TESTS=1 pytest -m llm`) y revisar un resumen; luego M4 — Postgres + Alembic, tsvector `spanish`, embeddings y `/api/search`.
+- **Bloqueos / pendiente del usuario:** credenciales de Anthropic (`ant auth login` o `ANTHROPIC_API_KEY` en `.env`). Enlace de PayPal para el botón de donación (`NEXT_PUBLIC_PAYPAL_DONATE_URL` en Cloudflare Pages). Conectar Cloudflare Pages (root `web`, build `npm run build`, salida `out`, `NODE_VERSION=22`). Decidir dónde se aloja la API.
 - **Última actualización:** 2026-12-12.
