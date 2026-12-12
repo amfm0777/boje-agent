@@ -134,6 +134,40 @@ h2 {
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   margin: 0 0 0.5rem;
 }
+.search {
+  margin: 1rem 0 1.5rem;
+}
+.search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.search input,
+.search select {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.search input {
+  flex: 1 1 18rem;
+}
+.search input:focus-visible,
+.search select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 1px;
+}
+.search .muted {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
 .cards {
   display: grid;
   gap: 1rem;
