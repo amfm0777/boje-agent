@@ -56,3 +56,22 @@ Ninguna encaja perfecta: casi todas piden ser autónomo o empresa. Verificar pla
 
 Idea: usar el propio proyecto para vigilar convocatorias:
 `boeclaro crawl --source boe --since 2026-12-01 --match subvencion --match tecnolog --dry-run --config config.yaml`
+
+## Tarea mensual de ayudas (Claude, en la nube)
+
+- **Qué hace:** el día 1 de cada mes a las 9:00 (hora de Madrid) un agente de Claude busca ayudas, verifica los
+  plazos en fuentes oficiales, actualiza la tabla de arriba y hace commit y push. Si encuentra una convocatoria
+  nueva o con plazo en los próximos 45 días, envía un correo a tu Gmail (solo envía; no lee otros correos).
+- **Ver o editar:** https://claude.ai/code/routines/trig_01H2zg4dfpScsCuSunJCBBu7
+- **Primera ejecución:** 1 de enero de 2027.
+
+### Cómo borrar la tarea
+
+Claude no tiene ninguna API para borrar tareas: solo se borran desde la web con tu sesión iniciada.
+
+1. Haz doble clic en `BORRAR_TAREA_CLAUDE_CHECK_SUBVENCIONES.cmd` (raíz del repo): abre la página de la tarea.
+   - O entra a mano en https://claude.ai/code/routines y abre «Revisión mensual de ayudas — BOE·BOJA Claro».
+2. Abre el menú (⋯) o «Settings» de la tarea.
+3. Pulsa **Delete** (Eliminar) y confirma.
+4. Para solo pausarla, desactiva el interruptor **Enabled**. También puedes pedírselo a Claude Code
+   («desactiva la tarea de ayudas»): desactivarla sí se puede hacer desde aquí.
