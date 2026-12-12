@@ -12,9 +12,15 @@ INDENT_PT = 6.0  # sangría mínima que marca inicio de párrafo
 GAP_RATIO = 0.6  # salto vertical, en alturas de línea, que separa párrafos
 SHORT_LINE_RATIO = 0.12  # una línea que acaba antes de este margen derecho es "corta"
 
-_ORDINALS = (
+_UNITS = (
     "primer[oa]|segund[oa]|tercer[oa]|cuart[oa]|quint[oa]|sext[oa]|s[ée]ptim[oa]|"
-    "octav[oa]|noven[oa]|d[ée]cim[oa]|und[ée]cim[oa]|duod[ée]cim[oa]|[úu]nic[oa]"
+    "octav[oa]|noven[oa]"
+)
+# Los compuestos van primero para que "Decimotercera." no se quede en "Décimo".
+_ORDINALS = (
+    rf"d[ée]cimo(?:{_UNITS})|decimoctav[oa]|"
+    rf"(?:vig|trig)[ée]sim[oa](?: (?:{_UNITS}))?|"
+    rf"{_UNITS}|d[ée]cim[oa]|und[ée]cim[oa]|duod[ée]cim[oa]|[úu]nic[oa]"
 )
 # Patrones jurídicos que abren párrafo. El grupo "label" da la etiqueta del encabezado.
 _HEADINGS: list[tuple[int, re.Pattern[str]]] = [

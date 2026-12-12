@@ -332,3 +332,52 @@ def test_resumen_real_de_una_fixture() -> None:
 
     assert summary.points
     assert sum(p.verified for p in summary.points) >= len(summary.points) / 2
+
+
+def test_cli_import_summary_verifica_y_guarda(tmp_path: Path) -> None:
+    from boeclaro.agent.ingest import ingest_file
+
+    store_dir = tmp_path / "store"
+    store = LocalStore(store_dir)
+    doc_id = ingest_file(store, FIXTURES / "BOE-A-2026-26040.pdf").doc_id
+    document = store.get(doc_id)
+    assert document is not None
+    para = next(p for p in document.paragraphs if len(p.text.split()) > 8)
+    quote = " ".join(para.text.split()[:8])
+    resumen = {
+        "titulo_llano": "Prueba",
+        "en_una_frase": "Prueba de importación.",
+        "tipo": "nombramiento",
+        "a_quien_afecta": ["nadie"],
+        "puntos": [
+            {"texto": "Bien citado", "citas": [{"ancla": para.anchor, "quote": quote}]},
+            {"texto": "Inventado", "citas": [{"ancla": f"{doc_id}#p9-9", "quote": "no existe"}]},
+        ],
+        "plazos": [],
+        "cuantias": [],
+        "entrada_en_vigor": None,
+    }
+    file = tmp_path / "resumen.json"
+    file.write_text(json.dumps(resumen), encoding="utf-8")
+    config = tmp_path / "config.yaml"
+    config.write_text(
+        json.dumps(
+            {
+                "sources": [
+                    {"id": "x", "name": "X", "mode": "urls", "urls": ["https://x.es/a.pdf"]}
+                ],
+                "storage": {"path": str(store_dir)},
+            }
+        ),
+        encoding="utf-8",
+    )
+    args = ["import-summary", "--doc", doc_id, "--file", str(file), "--config", str(config)]
+    result = CliRunner().invoke(cli.app, args)
+    assert result.exit_code == 0, result.output
+    assert "1/2 puntos verificados" in result.output
+    saved = store.get_summary(doc_id)
+    assert saved is not None and saved.model.startswith("manual")
+    assert [p.verified for p in saved.points] == [True, False]
+    again = CliRunner().invoke(cli.app, ["reprocess", "--doc", doc_id, "--config", str(config)])
+    assert again.exit_code == 0, again.output
+    assert "resumen reverificado: 1/2 puntos" in again.output

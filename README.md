@@ -149,7 +149,13 @@ boeclaro ingest --file ./descargas/BOJA26-238-00014.pdf   # PDF local
 boeclaro summarize --doc BOE-A-2026-XXXXX
 boeclaro summarize --all
 
-boeclaro reprocess --doc BOE-A-2026-XXXXX --only summarize
+# Volver a extraer y segmentar desde el PDF guardado (reverifica el resumen si lo hay)
+boeclaro reprocess --doc BOE-A-2026-XXXXX
+boeclaro reprocess --all
+
+# Resumen redactado fuera del LLM (p. ej. en local, sin coste de API):
+# mismo formato JSON del §4.4; las citas se verifican igual y si ninguna vale no se guarda
+boeclaro import-summary --doc BOJA26-238-00005 --file data/resumenes/BOJA26-238-00005.json
 
 # Worker continuo + planificador cron
 boeclaro worker

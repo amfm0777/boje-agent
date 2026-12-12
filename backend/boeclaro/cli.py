@@ -239,6 +239,110 @@ def summarize(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def reprocess(
+    doc: Annotated[list[str] | None, typer.Option(help="Id del documento (repetible).")] = None,
+    all_docs: Annotated[bool, typer.Option("--all", help="Todos los documentos.")] = False,
+    config: ConfigOption = None,
+) -> None:
+    """Vuelve a extraer y segmentar desde el PDF guardado y reverifica su resumen."""
+    from boeclaro.agent.ingest import process_pdf
+    from boeclaro.agent.verify import verify
+
+    cfg = load_config(config)
+    store = LocalStore(cfg.storage.path)
+    ids = list(doc or []) + (store.document_ids() if all_docs else [])
+    if not ids:
+        raise typer.BadParameter("Indica --doc o --all")
+    failures = 0
+    for doc_id in dict.fromkeys(ids):
+        old = store.get(doc_id)
+        if old is None:
+            typer.echo(f"Error: no existe el documento {doc_id}", err=True)
+            failures += 1
+            continue
+        pdf = store.pdf_path(old.sha256).read_bytes()
+        new = process_pdf(
+            pdf,
+            name=old.url or doc_id,
+            url=old.url,
+            source_id=old.source_id,
+            fetched_at=old.fetched_at,
+            etag=old.etag,
+            last_modified=old.last_modified,
+        )
+        if new.id != doc_id:
+            typer.echo(f"Error: {doc_id} cambiaría de id a {new.id}; no se toca", err=True)
+            failures += 1
+            continue
+        store.save(new, pdf)
+        line = f"{doc_id}: {len(old.paragraphs)} → {len(new.paragraphs)} párrafos"
+        summary = store.get_summary(doc_id)
+        if summary is not None:
+            points = verify(summary.resumen, new.paragraphs)
+            store.save_summary(summary.model_copy(update={"points": points}))
+            ok = sum(p.verified for p in points)
+            line += f"; resumen reverificado: {ok}/{len(points)} puntos"
+        typer.echo(line)
+    if failures:
+        raise typer.Exit(code=1)
+
+
+MANUAL_MODEL = "manual (redactado en local)"
+
+
+@app.command("import-summary")
+def import_summary(
+    doc: Annotated[str, typer.Option(help="Id del documento.")],
+    file: Annotated[
+        Path, typer.Option(help="JSON con el formato Resumen (§4.4).", exists=True, dir_okay=False)
+    ],
+    model: Annotated[str, typer.Option(help="Quién redactó el resumen.")] = MANUAL_MODEL,
+    config: ConfigOption = None,
+) -> None:
+    """Importa un resumen redactado fuera del LLM y verifica cada cita como si lo fuera."""
+    from datetime import UTC
+
+    from pydantic import ValidationError
+
+    from boeclaro.agent.summary_models import Resumen, StoredSummary
+    from boeclaro.agent.verify import verify
+
+    cfg = load_config(config)
+    store = LocalStore(cfg.storage.path)
+    document = store.get(doc)
+    if document is None:
+        raise typer.BadParameter(f"No existe el documento {doc}", param_hint="--doc")
+    try:
+        resumen = Resumen.model_validate_json(file.read_text(encoding="utf-8"))
+    except ValidationError as exc:
+        typer.echo(f"Error: el JSON no cumple el formato del resumen:\n{exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = StoredSummary(
+        doc_id=doc,
+        model=model,
+        prompt_version=PROMPT_VERSION,
+        created_at=datetime.now(UTC),
+        input_tokens=0,
+        output_tokens=0,
+        chunks=1,
+        resumen=resumen,
+        points=verify(resumen, document.paragraphs),
+    )
+    total = len(summary.points)
+    if total == 0 or summary.unverified == total:
+        typer.echo("Error: ningún punto tiene una cita verificada; no se guarda.", err=True)
+        raise typer.Exit(code=1)
+    store.save_summary(summary)
+    typer.echo(f"{doc}: {total - summary.unverified}/{total} puntos verificados")
+    for point in summary.points:
+        mark = "✓" if point.verified else "✗"
+        typer.echo(f"  {mark} [{point.kind}] {point.text}")
+        for cite in point.citations:
+            if not cite.valid:
+                typer.echo(f"      cita no válida ({cite.score:.0f}): {cite.anchor} «{cite.quote}»")
+
+
 @app.command("export-web")
 def export_web(
     out: Annotated[Path, typer.Option(help="Carpeta de salida.")] = Path("web/public/data"),

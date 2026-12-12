@@ -151,6 +151,11 @@ def test_doc_id(name: str, expected: str) -> None:
         ("CAPÍTULO II", (1, "CAPÍTULO II")),
         ("Disposición final primera. Entrada en vigor.", (3, "Disposición final primera")),
         ("El artículo 4 del Reglamento", None),
+        ("Duodécima. Condiciones de pago.", (3, "Duodécima")),
+        ("Decimotercera. Régimen general.", (3, "Decimotercera")),
+        ("Decimoctava. Recursos.", (3, "Decimoctava")),
+        ("Vigésima primera. Final.", (3, "Vigésima primera")),
+        ("Décimo. Otro.", (3, "Décimo")),
     ],
 )
 def test_heading_of(text: str, expected: tuple[int, str] | None) -> None:

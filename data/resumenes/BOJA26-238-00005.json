@@ -1,0 +1,162 @@
+{
+  "titulo_llano": "Reglas para las becas de la Universidad de Huelva a estudiantes de países en desarrollo",
+  "en_una_frase": "La Universidad de Huelva fija las reglas comunes de las becas para su alumnado procedente de países en vías de desarrollo; las cantidades y fechas concretas llegarán en cada convocatoria.",
+  "tipo": "ayuda",
+  "a_quien_afecta": [
+    "Estudiantes de la Universidad de Huelva procedentes de países en vías de desarrollo",
+    "Personas matriculadas en un título oficial de la Universidad de Huelva"
+  ],
+  "puntos": [
+    {
+      "texto": "Son las bases generales: todavía no abren plazo de solicitud. Cada convocatoria posterior concretará requisitos, plazos y cuantías.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p1-5",
+          "quote": "según se indiquen en las convocatorias que se desarrollen a partir de estas bases"
+        }
+      ]
+    },
+    {
+      "texto": "Para pedirla hay que estar matriculado en un título oficial de la Universidad de Huelva al solicitarla y durante todo el curso.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p2-3",
+          "quote": "Estar matriculadas en la Universidad de Huelva para la realización de estudios conducentes a la obtención de un título oficial"
+        }
+      ]
+    },
+    {
+      "texto": "En Grado se puede exigir haber aprobado un mínimo de créditos el curso anterior; la cifra la dirá la convocatoria.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p2-4",
+          "quote": "haber superado un mínimo de créditos al cierre del curso inmediatamente anterior"
+        }
+      ]
+    },
+    {
+      "texto": "Se reparten por concurso: cuenta sobre todo la nota media del expediente y los méritos que fije cada convocatoria.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p2-10",
+          "quote": "se tendrá en cuenta la nota media (en base 10) que figure en el expediente académico"
+        },
+        {
+          "ancla": "BOJA26-238-00005#p2-12",
+          "quote": "Cualesquiera otros méritos que se establezcan en cada convocatoria con carácter específico."
+        }
+      ]
+    },
+    {
+      "texto": "Se paga en dos veces: el 80 % tras aceptar la beca y el 20 % restante al terminar el curso, por transferencia.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p4-15",
+          "quote": "en dos plazos y mediante transferencia bancaria a la cuenta corriente facilitada por la persona beneficiaria"
+        },
+        {
+          "ancla": "BOJA26-238-00005#p4-16",
+          "quote": "El primer pago, correspondiente al 80% de la beca/ayuda, se realizará tras la aceptación de la misma"
+        },
+        {
+          "ancla": "BOJA26-238-00005#p4-17",
+          "quote": "El segundo pago del 20% de la beca/ayuda restante se efectuará al finaliza el curso"
+        }
+      ]
+    },
+    {
+      "texto": "Para cobrarla entera hay que aprobar el 80 % del curso (o tener informe favorable del director de tesis) y asistir con regularidad.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p4-3",
+          "quote": "Superar el 80% del curso académico."
+        },
+        {
+          "ancla": "BOJA26-238-00005#p4-5",
+          "quote": "deberán asistir y participar con regularidad a los estudios en los que se encuentra matriculado"
+        }
+      ]
+    },
+    {
+      "texto": "No se puede tener a la vez una beca de la Fundación Carolina o una Beca Santander.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p4-21",
+          "quote": "Estas ayudas son incompatibles con las ayudas de la Fundación Carolina y Becas Santander."
+        }
+      ]
+    },
+    {
+      "texto": "Si se incumplen las obligaciones, se pierde la beca y puede haber que devolver lo cobrado.",
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p4-8",
+          "quote": "podrá derivar en la pérdida de la condición de persona beneficiaria"
+        },
+        {
+          "ancla": "BOJA26-238-00005#p4-23",
+          "quote": "dará lugar al correspondiente reintegro de las cantidades percibidas desde el momento del pago"
+        }
+      ]
+    }
+  ],
+  "plazos": [
+    {
+      "que": "Presentar alegaciones a las listas provisionales de personas beneficiarias",
+      "desde": null,
+      "hasta": null,
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p3-10",
+          "quote": "se establecerá un plazo de 10 días hábiles para realizar alegaciones"
+        }
+      ]
+    },
+    {
+      "que": "Entregar el certificado académico (o el informe del director de tesis) al acabar el curso",
+      "desde": null,
+      "hasta": null,
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p4-6",
+          "quote": "deberán entregar en la Oficina de Cooperación, en el plazo de 15 días, el certificado académico del curso"
+        }
+      ]
+    },
+    {
+      "que": "La universidad tiene como máximo seis meses desde cada convocatoria para resolverla",
+      "desde": null,
+      "hasta": null,
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p3-7",
+          "quote": "El plazo máximo para resolver y notificar la resolución de las convocatorias no podrá exceder de seis meses."
+        }
+      ]
+    }
+  ],
+  "cuantias": [
+    {
+      "descripcion": "La cantidad la fija cada convocatoria y nunca puede superar el coste de los estudios que financia",
+      "importe": null,
+      "moneda": null,
+      "periodicidad": null,
+      "citas": [
+        {
+          "ancla": "BOJA26-238-00005#p2-16",
+          "quote": "en ningún caso podrán exceder del coste de la actividad subvencionada"
+        }
+      ]
+    }
+  ],
+  "entrada_en_vigor": {
+    "fecha": null,
+    "descripcion": "Al día siguiente de publicarse en el BOJA",
+    "citas": [
+      {
+        "ancla": "BOJA26-238-00005#p5-5",
+        "quote": "Las presentes bases entrarán en vigor el día siguiente al de su publicación en el BOJA"
+      }
+    ]
+  }
+}

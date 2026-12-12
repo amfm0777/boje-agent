@@ -33,7 +33,15 @@
     "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00005-16295-01_00347520.pdf",
     "pages": 5,
     "paragraphs": 72,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Reglas para las becas de la Universidad de Huelva a estudiantes de países en desarrollo",
+      "en_una_frase": "La Universidad de Huelva fija las reglas comunes de las becas para su alumnado procedente de países en vías de desarrollo; las cantidades y fechas concretas llegarán en cada convocatoria.",
+      "tipo": "ayuda",
+      "a_quien_afecta": [
+        "Estudiantes de la Universidad de Huelva procedentes de países en vías de desarrollo",
+        "Personas matriculadas en un título oficial de la Universidad de Huelva"
+      ]
+    }
   },
   {
     "id": "BOJA26-238-00014",
