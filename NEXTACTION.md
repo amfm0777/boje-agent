@@ -42,3 +42,17 @@
 - Soporte de modelos gratuitos (Gemini/Groq): carga de `.env`, reintentos ante 429, esquema JSON
   compatible y modo `json_object`.
 - 5 documentos de Málaga añadidos (10 en total en la web).
+
+## Subvenciones y premios posibles (búsqueda del 2026-12-12)
+
+Ninguna encaja perfecta: casi todas piden ser autónomo o empresa. Verificar plazos en la fuente oficial.
+
+| Opción | Importe | Plazo | Encaje |
+|---|---|---|---|
+| NLnet Restack (fondos UE, código abierto) | 5.000–50.000 € | 3 ene 2027, 12:00 CET (el portal UE dice 3 feb) | Admite particulares y exige licencia libre. Pega: excluye proyectos de IA generativa; habría que presentar la parte de datos abiertos, anclas y verificación de citas. https://nlnet.nl/restack/ |
+| Junta de Andalucía: empresas tecnológicas innovadoras (FEDER 2021-2027) | Según convocatoria | Bases: Orden de 11-3-2026; falta la convocatoria | Requiere crear empresa/startup; incubación y aceleración. https://www.juntadeandalucia.es/boja/2026/52/9 |
+| Innovactiva (Instituto Andaluz de la Juventud) | Según convocatoria | La de 2026 salió en febrero; vigilar la de 2027 | Solo jóvenes; valora proyectos tecnológicos. https://www.juntadeandalucia.es/boja/2026/44/2.html |
+| Premios de reutilización de datos abiertos (Madrid 2026: 15.000 €; Aporta de datos.gob.es) | Premios | Madrid 2026 cerrado (mayo); vigilar 2027 | Muy buen encaje temático (reutiliza datos públicos). https://datos.madrid.es/pages/premios-de-reutilizacion-2026 |
+
+Idea: usar el propio proyecto para vigilar convocatorias:
+`boeclaro crawl --source boe --since 2026-12-01 --match subvencion --match tecnolog --dry-run --config config.yaml`
