@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata = {
@@ -8,7 +9,21 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#contenido">
+          Saltar al contenido
+        </a>
+        <header className="site-header">
+          <Link href="/" className="brand">
+            BOE·BOJA Claro
+          </Link>
+        </header>
+        <div id="contenido">{children}</div>
+        <footer className="disclaimer" role="note">
+          Resumen automático orientativo. No es asesoramiento jurídico. El texto válido es el
+          publicado en el boletín oficial.
+        </footer>
+      </body>
     </html>
   );
 }

@@ -131,6 +131,20 @@ def summarize(
         raise typer.Exit(code=1)
 
 
+@app.command("export-web")
+def export_web(
+    out: Annotated[Path, typer.Option(help="Carpeta de salida.")] = Path("web/public/data"),
+    config: ConfigOption = None,
+) -> None:
+    """Exporta documentos, resúmenes e imágenes de página para la web estática."""
+    from boeclaro.export_web import export
+
+    cfg = load_config(config)
+    index = export(LocalStore(cfg.storage.path), out)
+    summarized = sum(1 for e in index if e["summary"])
+    typer.echo(f"Exportados {len(index)} documentos ({summarized} con resumen) en {out}")
+
+
 @app.command()
 def worker() -> None:
     """Mantiene el contenedor worker disponible hasta implementar la cola en M6."""

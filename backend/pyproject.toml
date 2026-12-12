@@ -48,7 +48,7 @@ plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 # PyMuPDF trae py.typed pero muchas funciones sin anotar.
-module = ["boeclaro.agent.extract"]
+module = ["boeclaro.agent.extract", "boeclaro.export_web"]
 disallow_untyped_calls = false
 
 [tool.pytest.ini_options]
