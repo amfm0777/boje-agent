@@ -1,15 +1,15 @@
 ﻿param(
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 0)]
     [string] $CommitMessage = 'Actualización de la web',
 
     [Parameter(Mandatory = $false)]
     [string] $Branch = 'main',
 
-    # Omite tests, lint y build (no recomendado).
+    # Omite tests, lint y build (no recomendado; equivale a commit.ps1).
     [switch] $SkipChecks
 )
 
-# Publica BOE·BOJA Claro: comprueba, hace commit y sube a GitHub.
+# Publica BOE·BOJA Claro: comprueba y después hace commit y push con commit.ps1.
 # Cloudflare Pages despliega la web al detectar el push (igual que webAmparo).
 # Configuración de Cloudflare Pages:
 #   Root directory: web   Build command: npm run build   Output directory: out
@@ -28,20 +28,17 @@ function Invoke-Paso([string] $Nombre, [scriptblock] $Accion) {
     }
 }
 
-if (-not (Test-Path .git)) {
-    Write-Host 'No hay repositorio Git. Ejecuta primero init-project.ps1 (ver CLAUDE.md).' -ForegroundColor Red
-    exit 1
-}
-
-Invoke-Paso 'Traer cambios remotos' { git pull --rebase --autostash origin $Branch }
-
 if (-not $SkipChecks) {
+    # Python del entorno virtual del proyecto si existe (rutas cortas en Windows).
+    $venv = Join-Path $PSScriptRoot 'backend\.venv\Scripts\python.exe'
+    $py = if (Test-Path $venv) { $venv } else { 'python' }
+
     Push-Location backend
     try {
-        Invoke-Paso 'Ruff' { python -m ruff check . }
-        Invoke-Paso 'Formato' { python -m ruff format --check . }
-        Invoke-Paso 'mypy' { python -m mypy . }
-        Invoke-Paso 'Tests' { python -m pytest -q -m 'not llm' }
+        Invoke-Paso 'Ruff' { & $py -m ruff check . }
+        Invoke-Paso 'Formato' { & $py -m ruff format --check . }
+        Invoke-Paso 'mypy' { & $py -m mypy . }
+        Invoke-Paso 'Tests' { & $py -m pytest -q -m 'not llm and not network' }
     }
     finally { Pop-Location }
 
@@ -53,32 +50,6 @@ if (-not $SkipChecks) {
     finally { Pop-Location }
 }
 
-Write-Host 'Añadiendo cambios...'
-git add -A
-
-$secretos = git diff --cached --name-only | Where-Object { $_ -match '(^|/)\.env$|client_secret.*\.json$|\.pem$|\.key$' }
-if ($secretos) {
-    git reset -q
-    Write-Host "Hay ficheros con posibles secretos preparados: $($secretos -join ', ')" -ForegroundColor Red
-    Write-Host 'Añádelos a .gitignore y vuelve a ejecutar.' -ForegroundColor Red
-    exit 1
-}
-
-git diff --cached --quiet
-if ($LASTEXITCODE -eq 0) {
-    Write-Host 'No hay cambios nuevos que commitear; se sube lo pendiente.'
-}
-else {
-    Invoke-Paso "Commit: $CommitMessage" { git commit -q -m $CommitMessage }
-}
-
-Invoke-Paso "Subir a $Branch" { git push -u origin $Branch }
-
-$repo = gh repo view --json nameWithOwner -q .nameWithOwner 2>$null
-Write-Host ''
-Write-Host 'Publicación completada.' -ForegroundColor Green
-if ($repo) {
-    Write-Host "Repo: https://github.com/$repo"
-    Write-Host "CI:   https://github.com/$repo/actions"
-}
+& (Join-Path $PSScriptRoot 'commit.ps1') -Message $CommitMessage -Branch $Branch
+if ($LASTEXITCODE -ne 0) { exit 1 }
 Write-Host 'Cloudflare Pages desplegará la web en unos minutos.'

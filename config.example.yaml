@@ -49,8 +49,11 @@ llm:
   model: "claude-sonnet-5-5"
   base_url: null
   api_key_env: "ANTHROPIC_API_KEY"
-  max_input_tokens: 150000
-  temperature: 0.2
+  max_input_tokens: 150000         # documentos más largos → map-reduce por secciones
+  max_output_tokens: 16000
+  max_attempts: 3                  # reintentos si el JSON no valida
+  temperature: 0.2                 # solo openai_compatible (Claude la rechaza)
+  effort: null                     # solo anthropic: low | medium | high | xhigh | max
 
 embeddings:
   provider: local

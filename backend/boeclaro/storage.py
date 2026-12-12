@@ -1,7 +1,8 @@
 """Almacén local de PDFs originales y documentos procesados.
 
 Provisional hasta M4, cuando los documentos pasen a PostgreSQL:
-``pdfs/<sha[:2]>/<sha>.pdf``, ``documents/<doc_id>.json`` e ``index.json``.
+``pdfs/<sha[:2]>/<sha>.pdf``, ``documents/<doc_id>.json``, ``summaries/<doc_id>.json``
+e ``index.json``.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from boeclaro.agent.models import Document
+from boeclaro.agent.summary_models import StoredSummary
 
 
 class _Index(BaseModel):
@@ -71,3 +73,21 @@ class LocalStore:
             self._index_path,
             json.dumps(self._index.model_dump(), indent=2, sort_keys=True).encode("utf-8"),
         )
+
+    def document_ids(self) -> list[str]:
+        return sorted(set(self._index.by_sha256.values()))
+
+    def _summary_path(self, doc_id: str) -> Path:
+        return self.root / "summaries" / f"{doc_id}.json"
+
+    def save_summary(self, summary: StoredSummary) -> None:
+        _write_atomic(
+            self._summary_path(summary.doc_id),
+            summary.model_dump_json(indent=2).encode("utf-8"),
+        )
+
+    def get_summary(self, doc_id: str) -> StoredSummary | None:
+        path = self._summary_path(doc_id)
+        if not path.exists():
+            return None
+        return StoredSummary.model_validate_json(path.read_bytes())

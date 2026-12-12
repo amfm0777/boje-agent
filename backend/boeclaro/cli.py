@@ -11,7 +11,9 @@ import typer
 
 from boeclaro.agent.fetch import Fetcher, FetchError
 from boeclaro.agent.ingest import IngestResult, ingest_file, ingest_url
+from boeclaro.agent.summarize import PROMPT_VERSION, SummarizeError, Summarizer
 from boeclaro.config import AppConfig, load_config
+from boeclaro.llm.base import LlmClient, LlmError, make_client
 from boeclaro.storage import LocalStore
 
 app = typer.Typer(help="Herramientas de BOE·BOJA Claro.")
@@ -68,6 +70,63 @@ def ingest(
             except FetchError as exc:
                 failures += 1
                 typer.echo(f"Error: {exc}", err=True)
+    if failures:
+        raise typer.Exit(code=1)
+
+
+def _client_factory(cfg: AppConfig) -> LlmClient:
+    return make_client(cfg.llm)
+
+
+# Sustituible en tests para no llamar a un LLM real.
+client_factory = _client_factory
+
+
+@app.command()
+def summarize(
+    doc: Annotated[list[str] | None, typer.Option(help="Id del documento (repetible).")] = None,
+    all_docs: Annotated[
+        bool, typer.Option("--all", help="Todos los documentos sin resumen actual.")
+    ] = False,
+    force: Annotated[bool, typer.Option(help="Rehace aunque ya exista resumen.")] = False,
+    config: ConfigOption = None,
+) -> None:
+    """Resume documentos ingeridos con el LLM y verifica cada cita."""
+    cfg = load_config(config)
+    store = LocalStore(cfg.storage.path)
+    ids = list(doc or [])
+    if all_docs:
+        ids += [i for i in store.document_ids() if i not in ids]
+    if not ids:
+        raise typer.BadParameter("Indica --doc o --all")
+
+    summarizer = Summarizer(client_factory(cfg), cfg.llm, cfg.summary)
+    failures = 0
+    for doc_id in ids:
+        document = store.get(doc_id)
+        if document is None:
+            typer.echo(f"Error: no existe el documento {doc_id}", err=True)
+            failures += 1
+            continue
+        previous = store.get_summary(doc_id)
+        if previous and previous.prompt_version == PROMPT_VERSION and not force:
+            typer.echo(f"{doc_id}: ya resumido con {PROMPT_VERSION} (usa --force para rehacer)")
+            continue
+        try:
+            summary = summarizer.run(document)
+        except (LlmError, SummarizeError) as exc:
+            typer.echo(f"Error en {doc_id}: {exc}", err=True)
+            failures += 1
+            continue
+        store.save_summary(summary)
+        total = len(summary.points)
+        typer.echo(
+            f"{doc_id}: {summary.resumen.titulo_llano} — {total - summary.unverified}/{total} "
+            f"puntos verificados ({summary.input_tokens}+{summary.output_tokens} tokens)"
+        )
+        for point in summary.points:
+            mark = "✓" if point.verified else "✗"
+            typer.echo(f"  {mark} [{point.kind}] {point.text}")
     if failures:
         raise typer.Exit(code=1)
 

@@ -144,6 +144,10 @@ boeclaro ingest --url https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-XXX
 boeclaro ingest --file ./descargas/BOJA26-238-00014.pdf   # PDF local
 
 # Reprocesar un documento (p. ej. tras cambiar el prompt)
+# Resumir con el LLM y verificar las citas (--force rehace; --all, todos)
+boeclaro summarize --doc BOE-A-2026-XXXXX
+boeclaro summarize --all
+
 boeclaro reprocess --doc BOE-A-2026-XXXXX --only summarize
 
 # Worker continuo + planificador cron
@@ -211,6 +215,13 @@ Salida JSON (validada con Pydantic; si falla, se reintenta con el error):
 ```
 
 Documentos largos (> `max_input_tokens`): **map-reduce** por secciones (`heading_path`), conservando anclas en el resumen parcial y fusionando al final.
+
+**Implementación (M2):**
+- `llm/anthropic.py` usa salida estructurada (`messages.parse` con el modelo Pydantic `Resumen`) y activa el respaldo del servidor (`fallbacks="default"`): si el modelo declina, la API reintenta en su modelo de respaldo. No envía `temperature`, que los modelos actuales de Claude rechazan; la profundidad se ajusta con `llm.effort`. Credenciales: `ant auth login` o la variable `ANTHROPIC_API_KEY`.
+- `llm/openai_compat.py` llama a `/chat/completions` con `response_format: json_schema`.
+- El prompt está versionado (`PROMPT_VERSION = "resumen-v1"`). Si cambia, `boeclaro summarize --all` rehace los resúmenes antiguos.
+- `verify.py` marca una cita como válida si el ancla existe y la cita aparece en su párrafo con `rapidfuzz.partial_ratio ≥ 85` (tras normalizar comillas y espacios). Un punto se verifica con una cita válida.
+- El resumen se guarda en `summaries/<id>.json` con modelo, versión del prompt, tokens y la verificación de cada punto.
 
 ---
 
@@ -344,8 +355,12 @@ python -m pytest
 ### Publicar
 
 ```powershell
-.\publish.ps1 -CommitMessage "Describe el cambio"
+.\publish.ps1 "Describe el cambio"   # checks + commit + push (despliega la web)
+.\commit.ps1 "Describe el cambio"    # solo commit + push, sin checks
+.\commit.ps1 "WIP" -NoPush           # solo commit local
 ```
+
+Para desarrollo local en Windows conviene un entorno virtual con ruta corta (el Python de la Microsoft Store falla con rutas largas al instalar `anthropic`): `cd backend; python -m venv .venv; .venv\Scripts\python -m pip install -e ".[dev]"`. `publish.ps1` usa `backend\.venv` si existe.
 
 El script trae los cambios remotos, pasa Ruff, mypy, los tests (sin `llm`) y el
 build de la web, se niega a subir `.env` u otros secretos, hace commit y push a

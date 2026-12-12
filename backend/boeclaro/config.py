@@ -64,7 +64,18 @@ class LlmConfig(StrictModel):
     base_url: HttpUrl | None = None
     api_key_env: str = "ANTHROPIC_API_KEY"
     max_input_tokens: int = Field(default=150_000, gt=0)
+    max_output_tokens: int = Field(default=16_000, gt=0)
+    max_attempts: int = Field(default=3, ge=1)
+    # Solo para openai_compatible: los modelos actuales de Claude rechazan temperature.
     temperature: float = Field(default=0.2, ge=0, le=2)
+    # Solo para anthropic: profundidad de razonamiento (None = la del modelo).
+    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
+
+    @model_validator(mode="after")
+    def validate_base_url(self) -> LlmConfig:
+        if self.provider == "openai_compatible" and self.base_url is None:
+            raise ValueError("base_url es obligatorio con provider 'openai_compatible'")
+        return self
 
 
 class EmbeddingsConfig(StrictModel):

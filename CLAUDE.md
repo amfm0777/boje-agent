@@ -19,9 +19,9 @@
 
 ## Estado
 
-- **Hito actual:** M2 — Resumen con citas verificadas (sin empezar). M1 completo, CI verde.
-- **Hecho:** M0 completo (CI verde con `docker compose up` + `/api/health`). M1: 5 PDFs reales en `backend/tests/fixtures/` (3 BOE, 2 BOJA); `agent/fetch.py` (robots.txt, rate limit, reintentos, ETag, límite de tamaño), `extract.py` (PyMuPDF, cabeceras/pies por repetición + fórmulas fijas, tablas con filetes como párrafo, OCR opcional con ocrmypdf), `segment.py` (párrafos por sangría/línea corta/salto/patrones jurídicos, anclas `{doc}#p{pág}-{orden}`, `heading_path`, `boxes`), `storage.py` (almacén local provisional) y `boeclaro ingest --url/--file/--source`. 49 tests, Ruff y mypy en verde. Web exportada en estático y `publish.ps1` para publicar (como webAmparo).
-- **Decisiones:** la persistencia en Postgres + Alembic se aplaza a M4; en M1 se guarda en `storage.path` (JSON + PDF por SHA-256). Fuentes comprobadas: API de sumario del BOE OK; BOJA en `/boja/AAAA/NNN/` (no `/eboja/`).
-- **Siguiente paso:** M2 — capa `llm/` (Anthropic y OpenAI-compatible), prompt §4.4 versionado, `verify.py` con rapidfuzz.
-- **Bloqueos / pendiente del usuario:** conectar el repo en Cloudflare Pages (root `web`, build `npm run build`, salida `out`, `NODE_VERSION=22`). Decidir dónde se aloja la API (Cloudflare solo sirve la web estática).
+- **Hito actual:** M2 — Resumen con citas verificadas (código y tests hechos; falta el test real con LLM).
+- **Hecho:** M0 y M1 completos (CI verde). M2: `llm/` (Anthropic con salida estructurada + `fallbacks="default"`, y OpenAI-compatible), `agent/summarize.py` (prompt §4.4 `resumen-v1`, reintento con el error de validación, map-reduce por secciones), `agent/verify.py` (rapidfuzz ≥ 85), resúmenes en `summaries/<id>.json`, `boeclaro summarize --doc/--all/--force`. 64 tests + Ruff + mypy en verde. Scripts: `commit.ps1` (commit + push) y `publish.ps1` (checks + `commit.ps1`).
+- **Decisiones:** Postgres + Alembic en M4; hasta entonces, almacén local en `storage.path`. En Windows usar `backend/.venv` (el Python de la Store falla con rutas largas al instalar `anthropic`). Con Claude no se envía `temperature`.
+- **Siguiente paso:** ejecutar el test real (`BOECLARO_LLM_TESTS=1 pytest -m llm` con credenciales) y revisar la calidad de un resumen; luego M3 — crawler (robots, rate limit, frontier persistente), `discover/boe_api.py` con el sumario JSON y `discover/boja.py` con `/boja/AAAA/NNN/`.
+- **Bloqueos / pendiente del usuario:** credenciales de Anthropic (`ant auth login` o `ANTHROPIC_API_KEY` en `.env`) para el test real. Conectar Cloudflare Pages (root `web`, build `npm run build`, salida `out`, `NODE_VERSION=22`). Decidir dónde se aloja la API.
 - **Última actualización:** 2026-12-12.
