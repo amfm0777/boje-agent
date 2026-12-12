@@ -75,6 +75,21 @@ a {
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
+.donate-block {
+  margin: 2.5rem 0 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 32rem;
+}
+.donate-block h2 {
+  margin-top: 0;
+}
+.paypal-container {
+  max-width: 22rem;
+  min-height: 3rem;
+}
 .visually-hidden {
   position: absolute;
   width: 1px;

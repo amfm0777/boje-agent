@@ -374,6 +374,7 @@ build de la web, se niega a subir `.env` u otros secretos, hace commit y push a
 - Build output directory: `out`
 - Variable de entorno: `NODE_VERSION=22`
 - Botón de donación: `NEXT_PUBLIC_PAYPAL_DONATE_URL` con el enlace de PayPal (`https://www.paypal.com/donate/?hosted_button_id=…` o `https://paypal.me/usuario`). Sin esa variable el botón no aparece.
+- Botón alojado de PayPal en la portada ("Apoya el proyecto"): `NEXT_PUBLIC_PAYPAL_HOSTED_BUTTON_ID` con el `hostedButtonId` que da PayPal. El client-id ya está en `web/src/components/PayPalDonate.jsx` (es público; se puede cambiar con `NEXT_PUBLIC_PAYPAL_CLIENT_ID`).
 
 La web es una exportación estática de Next.js; la API (FastAPI + Postgres +
 worker) necesita un servidor propio y se configurará con `NEXT_PUBLIC_API_URL`.

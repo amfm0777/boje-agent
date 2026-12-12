@@ -1,3 +1,4 @@
+import PayPalDonate from "../components/PayPalDonate";
 import Link from "next/link";
 import { getIndex } from "../lib/data";
 
@@ -67,6 +68,8 @@ export default function Home() {
           </section>
         );
       })}
+
+      <PayPalDonate />
     </main>
   );
 }
