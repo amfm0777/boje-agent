@@ -6,7 +6,14 @@
     "url": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25273.pdf",
     "pages": 1,
     "paragraphs": 11,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Delegación de funciones de seguridad de la información en la Autoridad Portuaria de Málaga",
+      "en_una_frase": "Se trata de una reorganización de competencias internas de la Autoridad Portuaria de Málaga sobre seguridad informática, por lo que no afecta a los ciudadanos de a pie.",
+      "tipo": "otro",
+      "a_quien_afecta": [
+        "Órganos de gobierno y personal de la Autoridad Portuaria de Málaga"
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-25329",
@@ -15,7 +22,14 @@
     "url": "https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-A-2026-25329.pdf",
     "pages": 1,
     "paragraphs": 12,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Convocatoria para una plaza de Técnico/a de Patrimonio Histórico en Mijas",
+      "en_una_frase": "El Ayuntamiento de Mijas abre el plazo para solicitar una plaza libre de Técnico/a de Patrimonio Histórico mediante concurso-oposición.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personas interesadas en optar a la plaza de Técnico/a de Patrimonio Histórico en el Ayuntamiento de Mijas."
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-25666",
@@ -24,7 +38,14 @@
     "url": "https://www.boe.es/boe/dias/2026/12/07/pdfs/BOE-A-2026-25666.pdf",
     "pages": 1,
     "paragraphs": 10,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Convocatoria para cubrir una plaza de Agente Administrativo/a Intervención en Ronda",
+      "en_una_frase": "El Ayuntamiento de Ronda abre la convocatoria para proveer por concurso un puesto de Agente Administrativo/a Intervención.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personas interesadas en optar a la plaza de Agente Administrativo/a Intervención en el Ayuntamiento de Ronda."
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-25931",
@@ -33,7 +54,14 @@
     "url": "https://www.boe.es/boe/dias/2026/12/09/pdfs/BOE-A-2026-25931.pdf",
     "pages": 3,
     "paragraphs": 75,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Publicación del plan de estudios del Máster en Biotecnología y Biología Vegetal",
+      "en_una_frase": "La Universidad de Málaga publica la estructura de créditos y asignaturas del Máster Universitario en Biotecnología y Biología Vegetal.",
+      "tipo": "otro",
+      "a_quien_afecta": [
+        "Estudiantes de posgrado e interesados en el Máster Universitario en Biotecnología y Biología Vegetal impartido por la Universidad de Málaga y la Universidad Internacional de Andalucía."
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-26020",
@@ -42,7 +70,16 @@
     "url": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-26020.pdf",
     "pages": 4,
     "paragraphs": 44,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Emisión de una moneda conmemorativa de 2 euros dedicada al Conjunto Arqueológico de Mérida",
+      "en_una_frase": "España emitirá en el primer trimestre de 2027 una moneda conmemorativa de 2 euros dedicada al Conjunto Arqueológico de Mérida.",
+      "tipo": "otro",
+      "a_quien_afecta": [
+        "Ciudadanos en general",
+        "Coleccionistas de monedas",
+        "Entidades bancarias y establecimientos comerciales"
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-26040",
@@ -51,7 +88,15 @@
     "url": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-26040.pdf",
     "pages": 1,
     "paragraphs": 11,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Nombramiento de Miguel Ángel Santed Germán como rector de la UNED",
+      "en_una_frase": "Se nombra a Miguel Ángel Santed Germán como Rector Magnífico de la UNED, un trámite formal de nombramiento público que no afecta directamente al ciudadano común.",
+      "tipo": "nombramiento",
+      "a_quien_afecta": [
+        "Miguel Ángel Santed Germán",
+        "Universidad Nacional de Educación a Distancia (UNED)"
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-26057",
@@ -60,7 +105,15 @@
     "url": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-26057.pdf",
     "pages": 35,
     "paragraphs": 521,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Convocatoria de 30 plazas para el Cuerpo Especial Facultativo de Marina Civil",
+      "en_una_frase": "El Ministerio de Transportes convoca oposiciones para cubrir 25 plazas por turno libre y 5 por promoción interna en el Cuerpo Especial Facultativo de Marina Civil.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personas tituladas en Náutica y Transporte Marítimo, Ingeniería Marina, Tecnologías Marinas, Ingeniería Radioelectrónica Naval o titulaciones equivalentes.",
+        "Personal funcionario de carrera de cuerpos o escalas del subgrupo A2 de la Administración para las plazas de promoción interna."
+      ]
+    }
   },
   {
     "id": "BOE-A-2026-26063",
@@ -69,7 +122,14 @@
     "url": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-26063.pdf",
     "pages": 1,
     "paragraphs": 11,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Convocatoria de 2 plazas de operario de servicios múltiples en Cortes de la Frontera",
+      "en_una_frase": "El Ayuntamiento de Cortes de la Frontera (Málaga) abre el plazo para seleccionar 2 operarios de servicios múltiples como personal laboral fijo.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personas que deseen optar a un puesto de trabajo como operario/a de servicios múltiples en el Ayuntamiento de Cortes de la Frontera."
+      ]
+    }
   },
   {
     "id": "BOJA26-238-00005",
@@ -95,6 +155,14 @@
     "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00014-16183-01_00347409.pdf",
     "pages": 14,
     "paragraphs": 359,
-    "summary": null
+    "summary": {
+      "titulo_llano": "Convocatoria de los Premios Andalucía + Social 2026",
+      "en_una_frase": "La Junta de Andalucía convoca los Premios Andalucía + Social del año 2026 para reconocer el trabajo de personas y entidades en favor de la inclusión y los servicios sociales.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personas físicas",
+        "Entidades e instituciones públicas y privadas"
+      ]
+    }
   }
 ]

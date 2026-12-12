@@ -53,7 +53,7 @@ storage:
 #   Google AI Studio (Gemini), clave en https://aistudio.google.com/apikey → GEMINI_API_KEY
 #     provider: openai_compatible
 #     base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
-#     model: "gemini-2.5-flash"
+#     model: "gemini-3.5-flash"
 #     api_key_env: "GEMINI_API_KEY"
 #     response_format: json_schema
 #   Groq, clave en https://console.groq.com/keys → GROQ_API_KEY

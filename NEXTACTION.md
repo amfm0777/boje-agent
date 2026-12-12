@@ -4,22 +4,19 @@
 
 ## Para ti (usuario)
 
-1. **Clave gratuita de Google AI Studio (Gemini)**
-   - Créala en https://aistudio.google.com/apikey (gratis, sin tarjeta).
-   - Añade una línea en el archivo `.env` de la raíz del repo: `GEMINI_API_KEY=tu_clave`.
-     `.env` está en `.gitignore`: nunca se sube. No la pegues en el chat.
-   - Alternativa: Groq (https://console.groq.com/keys) → `GROQ_API_KEY=…` y cambiar el bloque
-     `llm` de `config.yaml` por el de Groq que está comentado en `config.example.yaml`.
-2. Nada más bloqueante. La web, Cloudflare Pages y el botón de PayPal ya funcionan.
+1. ✅ Clave de Gemini puesta en `.env` (modelo `gemini-3.5-flash`, gratis).
+2. Revisar las subvenciones propuestas (ver más abajo) y decidir a cuáles presentarse.
+3. Nada más bloqueante. La web, Cloudflare Pages y el botón de PayPal ya funcionan.
 
 ## Para la próxima sesión (Claude)
 
-1. **Probar Gemini gratis** (cuando exista `GEMINI_API_KEY` en `.env`; `config.yaml` local ya
+1. ~~Probar Gemini gratis~~ hecho: los 10 documentos tienen resumen (46/47 puntos verificados con Gemini).
+   Detalle anterior: **Probar Gemini gratis** (cuando exista `GEMINI_API_KEY` en `.env`; `config.yaml` local ya
    apunta a `gemini-2.5-flash`):
    - `cd backend && .venv/Scripts/python -m boeclaro.cli summarize --doc BOE-A-2026-25329 --config ../config.yaml`
    - Si el modelo no existe, consultar la lista de modelos de AI Studio y cambiar `llm.model`.
    - Comparar calidad con el resumen hecho a mano de `BOJA26-238-00005` (13/13 citas verificadas).
-2. **Resumir los 9 documentos pendientes** (5 de Málaga añadidos hoy + 4 de la vista previa):
+2. ~~Resumir los 9 documentos pendientes~~ hecho. (5 de Málaga añadidos hoy + 4 de la vista previa):
    - Málaga: BOE-A-2026-25329 (Mijas, plaza), BOE-A-2026-26063 (Cortes de la Frontera, plazas),
      BOE-A-2026-25666 (Ronda, concurso), BOE-A-2026-25931 (UMA, Máster en Biotecnología),
      BOE-A-2026-25273 (Autoridad Portuaria de Málaga).
