@@ -248,11 +248,104 @@ def test_anthropic_errores_de_parada(response: dict[str, Any], message: str) -> 
         )
 
 
-def openai_client(handler: Callable[[httpx.Request], httpx.Response]) -> OpenAICompatClient:
+def openai_client(
+    handler: Callable[[httpx.Request], httpx.Response],
+    sleeps: list[float] | None = None,
+    **overrides: Any,
+) -> OpenAICompatClient:
     config = LlmConfig.model_validate(
-        {"provider": "openai_compatible", "model": "qwen", "base_url": "http://localhost:11434/v1"}
+        {
+            "provider": "openai_compatible",
+            "model": "qwen",
+            "base_url": "http://localhost:11434/v1",
+            **overrides,
+        }
     )
-    return OpenAICompatClient(config, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    return OpenAICompatClient(
+        config,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        sleep=(sleeps if sleeps is not None else []).append,
+    )
+
+
+def ok_reply() -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={
+            "choices": [{"message": {"content": resumen_json()}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+        },
+    )
+
+
+def test_openai_compatible_esquema_sin_refs() -> None:
+    seen: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = json.loads(request.content)
+        return ok_reply()
+
+    openai_client(handler).complete_json(
+        system="sys", messages=[ChatMessage("user", "hola")], schema=Resumen
+    )
+    schema_text = json.dumps(seen["body"]["response_format"]["json_schema"]["schema"])
+    assert "$ref" not in schema_text and "$defs" not in schema_text
+    assert "ancla" in schema_text  # las definiciones anidadas siguen ahí
+
+
+def test_openai_compatible_modo_json_object_pone_esquema_en_prompt() -> None:
+    seen: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = json.loads(request.content)
+        return ok_reply()
+
+    openai_client(handler, response_format="json_object").complete_json(
+        system="sys", messages=[ChatMessage("user", "hola")], schema=Resumen
+    )
+    assert seen["body"]["response_format"] == {"type": "json_object"}
+    assert "titulo_llano" in seen["body"]["messages"][0]["content"]
+
+
+def test_openai_compatible_reintenta_429_con_retry_after() -> None:
+    calls: list[int] = []
+    sleeps: list[float] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        if len(calls) < 3:
+            return httpx.Response(429, headers={"Retry-After": "7"}, text="cuota")
+        return ok_reply()
+
+    openai_client(handler, sleeps).complete_json(
+        system="sys", messages=[ChatMessage("user", "hola")], schema=Resumen
+    )
+    assert len(calls) == 3 and sleeps == [7.0, 7.0]
+
+
+def test_openai_compatible_429_persistente_da_error() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, text="cuota")
+
+    with pytest.raises(LlmError, match="429"):
+        openai_client(handler, rate_limit_retries=1).complete_json(
+            system="sys", messages=[ChatMessage("user", "hola")], schema=Resumen
+        )
+
+
+def test_load_dotenv_no_pisa_y_no_expone_valores(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from boeclaro.envfile import load_dotenv
+
+    env = tmp_path / ".env"
+    env.write_text('# c\nNUEVA_CLAVE="abc"\nYA_DEFINIDA=nuevo\nVACIA=\n', encoding="utf-8")
+    monkeypatch.delenv("NUEVA_CLAVE", raising=False)
+    monkeypatch.setenv("YA_DEFINIDA", "original")
+    assert load_dotenv(env) == ["NUEVA_CLAVE"]
+    assert os.environ["NUEVA_CLAVE"] == "abc"
+    assert os.environ["YA_DEFINIDA"] == "original"
+    monkeypatch.delenv("NUEVA_CLAVE")
 
 
 def test_openai_compatible_envia_esquema_y_temperatura() -> None:

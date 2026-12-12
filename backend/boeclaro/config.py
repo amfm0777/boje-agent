@@ -84,6 +84,11 @@ class LlmConfig(StrictModel):
     max_attempts: int = Field(default=3, ge=1)
     # Solo para openai_compatible: los modelos actuales de Claude rechazan temperature.
     temperature: float = Field(default=0.2, ge=0, le=2)
+    # Solo openai_compatible: json_schema (Gemini, OpenAI, Ollama) o json_object (Groq y otros
+    # que no aceptan esquema; el esquema va entonces en el prompt y se valida igual).
+    response_format: Literal["json_schema", "json_object"] = "json_schema"
+    # Solo openai_compatible: reintentos ante 429/5xx (límites de los planes gratuitos).
+    rate_limit_retries: int = Field(default=4, ge=0)
     # Solo para anthropic: profundidad de razonamiento (None = la del modelo).
     effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
 

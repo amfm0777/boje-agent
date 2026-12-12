@@ -370,3 +370,56 @@ def test_estrategia_de_descubrimiento() -> None:
     assert plain.discovery_strategy == "crawl"
     with pytest.raises(ValueError, match="boe_api"):
         SourceConfig(id="w", name="W", mode="root", root="https://w.es/", discovery="boe_api")
+
+
+def test_contexto_y_titulo_de_cada_pdf_del_boja() -> None:
+    from boeclaro.agent.discover import Discovered, title_from_context
+    from boeclaro.agent.discover.links import extract_links_with_context
+
+    page = (
+        "<h3>Consejería</h3><p>Resolución de 1 de diciembre de 2026, de la Delegación en "
+        "Málaga, por la que se convoca algo. Texto de la disposición.</p>"
+        '<a href="a.pdf">Descargar PDF</a><a href="/aviso">aviso</a>'
+        "<p>Orden de 2 de diciembre de 2026, por la que se regula otra cosa en Sevilla.</p>"
+        '<script>var malaga = 1;</script><a href="b.pdf">Descargar PDF</a>'
+    )
+    links = dict(extract_links_with_context(page, f"{J}/boja/2026/238/3"))
+    a, b = links[f"{J}/boja/2026/238/a.pdf"], links[f"{J}/boja/2026/238/b.pdf"]
+    assert "Málaga" in a and "Sevilla" not in a
+    assert "Sevilla" in b and "Málaga" not in b and "malaga" not in b  # sin scripts
+    assert title_from_context(a) == (
+        "Resolución de 1 de diciembre de 2026, de la Delegación en Málaga, "
+        "por la que se convoca algo."
+    )
+    found = Discovered(url="u", source_id="boja", context=a)
+    assert found.matches(["malaga"]) and found.matches(["MÁLAGA", "convoca"])
+    assert not found.matches(["malaga", "sevilla"])
+
+
+def test_cli_crawl_match_filtra_por_titulo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = "https://www.boe.es/datosabiertos/api/boe/sumario/20261211"
+    site = FakeSite({url: ("application/json", json.dumps(SUMARIO))})
+    monkeypatch.setattr(cli, "Fetcher", lambda _config: site.fetcher())
+    config = AppConfig.model_validate(
+        {"sources": [boe_source().model_dump(mode="json")], "storage": {"path": str(tmp_path)}}
+    )
+    path = tmp_path / "config.yaml"
+    path.write_text(json.dumps(config.model_dump(mode="json")), encoding="utf-8")
+    result = CliRunner().invoke(
+        cli.app,
+        [
+            "crawl",
+            "--source",
+            "boe",
+            "--date",
+            "2026-12-11",
+            "--dry-run",
+            "--match",
+            "MONEDAS",
+            "--config",
+            str(path),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "BOE-A-2026-26020" in result.output and "26040" not in result.output
+    assert "1 PDF descubiertos" in result.output

@@ -18,8 +18,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
-from boeclaro.agent.discover import Discovered
-from boeclaro.agent.discover.links import extract_links, is_pdf_url, matches_any
+from boeclaro.agent.discover import Discovered, title_from_context
+from boeclaro.agent.discover.links import (
+    extract_links_with_context,
+    is_pdf_url,
+    matches_any,
+)
 from boeclaro.agent.fetch import Fetcher, FetchError
 from boeclaro.config import CrawlConfig
 
@@ -153,7 +157,7 @@ class RootCrawler:
                 page = None
             frontier.pages += 1
             if page is not None and "html" in page.content_type.lower():
-                for link in extract_links(page.text, page.url):
+                for link, context in extract_links_with_context(page.text, page.url):
                     if link in frontier.seen or matches_any(self.crawl.deny_patterns, link):
                         continue
                     if self.crawl.same_domain_only and not self._same_site(link, roots):
@@ -161,7 +165,12 @@ class RootCrawler:
                     frontier.seen.add(link)
                     if is_pdf_url(link):
                         if self._wanted_pdf(link):
-                            yield Discovered(url=link, source_id=self.source_id)
+                            yield Discovered(
+                                url=link,
+                                source_id=self.source_id,
+                                title=title_from_context(context),
+                                context=context or None,
+                            )
                     elif depth + 1 <= self.crawl.max_depth and self._in_scope(link):
                         frontier.pending.append((link, depth + 1))
             if self.store is not None:

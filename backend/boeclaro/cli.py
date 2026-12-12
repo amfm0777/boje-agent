@@ -36,6 +36,10 @@ def main() -> None:
     """Herramientas de BOE·BOJA Claro."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    from boeclaro.envfile import load_dotenv
+
+    # .env en la carpeta actual o en la raíz del repo (está en .gitignore)
+    load_dotenv(Path(".env")) or load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 
 def _report(origin: str, result: IngestResult) -> None:
@@ -138,6 +142,12 @@ def crawl(
     max_pages: Annotated[
         int, typer.Option(min=1, help="Páginas HTML como máximo por rastreo.")
     ] = DEFAULT_MAX_PAGES,
+    match: Annotated[
+        list[str] | None,
+        typer.Option(
+            help="Solo PDF cuyo título o texto contenga esto (sin tildes; repetible = todos)."
+        ),
+    ] = None,
     config: ConfigOption = None,
 ) -> None:
     """Descubre PDF (sumario del BOE, boletín del BOJA o rastreo) e ingiere los nuevos."""
@@ -156,6 +166,8 @@ def crawl(
         )
         try:
             for item in discovered:
+                if match and not item.matches(match):
+                    continue
                 if not dry_run and store.find_by_url(item.url) is not None:
                     known += 1  # los PDF oficiales no cambian: no se vuelven a pedir
                     continue
@@ -164,7 +176,8 @@ def crawl(
                 found += 1
                 if dry_run:
                     label = f"{item.identifier}: " if item.identifier else ""
-                    typer.echo(f"{label}{item.url}")
+                    title = f"\n    {item.title[:160]}" if item.title else ""
+                    typer.echo(f"{label}{item.url}{title}")
                     continue
                 try:
                     _report(item.url, ingest_url(store, fetcher, item.url, item.source_id))

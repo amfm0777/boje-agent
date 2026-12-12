@@ -48,6 +48,21 @@ crawler:
 storage:
   path: "./data/store"
 
+# ---------- LLM ----------
+# Gratis con límites (la clave va en .env, nunca en este archivo):
+#   Google AI Studio (Gemini), clave en https://aistudio.google.com/apikey → GEMINI_API_KEY
+#     provider: openai_compatible
+#     base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+#     model: "gemini-2.5-flash"
+#     api_key_env: "GEMINI_API_KEY"
+#     response_format: json_schema
+#   Groq, clave en https://console.groq.com/keys → GROQ_API_KEY
+#     provider: openai_compatible
+#     base_url: "https://api.groq.com/openai/v1"
+#     model: "llama-3.3-70b-versatile"
+#     api_key_env: "GROQ_API_KEY"
+#     response_format: json_object
+#     max_input_tokens: 6000       # el plan gratuito limita tokens por minuto → trocea
 llm:
   provider: anthropic
   model: "claude-sonnet-5-5"
@@ -58,6 +73,8 @@ llm:
   max_attempts: 3                  # reintentos si el JSON no valida
   temperature: 0.2                 # solo openai_compatible (Claude la rechaza)
   effort: null                     # solo anthropic: low | medium | high | xhigh | max
+  response_format: json_schema     # solo openai_compatible: json_schema | json_object
+  rate_limit_retries: 4            # solo openai_compatible: reintentos ante 429
 
 embeddings:
   provider: local
