@@ -337,6 +337,22 @@ h2 {
   font-size: 0.9rem;
 }
 
+/* Ficha extractiva (datos sacados con reglas, sin IA) */
+.ficha {
+  margin: 1rem 0;
+}
+details.ficha > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ficha-group h3 {
+  font-size: 1rem;
+  margin: 0.8rem 0 0.2rem;
+}
+.ficha .point .muted {
+  font-size: 0.9rem;
+}
+
 .paras {
   list-style: none;
   padding: 0;

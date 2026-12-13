@@ -4,6 +4,43 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 const KIND_LABEL = { punto: "", plazo: "Plazo", cuantia: "Cuantía", vigor: "Entrada en vigor" };
 
+const FICHA_GROUPS = [
+  ["plazo", "Plazos"],
+  ["importe", "Importes"],
+  ["vigor", "Entrada en vigor"],
+  ["fecha", "Fechas mencionadas"],
+  ["recurso", "Plazos para recurrir"],
+];
+
+/** Datos sacados con reglas del texto (sin IA); cada uno enlaza a su párrafo. */
+function Ficha({ ficha, active, onSelect }) {
+  return FICHA_GROUPS.map(([kind, label]) => {
+    const items = ficha.filter((d) => d.kind === kind);
+    if (items.length === 0) return null;
+    return (
+      <div key={kind} className="ficha-group">
+        <h3>{label}</h3>
+        <ul className="points">
+          {items.map((d, i) => (
+            <li key={`${d.anchor}-${i}`} className={`point${d.anchor === active ? " lit" : ""}`}>
+              {kind !== "vigor" && <strong>{d.valor}: </strong>}
+              <span className="muted">«{d.contexto}»</span>{" "}
+              <button
+                type="button"
+                className="chip"
+                aria-label={`Ver el párrafo ${shortAnchor(d.anchor)} en el documento`}
+                onClick={() => onSelect(d.anchor)}
+              >
+                ¶ {shortAnchor(d.anchor)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  });
+}
+
 function shortAnchor(anchor) {
   return anchor.slice(anchor.indexOf("#") + 1);
 }
@@ -70,6 +107,7 @@ export default function DocViewer({ doc }) {
   }, []);
 
   const summary = doc.summary;
+  const ficha = doc.ficha ?? [];
   const points = summary ? summary.points.filter((p) => showUnverified || p.verified) : [];
   const hidden = summary ? summary.points.filter((p) => !p.verified).length : 0;
   const active = hovered ?? selected;
@@ -144,6 +182,21 @@ export default function DocViewer({ doc }) {
             verlo resaltado en el original.
           </p>
         )}
+
+        {ficha.length > 0 &&
+          (summary ? (
+            <details className="ficha">
+              <summary>Datos detectados en el texto ({ficha.length})</summary>
+              <p className="muted">Sacados automáticamente del texto, sin IA. Compruébalos en el original.</p>
+              <Ficha ficha={ficha} active={active} onSelect={select} />
+            </details>
+          ) : (
+            <section className="ficha" aria-labelledby="h-ficha">
+              <h2 id="h-ficha">Datos clave</h2>
+              <p className="muted">Sacados automáticamente del texto, sin IA. Compruébalos en el original.</p>
+              <Ficha ficha={ficha} active={active} onSelect={select} />
+            </section>
+          ))}
 
         <section aria-labelledby="h-texto">
           <h2 id="h-texto">Texto del documento</h2>

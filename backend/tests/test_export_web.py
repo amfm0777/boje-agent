@@ -27,6 +27,8 @@ def test_exporta_indice_documento_e_imagenes(tmp_path: Path) -> None:
     assert detail["page_sizes"][0] == {"n": 1, "width": 595.28, "height": 841.89}
     first = detail["paragraphs"][0]
     assert first["anchor"] == "BOE-A-2026-26020#p1-1" and first["boxes"]
+    assert {"kind": "importe", "valor": "2 euro"}.items() <= detail["ficha"][0].items()
+    assert all(d["anchor"].startswith("BOE-A-2026-26020#") for d in detail["ficha"])
     images = sorted(p.name for p in (out / "pages" / "BOE-A-2026-26020").iterdir())
     assert images == ["1.jpg", "2.jpg", "3.jpg", "4.jpg"]
     assert (out / "pages" / "BOE-A-2026-26020" / "1.jpg").read_bytes()[:2] == b"\xff\xd8"

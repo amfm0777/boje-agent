@@ -13,6 +13,7 @@ from typing import Any
 
 import pymupdf
 
+from boeclaro.agent.ficha import extract_ficha
 from boeclaro.agent.models import Document
 from boeclaro.storage import LocalStore
 
@@ -93,6 +94,7 @@ def export(store: LocalStore, out: Path) -> list[dict[str, Any]]:
             "fetched_at": document.fetched_at.isoformat(),
             "paragraphs": [p.model_dump(mode="json") for p in document.paragraphs],
             "summary": summary.model_dump(mode="json") if summary else None,
+            "ficha": [d.model_dump(mode="json") for d in extract_ficha(document)],
         }
         (out / "docs" / f"{doc_id}.json").write_text(
             json.dumps(detail, ensure_ascii=False), encoding="utf-8"

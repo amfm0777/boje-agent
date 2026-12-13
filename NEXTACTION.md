@@ -29,8 +29,11 @@
    - Ejecutar las órdenes desde la raíz del repo: `storage.path` es relativo a la carpeta actual.
    - Otros días: `boeclaro crawl --source boja --since 2026-12-01 --match malaga --config config.yaml`
      (unas 140 peticiones por boletín, a 1 por segundo).
-4. **Ficha extractiva sin IA** (opción 5): plazos, importes y fechas sacados con reglas, para
-   documentos sin resumen.
+4. ~~Ficha extractiva sin IA~~ hecho (2026-12-13): `agent/ficha.py` saca con reglas plazos,
+   importes, entrada en vigor, fechas y plazos de recurso, cada uno con el ancla de su párrafo.
+   `export-web` la añade a cada documento (`ficha`); la web la muestra abierta («Datos clave») si no
+   hay resumen y plegada («Datos detectados en el texto») si lo hay.
+   - Mejoras posibles: requisitos («estar en posesión de…»), número de plazas, órgano convocante.
 5. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con
    Gemini → `export-web` → push. Antes: mover las imágenes de página a Cloudflare R2 para que el
    repo no crezca.
