@@ -372,6 +372,28 @@ def export_web(
     typer.echo(f"Exportados {len(index)} documentos ({summarized} con resumen) en {out}")
 
 
+@app.command("upload-pages")
+def upload_pages_cmd(
+    pages: Annotated[Path, typer.Option(help="Carpeta de imágenes de página.")] = Path(
+        "web/public/data/pages"
+    ),
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Solo lista lo que se subiría.")
+    ] = False,
+) -> None:
+    """Sube a Cloudflare R2 las imágenes de página nuevas (claves R2_* en .env)."""
+    from boeclaro.r2 import R2ConfigError, R2Settings, S3ObjectStore, upload_pages
+
+    try:
+        settings = R2Settings.from_env()
+    except R2ConfigError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    result = upload_pages(pages, S3ObjectStore(settings), dry_run=dry_run)
+    verb = "Se subirían" if dry_run else "Subidas"
+    typer.echo(f"{verb} {len(result.uploaded)} imágenes a R2; {result.skipped} ya estaban.")
+
+
 @app.command()
 def worker() -> None:
     """Mantiene el contenedor worker disponible hasta implementar la cola en M6."""

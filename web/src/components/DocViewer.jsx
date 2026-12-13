@@ -4,6 +4,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 const KIND_LABEL = { punto: "", plazo: "Plazo", cuantia: "Cuantía", vigor: "Entrada en vigor" };
 
+// Imágenes de página: en el propio sitio (/data/pages) o en el bucket público de R2
+// (NEXT_PUBLIC_PAGES_BASE_URL, p. ej. https://pub-xxxx.r2.dev/pages), fijado al compilar.
+const PAGES_BASE = (process.env.NEXT_PUBLIC_PAGES_BASE_URL?.trim() || "/data/pages").replace(
+  /\/+$/,
+  "",
+);
+
 const FICHA_GROUPS = [
   ["plazo", "Plazos"],
   ["importe", "Importes"],
@@ -230,7 +237,7 @@ export default function DocViewer({ doc }) {
         {doc.page_sizes.map((page) => (
           <figure key={page.n} className="page" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
             <img
-              src={`/data/pages/${doc.id}/${page.n}.jpg`}
+              src={`${PAGES_BASE}/${doc.id}/${page.n}.jpg`}
               alt={`Página ${page.n} del documento original`}
               loading={page.n <= 2 ? "eager" : "lazy"}
             />

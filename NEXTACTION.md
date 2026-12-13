@@ -6,7 +6,19 @@
 
 1. ✅ Clave de Gemini puesta en `.env` (modelo `gemini-3.5-flash`, gratis).
 2. Revisar las subvenciones propuestas (ver más abajo) y decidir a cuáles presentarse.
-3. Nada más bloqueante. La web, Cloudflare Pages y el botón de PayPal ya funcionan.
+3. **Crear el bucket de Cloudflare R2** para las imágenes de página (necesario para la tarea
+   diaria; el código ya está listo: `boeclaro upload-pages`). Gratis hasta 10 GB, sin coste de
+   salida; Cloudflare pide una tarjeta o PayPal para activar R2 aunque no se cobre nada.
+   1. https://dash.cloudflare.com → **R2 Object Storage** → activar R2 (si lo pide) →
+      **Create bucket** → nombre `boje-agent-pages`, ubicación automática.
+   2. En el bucket → **Settings** → **Public access** → **R2.dev subdomain** → *Allow*. Copia la
+      URL pública (`https://pub-….r2.dev`).
+   3. **R2** → **Manage API tokens** → **Create API token** → permiso *Object Read & Write*,
+      solo para `boje-agent-pages`. Copia *Access Key ID* y *Secret Access Key* (el secreto solo
+      se muestra una vez). El *Account ID* aparece en la página principal de R2.
+   4. Añade a `.env` (nunca al repo): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+      y `R2_BUCKET=boje-agent-pages`. Pásame la URL pública del paso 2 (no es secreta).
+4. El botón de donar ya está arriba a la derecha en todas las páginas.
 
 ## Para la próxima sesión (Claude)
 
@@ -34,10 +46,16 @@
    `export-web` la añade a cada documento (`ficha`); la web la muestra abierta («Datos clave») si no
    hay resumen y plegada («Datos detectados en el texto») si lo hay.
    - Mejoras posibles: requisitos («estar en posesión de…»), número de plazas, órgano convocante.
-5. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con
-   Gemini → `export-web` → push. Antes: mover las imágenes de página a Cloudflare R2 para que el
-   repo no crezca.
-6. **M4** (búsqueda en el texto completo) cuando el proyecto madure. Servidor gratis posible:
+5. **Pasar las imágenes a R2** (cuando estén las claves en `.env`):
+   - `boeclaro upload-pages --dry-run` y luego `boeclaro upload-pages` (desde la raíz; solo sube
+     lo nuevo o cambiado).
+   - En Cloudflare Pages → Settings → Variables: `NEXT_PUBLIC_PAGES_BASE_URL=https://pub-….r2.dev/pages`
+     y redesplegar. Comprobar que las páginas del original se ven.
+   - Solo entonces: añadir `web/public/data/pages/` a `.gitignore` y
+     `git rm -r --cached web/public/data/pages`.
+6. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con
+   Gemini → `export-web` → `upload-pages` → push. Secretos en GitHub: `GEMINI_API_KEY` y `R2_*`.
+7. **M4** (búsqueda en el texto completo) cuando el proyecto madure. Servidor gratis posible:
    Oracle Cloud Always Free + Ollama.
 
 ## Hecho hoy
