@@ -136,7 +136,16 @@ def test_offsets_apuntan_al_texto_completo() -> None:
     ("name", "expected"),
     [
         ("https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-A-2026-26020.pdf", "BOE-A-2026-26020"),
-        ("BOJA26-238-00014-16183-01_00347409.pdf", "BOJA26-238-00014"),
+        ("BOJA26-238-00014-16183-01_00347409.pdf", "BOJA26-238-00014-16183"),
+        # Mismo boletín y mismas páginas, otra disposición: el id no debe coincidir.
+        (
+            "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00013-16272-01_00347499.pdf",
+            "BOJA26-238-00013-16272",
+        ),
+        (
+            "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00013-16270-01_00347495.pdf",
+            "BOJA26-238-00013-16270",
+        ),
         ("https://example.org/otro.pdf", "DOC-abcdef0123456789"),
     ],
 )

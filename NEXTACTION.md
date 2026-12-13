@@ -1,6 +1,6 @@
 # Próximas acciones — BOE·BOJA Claro
 
-Última actualización: 2026-12-12. Web: https://boje-agent.pages.dev/
+Última actualización: 2026-12-13. Web: https://boje-agent.pages.dev/
 
 ## Para ti (usuario)
 
@@ -21,9 +21,14 @@
      BOE-A-2026-25666 (Ronda, concurso), BOE-A-2026-25931 (UMA, Máster en Biotecnología),
      BOE-A-2026-25273 (Autoridad Portuaria de Málaga).
    - Luego `export-web`, commit y push (Cloudflare despliega solo).
-3. **Málaga en el BOJA:** la búsqueda se paró a medias.
-   - Comando: `boeclaro crawl --source boja --date 2026-12-11 --match malaga --dry-run --config config.yaml`
-   - Unas 140 peticiones por día de boletín, a 1 por segundo.
+3. ~~Málaga en el BOJA~~ hecho (2026-12-13): 5 documentos del BOJA 238 (11-12-2026) resumidos con
+   Gemini (37/38 citas verificadas). 15 documentos en la web.
+   - Se corrigió un fallo: el id del BOJA (`BOJAaa-nnn-ppppp`) usaba el nº de páginas y dos
+     disposiciones del mismo boletín se pisaban. Ahora es `BOJAaa-nnn-ppppp-rrrrr` (nº de
+     disposición). Las URL antiguas de la web redirigen con `web/public/_redirects`.
+   - Ejecutar las órdenes desde la raíz del repo: `storage.path` es relativo a la carpeta actual.
+   - Otros días: `boeclaro crawl --source boja --since 2026-12-01 --match malaga --config config.yaml`
+     (unas 140 peticiones por boletín, a 1 por segundo).
 4. **Ficha extractiva sin IA** (opción 5): plazos, importes y fechas sacados con reglas, para
    documentos sin resumen.
 5. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con

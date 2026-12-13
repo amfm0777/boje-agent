@@ -43,7 +43,9 @@ def main() -> None:
 
 
 def _report(origin: str, result: IngestResult) -> None:
-    typer.echo(f"{result.doc_id}: {result.status} ({result.paragraphs} párrafos) ← {origin}")
+    # Sin flechas ni símbolos fuera de cp1252: la consola de Windows con salida
+    # redirigida no los puede codificar y la orden fallaría tras ingerir.
+    typer.echo(f"{result.doc_id}: {result.status} ({result.paragraphs} párrafos) <- {origin}")
 
 
 @app.command()

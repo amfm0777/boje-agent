@@ -132,7 +132,40 @@
     }
   },
   {
-    "id": "BOJA26-238-00005",
+    "id": "BOJA26-238-00001-16263",
+    "source": "BOJA",
+    "title": "Anuncio de 3 de diciembre de 2026, de la Delegación Territorial de Agricultura, Pesca, Agua y Desarrollo Rural en Málaga, por el que se notifica procedimiento relativo a dos resoluciones de inactivación de explotación ganadera correspondientes a los titulares que se citan.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00001-16263-01_00347488.pdf",
+    "pages": 1,
+    "paragraphs": 27,
+    "summary": {
+      "titulo_llano": "Notificación por edicto sobre la inactivación de explotaciones ganaderas en Málaga",
+      "en_una_frase": "La Junta de Andalucía notifica públicamente a dos titulares la resolución de inactivación de sus explotaciones ganaderas al no haber podido localizarlos de forma directa.",
+      "tipo": "otro",
+      "a_quien_afecta": [
+        "Titulares de las explotaciones ganaderas incluidas en el anexo (expedientes ES290880000135-NZ y ES290960000084-EQ)"
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-238-00001-16276",
+    "source": "BOJA",
+    "title": "Resolución de 4 de diciembre de 2026, de la Universidad de Málaga, por la que se nombra Catedrático de Universidad a don Pedro Luis Cobos Cano.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00001-16276-01_00347501.pdf",
+    "pages": 1,
+    "paragraphs": 10,
+    "summary": {
+      "titulo_llano": "Nombramiento de Pedro Luis Cobos Cano como Catedrático de Universidad",
+      "en_una_frase": "Se nombra a Pedro Luis Cobos Cano como Catedrático en la Universidad de Málaga, un trámite oficial de personal que no afecta al público general.",
+      "tipo": "nombramiento",
+      "a_quien_afecta": [
+        "Pedro Luis Cobos Cano",
+        "Universidad de Málaga"
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-238-00005-16295",
     "source": "BOJA",
     "title": "Resolución de 18 de noviembre de 2026, de la Universidad de Huelva, por la que se aprueban las bases reguladoras para la concesión, en régimen de concurrencia competitiva, de becas y ayudas destinadas al alumnado de la Universidad de Huelva procedente de países en vías de desarrollo.",
     "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00005-16295-01_00347520.pdf",
@@ -149,7 +182,55 @@
     }
   },
   {
-    "id": "BOJA26-238-00014",
+    "id": "BOJA26-238-00012-16273",
+    "source": "BOJA",
+    "title": "Resolución de 4 de diciembre de 2026, de la Dirección General de Personal del Servicio Andaluz de Salud, por la que se convoca, mediante el sistema de concurso de méritos, la cobertura del puesto de cargo intermedio, próximo a quedar vacante, de Jefe/a de Sección de Gestión y Servicios en el Hospital Universitario Virgen de la Victoria de Málaga.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00012-16273-01_00347497.pdf",
+    "pages": 12,
+    "paragraphs": 202,
+    "summary": {
+      "titulo_llano": "Convocatoria para cubrir la Jefatura de Sección de Gestión y Servicios en el Hospital Virgen de la Victoria de Málaga",
+      "en_una_frase": "El Servicio Andaluz de Salud convoca mediante concurso de méritos el puesto de Jefe/a de Sección de Gestión y Servicios en el Hospital Universitario Virgen de la Victoria de Málaga.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personal previamente vinculado al Sistema Nacional de Salud como personal estatutario fijo, funcionario de carrera o laboral fijo."
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-238-00013-16270",
+    "source": "BOJA",
+    "title": "Resolución de 4 de diciembre de 2026, de la Dirección General de Personal del Servicio Andaluz de Salud, por la que se convoca, mediante el sistema de concurso de méritos, la cobertura provisional del puesto de cargo intermedio de Jefe/a de Bloque de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00013-16270-01_00347495.pdf",
+    "pages": 13,
+    "paragraphs": 237,
+    "summary": {
+      "titulo_llano": "Convocatoria para la jefatura de bloque de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga",
+      "en_una_frase": "El Servicio Andaluz de Salud convoca, por concurso de méritos, la cobertura provisional de una jefatura de bloque de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personal estatutario fijo, funcionario de carrera o laboral fijo del Sistema Nacional de Salud con titulación en Enfermería."
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-238-00013-16272",
+    "source": "BOJA",
+    "title": "Resolución de 4 de diciembre de 2026, de la Dirección General de Personal del Servicio Andaluz de Salud, por la que se convoca, mediante el sistema de concurso de méritos, la cobertura del puesto de cargo intermedio de Supervisor/a de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00013-16272-01_00347499.pdf",
+    "pages": 13,
+    "paragraphs": 231,
+    "summary": {
+      "titulo_llano": "Convocatoria para el puesto de Supervisor/a de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga",
+      "en_una_frase": "El Servicio Andaluz de Salud convoca la cobertura del puesto de cargo intermedio de Supervisor/a de Enfermería en el Hospital Universitario Virgen de la Victoria de Málaga mediante concurso de méritos.",
+      "tipo": "convocatoria",
+      "a_quien_afecta": [
+        "Personal sanitario estatutario fijo, funcionario de carrera o laboral fijo con titulación en Enfermería vinculado al Sistema Nacional de Salud"
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-238-00014-16183",
     "source": "BOJA",
     "title": "Orden de 3 de diciembre de 2026, por la que se regulan y convocan para el año 2026 los Premios Andalucía + Social en el ámbito de los Servicios Sociales de Andalucía.",
     "url": "https://www.juntadeandalucia.es/boja/2026/238/BOJA26-238-00014-16183-01_00347409.pdf",

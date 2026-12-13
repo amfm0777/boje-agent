@@ -129,7 +129,7 @@ def test_cli_ingest_file(tmp_path: Path) -> None:
     second = runner.invoke(app, ["ingest", "--file", str(pdf), "--config", str(config)])
 
     assert first.exit_code == 0, first.output
-    assert "BOJA26-238-00005: nuevo" in first.output
+    assert "BOJA26-238-00005-16295: nuevo" in first.output
     assert "duplicado" in second.output
 
 
