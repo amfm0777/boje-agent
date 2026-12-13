@@ -4,68 +4,59 @@
 
 ## Para ti (usuario)
 
-1. ✅ Clave de Gemini puesta en `.env` (modelo `gemini-3.5-flash`, gratis).
-2. Revisar las subvenciones propuestas (ver más abajo) y decidir a cuáles presentarse.
-3. ✅ Bucket de Cloudflare R2 creado y claves en `.env` (pasos de referencia, por si hay que
-   rehacerlo). Gratis hasta 10 GB, sin coste de salida.
-   1. https://dash.cloudflare.com → **R2 Object Storage** → activar R2 (si lo pide) →
-      **Create bucket** → nombre `boje-agent-pages`, ubicación automática.
-   2. En el bucket → **Settings** → **Public access** → **R2.dev subdomain** → *Allow*. Copia la
-      URL pública (`https://pub-….r2.dev`).
-   3. **R2** → **Manage API tokens** → **Create API token** → permiso *Object Read & Write*,
-      solo para `boje-agent-pages`. Copia *Access Key ID* y *Secret Access Key* (el secreto solo
-      se muestra una vez). El *Account ID* aparece en la página principal de R2.
-   4. Añade a `.env` (nunca al repo): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
-      y `R2_BUCKET=boje-agent-pages`. Pásame la URL pública del paso 2 (no es secreta).
-4. El botón de donar ya está arriba a la derecha en todas las páginas.
+1. Revisar las subvenciones propuestas (ver más abajo) y decidir a cuáles presentarse.
+2. **Para la tarea diaria** (cuando quieras montarla): en GitHub → repo `boje-agent` → Settings →
+   Secrets and variables → Actions → *New repository secret*, crear con los mismos valores que en
+   `.env`: `GEMINI_API_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` y
+   `R2_BUCKET`. Claude no puede verlos ni copiarlos por ti.
+3. Ya hecho: clave de Gemini y claves de R2 en `.env`; bucket `boje-agent-pages` con acceso público;
+   botón de donar arriba a la derecha en todas las páginas.
 
 ## Para la próxima sesión (Claude)
 
-1. ~~Probar Gemini gratis~~ hecho: los 10 documentos tienen resumen (46/47 puntos verificados con Gemini).
-   Detalle anterior: **Probar Gemini gratis** (cuando exista `GEMINI_API_KEY` en `.env`; `config.yaml` local ya
-   apunta a `gemini-2.5-flash`):
-   - `cd backend && .venv/Scripts/python -m boeclaro.cli summarize --doc BOE-A-2026-25329 --config ../config.yaml`
-   - Si el modelo no existe, consultar la lista de modelos de AI Studio y cambiar `llm.model`.
-   - Comparar calidad con el resumen hecho a mano de `BOJA26-238-00005` (13/13 citas verificadas).
-2. ~~Resumir los 9 documentos pendientes~~ hecho. (5 de Málaga añadidos hoy + 4 de la vista previa):
-   - Málaga: BOE-A-2026-25329 (Mijas, plaza), BOE-A-2026-26063 (Cortes de la Frontera, plazas),
-     BOE-A-2026-25666 (Ronda, concurso), BOE-A-2026-25931 (UMA, Máster en Biotecnología),
-     BOE-A-2026-25273 (Autoridad Portuaria de Málaga).
-   - Luego `export-web`, commit y push (Cloudflare despliega solo).
-3. ~~Málaga en el BOJA~~ hecho (2026-12-13): 5 documentos del BOJA 238 (11-12-2026) resumidos con
-   Gemini (37/38 citas verificadas). 15 documentos en la web.
-   - Se corrigió un fallo: el id del BOJA (`BOJAaa-nnn-ppppp`) usaba el nº de páginas y dos
-     disposiciones del mismo boletín se pisaban. Ahora es `BOJAaa-nnn-ppppp-rrrrr` (nº de
-     disposición). Las URL antiguas de la web redirigen con `web/public/_redirects`.
-   - Ejecutar las órdenes desde la raíz del repo: `storage.path` es relativo a la carpeta actual.
-   - Otros días: `boeclaro crawl --source boja --since 2026-12-01 --match malaga --config config.yaml`
-     (unas 140 peticiones por boletín, a 1 por segundo).
-4. ~~Ficha extractiva sin IA~~ hecho (2026-12-13): `agent/ficha.py` saca con reglas plazos,
-   importes, entrada en vigor, fechas y plazos de recurso, cada uno con el ancla de su párrafo.
-   `export-web` la añade a cada documento (`ficha`); la web la muestra abierta («Datos clave») si no
-   hay resumen y plegada («Datos detectados en el texto») si lo hay.
-   - Mejoras posibles: requisitos («estar en posesión de…»), número de plazas, órgano convocante.
-5. ~~Pasar las imágenes a R2~~ hecho (2026-12-13): 106 imágenes en el bucket `boje-agent-pages`,
-   servidas desde https://pub-1457338205ea4a92b732ab738241dddb.r2.dev/pages (fijado en
-   `web/.env.production`). `web/public/data/pages/` ya no se versiona.
-   - Flujo al añadir documentos: `export-web` → `upload-pages` → commit y push.
-   - La URL `r2.dev` tiene límite de peticiones y Cloudflare la recomienda solo para desarrollo;
-     si la web crece, conectar un dominio propio al bucket y cambiar `web/.env.production`.
-6. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con
-   Gemini → `export-web` → `upload-pages` → push. Secretos en GitHub: `GEMINI_API_KEY` y `R2_*`.
-7. **M4** (búsqueda en el texto completo) cuando el proyecto madure. Servidor gratis posible:
+1. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario (p. ej. «malaga»)
+   → `summarize` con Gemini → `export-web` → `upload-pages` → commit y push (Cloudflare despliega).
+   - Necesita los secretos del punto 2 de arriba. El almacén (`data/store`) no está en el repo:
+     decidir si se guarda como caché de Actions o se reconstruye desde las URL del índice.
+   - Respetar el rastreo responsable (1 petición por segundo) y el límite gratuito de Gemini.
+2. **Mejorar la ficha extractiva:** requisitos («estar en posesión de…»), número de plazas y órgano
+   convocante.
+3. **Dominio propio para R2** si crecen las visitas (la URL `r2.dev` tiene límite de peticiones):
+   conectar el dominio al bucket y cambiar `web/.env.production`.
+4. **M4** (búsqueda en el texto completo) cuando el proyecto madure. Servidor gratis posible:
    Oracle Cloud Always Free + Ollama.
 
-## Hecho hoy
+### Cómo se trabaja ahora (referencia)
+
+- Ejecutar las órdenes desde la raíz del repo (`storage.path` es relativo a la carpeta actual).
+- Buscar e ingerir: `boeclaro crawl --source boja --since 2026-12-01 --match malaga --config config.yaml`
+  (unas 140 peticiones por boletín, a 1 por segundo; `--dry-run` para solo listar).
+- Resumir: `boeclaro summarize --all --config config.yaml` (Gemini gratis; solo los que faltan).
+- Publicar: `boeclaro export-web --config config.yaml` → `boeclaro upload-pages` → commit y push.
+- Imágenes de página en R2: https://pub-1457338205ea4a92b732ab738241dddb.r2.dev/pages
+  (`web/.env.production`); `web/public/data/pages/` no se versiona.
+
+## Hecho el 2026-12-13
+
+- **Málaga en el BOJA:** 5 documentos del BOJA 238 (11-12-2026) resumidos con Gemini (37/38 citas
+  verificadas). 15 documentos en la web, todos con resumen.
+- **Fallo corregido:** el id del BOJA usaba el nº de páginas y dos disposiciones del mismo boletín
+  se pisaban. Ahora es `BOJAaa-nnn-ppppp-rrrrr`; resúmenes migrados y URL antiguas redirigidas
+  (`web/public/_redirects`). También se arregló el fallo de la consola de Windows con `←`.
+- **Ficha extractiva sin IA** (`agent/ficha.py`): plazos, importes, entrada en vigor, fechas y
+  plazos de recurso, cada dato con el ancla de su párrafo; en la web como «Datos clave».
+- **Botón de donar** visible arriba a la derecha en todas las páginas (antes no aparecía).
+- **Imágenes en Cloudflare R2:** `boeclaro upload-pages` (solo sube lo nuevo); 106 imágenes
+  subidas y comprobadas; el repo deja de crecer con ellas.
+- 114 tests, Ruff y mypy en verde; CI de GitHub en verde.
+
+## Hecho el 2026-12-12
 
 - M3: descubrimiento por sumario del BOE, boletín diario del BOJA y rastreo BFS reanudable
-  (`boeclaro crawl`, con `--match` para filtrar por tema, p. ej. «malaga»).
+  (`boeclaro crawl`, con `--match` para filtrar por tema).
 - Web publicada en Cloudflare Pages, con buscador en la portada y botón de donación de PayPal.
-- Resúmenes sin coste: `boeclaro import-summary` (redactados en local, citas verificadas) y
-  `boeclaro reprocess`.
-- Soporte de modelos gratuitos (Gemini/Groq): carga de `.env`, reintentos ante 429, esquema JSON
-  compatible y modo `json_object`.
-- 5 documentos de Málaga añadidos (10 en total en la web).
+- Resúmenes sin coste: `boeclaro import-summary` (redactados en local) y Gemini gratis; 10 documentos.
+- Soporte de modelos gratuitos (Gemini/Groq): carga de `.env`, reintentos ante 429.
 
 ## Subvenciones y premios posibles (búsqueda del 2026-12-12)
 

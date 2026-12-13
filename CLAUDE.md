@@ -29,7 +29,7 @@
 - **Botón de donar y R2 (2026-12-13):** el botón de la cabecera usa la página de pago del botón alojado (`https://www.paypal.com/ncp/payment/<NEXT_PUBLIC_PAYPAL_HOSTED_BUTTON_ID>`) y se ve arriba a la derecha en todas las páginas. `boeclaro/r2.py` + `boeclaro upload-pages [--dry-run]` (boto3, API S3 de R2; claves `R2_*` en `.env`); la web toma las imágenes de `NEXT_PUBLIC_PAGES_BASE_URL` (por defecto `/data/pages`). 114 tests en verde.
 - **Tarea mensual de ayudas:** tarea en la nube `trig_01H2zg4dfpScsCuSunJCBBu7` (día 1 a las 9:00 Madrid): actualiza la sección de subvenciones de `NEXTACTION.md` y avisa por Gmail si hay novedades. Borrado: `BORRAR_TAREA_CLAUDE_CHECK_SUBVENCIONES.cmd`.
 - **Decisiones:** Postgres + Alembic en M4; hasta entonces, almacén local en `storage.path`. En Windows usar `backend/.venv` (el Python de la Store falla con rutas largas al instalar `anthropic`). Con Claude no se envía `temperature`.
-- **Siguiente paso:** ver `NEXTACTION.md` (tarea diaria con Gemini en GitHub Actions).
+- **Siguiente paso:** ver `NEXTACTION.md` (tarea diaria con Gemini en GitHub Actions; antes, el usuario crea los secretos `GEMINI_API_KEY` y `R2_*` en GitHub).
 - **Imágenes en R2 (2026-12-13):** bucket `boje-agent-pages` con las 106 imágenes; URL pública en `web/.env.production` (`NEXT_PUBLIC_PAGES_BASE_URL`); `web/public/data/pages/` en `.gitignore`. Flujo: `export-web` → `upload-pages` → push.
 - **Bloqueos / pendiente del usuario:** ninguno.
 - **Última actualización:** 2026-12-13.
