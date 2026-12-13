@@ -14,3 +14,6 @@ htmlcov/
 *.egg-info/
 out/
 data/store/
+
+# Imágenes de página: se sirven desde Cloudflare R2 (boeclaro upload-pages)
+web/public/data/pages/

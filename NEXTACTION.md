@@ -6,9 +6,8 @@
 
 1. ✅ Clave de Gemini puesta en `.env` (modelo `gemini-3.5-flash`, gratis).
 2. Revisar las subvenciones propuestas (ver más abajo) y decidir a cuáles presentarse.
-3. **Crear el bucket de Cloudflare R2** para las imágenes de página (necesario para la tarea
-   diaria; el código ya está listo: `boeclaro upload-pages`). Gratis hasta 10 GB, sin coste de
-   salida; Cloudflare pide una tarjeta o PayPal para activar R2 aunque no se cobre nada.
+3. ✅ Bucket de Cloudflare R2 creado y claves en `.env` (pasos de referencia, por si hay que
+   rehacerlo). Gratis hasta 10 GB, sin coste de salida.
    1. https://dash.cloudflare.com → **R2 Object Storage** → activar R2 (si lo pide) →
       **Create bucket** → nombre `boje-agent-pages`, ubicación automática.
    2. En el bucket → **Settings** → **Public access** → **R2.dev subdomain** → *Allow*. Copia la
@@ -46,13 +45,12 @@
    `export-web` la añade a cada documento (`ficha`); la web la muestra abierta («Datos clave») si no
    hay resumen y plegada («Datos detectados en el texto») si lo hay.
    - Mejoras posibles: requisitos («estar en posesión de…»), número de plazas, órgano convocante.
-5. **Pasar las imágenes a R2** (cuando estén las claves en `.env`):
-   - `boeclaro upload-pages --dry-run` y luego `boeclaro upload-pages` (desde la raíz; solo sube
-     lo nuevo o cambiado).
-   - En Cloudflare Pages → Settings → Variables: `NEXT_PUBLIC_PAGES_BASE_URL=https://pub-….r2.dev/pages`
-     y redesplegar. Comprobar que las páginas del original se ven.
-   - Solo entonces: añadir `web/public/data/pages/` a `.gitignore` y
-     `git rm -r --cached web/public/data/pages`.
+5. ~~Pasar las imágenes a R2~~ hecho (2026-12-13): 106 imágenes en el bucket `boje-agent-pages`,
+   servidas desde https://pub-1457338205ea4a92b732ab738241dddb.r2.dev/pages (fijado en
+   `web/.env.production`). `web/public/data/pages/` ya no se versiona.
+   - Flujo al añadir documentos: `export-web` → `upload-pages` → commit y push.
+   - La URL `r2.dev` tiene límite de peticiones y Cloudflare la recomienda solo para desarrollo;
+     si la web crece, conectar un dominio propio al bucket y cambiar `web/.env.production`.
 6. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario → `summarize` con
    Gemini → `export-web` → `upload-pages` → push. Secretos en GitHub: `GEMINI_API_KEY` y `R2_*`.
 7. **M4** (búsqueda en el texto completo) cuando el proyecto madure. Servidor gratis posible:
