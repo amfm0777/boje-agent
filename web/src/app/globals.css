@@ -76,6 +76,7 @@ a {
   font-size: 1.02rem;
   text-decoration: none;
   white-space: nowrap;
+  margin-left: auto; /* siempre arriba a la derecha */
   box-shadow: 0 3px 10px rgba(217, 154, 0, 0.45);
   transition:
     transform 0.15s ease,
