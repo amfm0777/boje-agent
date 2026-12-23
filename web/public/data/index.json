@@ -132,6 +132,43 @@
     }
   },
   {
+    "id": "BOE-A-2026-26785",
+    "source": "BOE",
+    "title": "Real Decreto-ley 47/2026, de 21 de diciembre, de medidas urgentes en materia económica y empresarial.",
+    "url": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-A-2026-26785.pdf",
+    "pages": 6,
+    "paragraphs": 60,
+    "summary": {
+      "titulo_llano": "Prórroga del control sobre inversiones extranjeras y moratoria de disolución por pérdidas para empresas",
+      "en_una_frase": "El Gobierno extiende hasta finales de 2027 la supervisión de ciertas inversiones extranjeras europeas y la moratoria que evita la disolución de empresas por pérdidas sufridas durante la pandemia.",
+      "tipo": "otro",
+      "a_quien_afecta": [
+        "Empresas cotizadas en España y empresas no cotizadas receptoras de inversiones de más de 500 millones de euros",
+        "Inversores de la Unión Europea y de la Asociación Europea de Libre Comercio (AELC)",
+        "Sociedades de capital españolas, sus socios y administradores"
+      ]
+    }
+  },
+  {
+    "id": "BOE-A-2026-26919",
+    "source": "BOE",
+    "title": "Real Decreto 1111/2026, de 22 de diciembre, relativo a la seguridad general de los productos.",
+    "url": "https://www.boe.es/boe/dias/2026/12/23/pdfs/BOE-A-2026-26919.pdf",
+    "pages": 18,
+    "paragraphs": 231,
+    "summary": {
+      "titulo_llano": "Nueva reglamentación sobre la seguridad general de los productos de consumo",
+      "en_una_frase": "Actualiza el marco normativo nacional para asegurar que solo se vendan en España productos seguros y refuerza los controles de inspección en comercios e internet.",
+      "tipo": "obligacion",
+      "a_quien_afecta": [
+        "Empresarios, fabricantes, distribuidores e importadores de productos de consumo",
+        "Prestadores de mercados y servicios en línea",
+        "Consumidores y usuarios de productos no alimenticios",
+        "Autoridades de vigilancia del mercado estatales y autonómicas"
+      ]
+    }
+  },
+  {
     "id": "BOJA26-238-00001-16263",
     "source": "BOJA",
     "title": "Anuncio de 3 de diciembre de 2026, de la Delegación Territorial de Agricultura, Pesca, Agua y Desarrollo Rural en Málaga, por el que se notifica procedimiento relativo a dos resoluciones de inactivación de explotación ganadera correspondientes a los titulares que se citan.",
@@ -243,6 +280,24 @@
       "a_quien_afecta": [
         "Personas físicas",
         "Entidades e instituciones públicas y privadas"
+      ]
+    }
+  },
+  {
+    "id": "BOJA26-246-00004-16971",
+    "source": "BOJA",
+    "title": "Orden de 18 de diciembre de 2026, por la que se adoptan medidas de salud pública relativas al uso de mascarillas en centros sanitarios y sociosanitarios como medida de protección frente a las infecciones respiratorias agudas en Andalucía en la temporada de vigilancia epidemiológica 2026-2027.",
+    "url": "https://www.juntadeandalucia.es/boja/2026/246/BOJA26-246-00004-16971-01_00348195.pdf",
+    "pages": 4,
+    "paragraphs": 34,
+    "summary": {
+      "titulo_llano": "Reglas y recomendaciones sobre el uso de mascarillas en centros sanitarios y sociosanitarios de Andalucía para la temporada 2026-2027",
+      "en_una_frase": "La Junta de Andalucía establece las situaciones en las que el uso de mascarilla es recomendable u obligatorio en centros sanitarios y sociosanitarios.",
+      "tipo": "obligacion",
+      "a_quien_afecta": [
+        "Personal sanitario y de centros sociosanitarios",
+        "Pacientes y personas residentes",
+        "Acompañantes y visitantes que accedan a los centros"
       ]
     }
   }

@@ -31,5 +31,6 @@
 - **Decisiones:** Postgres + Alembic en M4; hasta entonces, almacén local en `storage.path`. En Windows usar `backend/.venv` (el Python de la Store falla con rutas largas al instalar `anthropic`). Con Claude no se envía `temperature`.
 - **Siguiente paso:** ver `NEXTACTION.md` (tarea diaria con Gemini en GitHub Actions; antes, el usuario crea los secretos `GEMINI_API_KEY` y `R2_*` en GitHub).
 - **Imágenes en R2 (2026-12-13):** bucket `boje-agent-pages` con las 106 imágenes; URL pública en `web/.env.production` (`NEXT_PUBLIC_PAGES_BASE_URL`); `web/public/data/pages/` en `.gitignore`. Flujo: `export-web` → `upload-pages` → push.
-- **Bloqueos / pendiente del usuario:** ninguno.
-- **Última actualización:** 2026-12-13.
+- **Tres documentos nuevos (2026-12-23):** BOE-A-2026-26785 (RDL 47/2026, medidas económicas), BOE-A-2026-26919 (RD 1111/2026, seguridad de los productos) y BOJA26-246-00004-16971 (mascarillas en centros sanitarios), resumidos con Gemini (30/30 verificados). 18 documentos en la web.
+- **Bloqueos / pendiente del usuario:** opcional, activar Cloudflare Web Analytics (Workers & Pages → `boje-agent` → Metrics) para ver las visitas.
+- **Última actualización:** 2026-12-23.
