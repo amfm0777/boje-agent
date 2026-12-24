@@ -1,6 +1,6 @@
 # Apartado de oposiciones: diseño
 
-Fecha: 2026-12-24. Estado: pendiente de aprobación del usuario.
+Fecha: 2026-12-24. Estado: aprobado por el usuario el 2026-12-24.
 
 ## Intención
 

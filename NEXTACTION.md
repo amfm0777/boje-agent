@@ -14,7 +14,7 @@
 
 ## Para la próxima sesión (Claude)
 
-0. **Apartado de oposiciones** (diseño pendiente de aprobación del usuario):
+0. **Apartado de oposiciones** (diseño aprobado el 2026-12-24):
    `docs/superpowers/specs/2026-12-24-oposiciones-design.md`. Para cada convocatoria se sigue la
    plantilla `data/plantillas/oposicion.md` (datos en `oposicion.json`): código y Gemini hacen el
    trabajo; Claude solo revisa los fallos. Siguiente paso: plan de la fase 1.
