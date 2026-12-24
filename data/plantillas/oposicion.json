@@ -1,0 +1,56 @@
+{
+  "oposicion": {
+    "version": "oposicion-v1",
+    "doc_id": "",
+    "denominacion": { "valor": "", "citas": [{ "ancla": "", "quote": "" }] },
+    "organismo": { "valor": "", "citas": [] },
+    "sistema": { "valor": "oposicion | concurso-oposicion", "citas": [] },
+    "plazas": [{ "turno": "libre | interna | discapacidad", "numero": 0, "citas": [] }],
+    "tasas": [{ "turno": "", "importe": 0.0, "moneda": "EUR", "citas": [] }],
+    "requisitos": [
+      { "grupo": "general | titulacion | promocion_interna", "texto": "", "citas": [] }
+    ],
+    "ejercicios": [
+      {
+        "numero": 1,
+        "turnos": ["libre"],
+        "descripcion": "",
+        "duracion": null,
+        "nota_maxima": null,
+        "nota_minima": null,
+        "citas": []
+      }
+    ],
+    "hitos": [
+      {
+        "que": "",
+        "fecha": null,
+        "plazo": {
+          "cantidad": 0,
+          "unidad": "dias_habiles | dias_naturales | meses | anios",
+          "desde": "publicacion_boe | otro",
+          "es_maximo": false
+        },
+        "citas": []
+      }
+    ],
+    "inscripcion": { "url": null, "instrucciones": "", "citas": [] },
+    "bases_externas": [{ "boletin": "", "numero": "", "fecha": null, "citas": [] }]
+  },
+  "tema": {
+    "version": "tema-v1",
+    "clave": "",
+    "enunciado": "",
+    "normas": [{ "id": "BOE-A-0000-00000", "bloques": ["a1"], "fecha_version": "" }],
+    "esquema": [{ "titulo": "", "texto": "", "citas": [{ "ancla": "BOE-A-0000-00000#a1", "quote": "" }] }],
+    "test": [
+      {
+        "pregunta": "",
+        "opciones": ["", "", "", ""],
+        "correcta": 0,
+        "explicacion": "",
+        "citas": [{ "ancla": "BOE-A-0000-00000#a1", "quote": "" }]
+      }
+    ]
+  }
+}

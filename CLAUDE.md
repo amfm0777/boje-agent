@@ -33,5 +33,6 @@
 - **Imágenes en R2 (2026-12-13):** bucket `boje-agent-pages` con las 106 imágenes; URL pública en `web/.env.production` (`NEXT_PUBLIC_PAGES_BASE_URL`); `web/public/data/pages/` en `.gitignore`. Flujo: `export-web` → `upload-pages` → push.
 - **Tres documentos nuevos (2026-12-23):** BOE-A-2026-26785 (RDL 47/2026, medidas económicas), BOE-A-2026-26919 (RD 1111/2026, seguridad de los productos) y BOJA26-246-00004-16971 (mascarillas en centros sanitarios), resumidos con Gemini (30/30 verificados). 18 documentos en la web.
 - **Visitas:** el usuario activó Cloudflare Web Analytics el 2026-12-23 (panel de Cloudflare → Web Analytics); no hay datos anteriores.
-- **Bloqueos / pendiente del usuario:** ninguno.
-- **Última actualización:** 2026-12-23.
+- **Oposiciones (2026-12-24):** diseño en `docs/superpowers/specs/2026-12-24-oposiciones-design.md` y plantilla reutilizable en `data/plantillas/oposicion.md` (+ `.json`). Sin código todavía. Para no gastar tokens, las convocatorias se procesan con código y Gemini; Claude solo revisa los fallos.
+- **Bloqueos / pendiente del usuario:** aprobar el diseño de oposiciones.
+- **Última actualización:** 2026-12-24.

@@ -169,6 +169,8 @@ descargadas a mano. El detalle de esta fase se diseña al llegar a ella.
 
 ## Restricciones
 
+- Gasto mínimo de tokens de Claude, por petición del usuario: cada convocatoria sigue la plantilla
+  `data/plantillas/oposicion.md`. El código lee de ahí los prompts, sin copiarlos.
 - Reglas del proyecto: tipos y mypy estricto, Ruff, pytest, interfaz en español y errores visibles.
 - Sin coste: Gemini gratuito y Cloudflare Pages. Un corte por límite de uso debe poder reanudarse
   sin repetir los temas ya hechos.
