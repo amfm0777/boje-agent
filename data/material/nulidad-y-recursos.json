@@ -1,0 +1,369 @@
+{
+  "clave": "nulidad-y-recursos",
+  "enunciado": "Nulidad y anulabilidad de los actos administrativos. La revisión de oficio. Los recursos administrativos: concepto, naturaleza y clases. La Jurisdicción Contenciosoadministrativa y sus órganos. El recurso contencioso-administrativo.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:02:48.588178Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2015-10565",
+      "titulo": "Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.",
+      "articulos": "47-52,106-126",
+      "versiones": {
+        "a47": "20161002",
+        "a48": "20161002",
+        "a49": "20161002",
+        "a50": "20161002",
+        "a51": "20161002",
+        "a52": "20161002",
+        "a106": "20161002",
+        "a107": "20161002",
+        "a108": "20161002",
+        "a109": "20161002",
+        "a110": "20161002",
+        "a111": "20161002",
+        "a112": "20161002",
+        "a113": "20161002",
+        "a114": "20161002",
+        "a115": "20161002",
+        "a116": "20161002",
+        "a117": "20161002",
+        "a118": "20161002",
+        "a119": "20161002",
+        "a120": "20161002",
+        "a121": "20161002",
+        "a122": "20161002",
+        "a123": "20161002",
+        "a124": "20161002",
+        "a125": "20161002",
+        "a126": "20161002"
+      }
+    },
+    {
+      "id": "BOE-A-1998-16718",
+      "titulo": "Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso-administrativa.",
+      "articulos": "1-57,68-72",
+      "versiones": {
+        "a1": "19981214",
+        "a2": "20040115",
+        "a3": "20100312",
+        "a4": "19981214",
+        "a5": "20240320",
+        "a6": "19981214",
+        "a7": "20240320",
+        "a8": "20210711",
+        "a9": "20150401",
+        "a10": "20230313",
+        "a11": "20250403",
+        "a12": "20220926",
+        "a13": "19981214",
+        "a14": "20111031",
+        "a15": "19981214",
+        "a16": "19981214",
+        "a17": "19981214",
+        "a18": "19981214",
+        "a19": "20250403",
+        "a20": "19981214",
+        "a21": "20100909",
+        "a22": "19981214",
+        "a23": "20240320",
+        "a24": "19981214",
+        "a25": "19981214",
+        "a26": "19981214",
+        "a27": "19981214",
+        "a28": "19981214",
+        "a29": "19981214",
+        "a30": "19981214",
+        "a31": "19981214",
+        "a32": "19981214",
+        "a33": "19981214",
+        "a34": "19981214",
+        "a35": "20151001",
+        "a36": "20240320",
+        "a37": "20230729",
+        "a38": "20100504",
+        "a39": "20240320",
+        "a40": "20100504",
+        "a41": "19981214",
+        "a42": "20100504",
+        "a43": "19981214",
+        "a44": "20100909",
+        "a45": "20250403",
+        "a46": "19981214",
+        "a47": "20240320",
+        "a48": "20240320",
+        "a49": "20240320",
+        "a50": "19981214",
+        "a51": "20100504",
+        "a52": "20240320",
+        "a53": "20100504",
+        "a54": "20240320",
+        "a55": "20240320",
+        "a56": "20230729",
+        "a57": "20100504",
+        "a68": "19981214",
+        "a69": "19981214",
+        "a70": "19981214",
+        "a71": "19981214",
+        "a72": "19981214"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Nulidad de pleno derecho de los actos administrativos",
+      "texto": "Los actos de las Administraciones Públicas son nulos de pleno derecho en los supuestos tasados legalmente, tales como los que lesionen derechos y libertades susceptibles de amparo constitucional, los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio, los de contenido imposible, los constitutivos de infracción penal, los dictados prescindiendo total y absolutamente del procedimiento legalmente establecido, o los contrarios al ordenamiento jurídico por los que se adquieren facultades o derechos careciendo de los requisitos esenciales.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a47",
+          "quote": "Los actos de las Administraciones Públicas son nulos de pleno derecho en los casos siguientes"
+        }
+      ]
+    },
+    {
+      "titulo": "Anulabilidad de los actos administrativos",
+      "texto": "Son anulables los actos de la Administración que incurran en cualquier infracción del ordenamiento jurídico, incluso la desviación de poder. El defecto de forma solo determina la anulabilidad cuando el acto carezca de los requisitos formales indispensables para alcanzar su fin o dé lugar a la indefensión de los interesados.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a48",
+          "quote": "Son anulables los actos de la Administración que incurran en cualquier infracción del ordenamiento jurídico, incluso la desviación de poder."
+        }
+      ]
+    },
+    {
+      "titulo": "Revisión de disposiciones y actos nulos",
+      "texto": "Las Administraciones Públicas, en cualquier momento, por iniciativa propia o a solicitud de interesado, y previo dictamen favorable del Consejo de Estado u órgano consultivo equivalente, declararán de oficio la nulidad de los actos administrativos que hayan puesto fin a la vía administrativa o no hayan sido recurridos en plazo, en los supuestos del artículo 47.1.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a106",
+          "quote": "declararán de oficio la nulidad de los actos administrativos que hayan puesto fin a la vía administrativa o que no hayan sido recurridos en plazo"
+        }
+      ]
+    },
+    {
+      "titulo": "Declaración de lesividad de actos anulables",
+      "texto": "Las Administraciones Públicas pueden impugnar ante el orden jurisdiccional contencioso-administrativo los actos favorables para los interesados que sean anulables, previa su declaración de lesividad para el interés público, la cual no podrá adoptarse una vez transcurridos cuatro años desde que se dictó el acto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a107",
+          "quote": "Las Administraciones Públicas podrán impugnar ante el orden jurisdiccional contencioso-administrativo los actos favorables para los interesados que sean anulables"
+        }
+      ]
+    },
+    {
+      "titulo": "Concepto y clases de recursos administrativos",
+      "texto": "Contra las resoluciones y actos de trámite cualificados podrán interponerse los recursos de alzada y potestativo de reposición. Asimismo, contra los actos firmes en vía administrativa solo procederá el recurso extraordinario de revisión cuando concurran circunstancias tasadas legalmente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a112",
+          "quote": "podrán interponerse por los interesados los recursos de alzada y potestativo de reposición"
+        }
+      ]
+    },
+    {
+      "titulo": "Extensión y límites de la Jurisdicción Contencioso-administrativa",
+      "texto": "Los Juzgados y Tribunales del orden contencioso-administrativo conocerán de las pretensiones que se deduzcan en relación con la actuación de las Administraciones públicas sujeta al Derecho Administrativo, con las disposiciones generales de rango inferior a la Ley y con los Decretos legislativos cuando excedan los límites de la delegación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a1",
+          "quote": "conocerán de las pretensiones que se deduzcan en relación con la actuación de las Administraciones públicas sujeta al Derecho Administrativo"
+        }
+      ]
+    },
+    {
+      "titulo": "Órganos de la Jurisdicción Contencioso-administrativa",
+      "texto": "El orden jurisdiccional contencioso-administrativo se halla integrado por los Juzgados de lo Contencioso-administrativo, los Juzgados Centrales de lo Contencioso-administrativo, las Salas de lo Contencioso-administrativo de los Tribunales Superiores de Justicia, la Sala de lo Contencioso-administrativo de la Audiencia Nacional y la Sala de lo Contencioso-administrativo del Tribunal Supremo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a6",
+          "quote": "El orden jurisdiccional contencioso-administrativo se halla integrado por los siguientes órganos"
+        }
+      ]
+    },
+    {
+      "titulo": "Admisibilidad del recurso contencioso-administrativo",
+      "texto": "El recurso contencioso-administrativo es admisible en relación con las disposiciones de carácter general y con los actos expresos y presuntos de la Administración pública que pongan fin a la vía administrativa, ya sean definitivos o de trámite cualificado, así como contra la inactividad y la vía de hecho.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a25",
+          "quote": "El recurso contencioso-administrativo es admisible en relación con las disposiciones de carácter general y con los actos expresos y presuntos"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "Según el artículo 47 de la Ley 39/2015, ¿cuál de los siguientes actos es nulo de pleno derecho?",
+      "opciones": [
+        "Los dictados fuera del tiempo establecido cuando así lo imponga la naturaleza del término o plazo.",
+        "Los actos de la Administración que carezcan de los requisitos formales indispensables para alcanzar su fin.",
+        "Los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio.",
+        "Los que incurran en cualquier infracción del ordenamiento jurídico, incluida la desviación de poder."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 47.1.b establece que son nulos de pleno derecho los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio. El resto de supuestos corresponden a anulabilidad o infracciones ordinarias.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a47",
+          "quote": "Los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio."
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con el artículo 48, ¿cuándo el defecto de forma determinará la anulabilidad de un acto administrativo?",
+      "opciones": [
+        "Únicamente cuando lo solicite expresamente el interesado en el plazo de diez días.",
+        "Siempre que exista cualquier tipo de infracción formal.",
+        "En ningún caso el defecto de forma afecta a la validez del acto.",
+        "Cuando el acto carezca de los requisitos formales indispensables para alcanzar su fin o dé lugar a la indefensión de los interesados."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 48.2 dispone que el defecto de forma solo determinará la anulabilidad cuando el acto carezca de los requisitos formales indispensables para alcanzar su fin o dé lugar a la indefensión de los interesados.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a48",
+          "quote": "el defecto de forma sólo determinará la anulabilidad cuando el acto carezca de los requisitos formales indispensables para alcanzar su fin o dé lugar a la indefensión de los interesados."
+        }
+      ]
+    },
+    {
+      "pregunta": "En la revisión de oficio de disposiciones y actos nulos (artículo 106), cuando el procedimiento se hubiera iniciado de oficio, ¿qué efecto produce el transcurso del plazo de seis meses sin dictarse resolución?",
+      "opciones": [
+        "La desestimación presunta.",
+        "La caducidad del procedimiento.",
+        "La estimación por silencio administrativo.",
+        "La convalidación automática del acto."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 106.5 señala que cuando el procedimiento se hubiera iniciado de oficio, el transcurso del plazo de seis meses desde su inicio sin dictarse resolución producirá la caducidad del mismo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a106",
+          "quote": "Cuando el procedimiento se hubiera iniciado de oficio, el transcurso del plazo de seis meses desde su inicio sin dictarse resolución producirá la caducidad del mismo."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 107, ¿cuál es el plazo máximo para adoptar la declaración de lesividad de los actos anulables?",
+      "opciones": [
+        "Cuatro años desde que se dictó el acto administrativo.",
+        "Cinco años conforme a la prescripción general.",
+        "Tres meses desde que se dictó el acto.",
+        "Seis meses desde la iniciación del procedimiento."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 107.2 establece que la declaración de lesividad no podrá adoptarse una vez transcurridos cuatro años desde que se dictó el acto administrativo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a107",
+          "quote": "La declaración de lesividad no podrá adoptarse una vez transcurridos cuatro años desde que se dictó el acto administrativo"
+        }
+      ]
+    },
+    {
+      "pregunta": "Conforme al artículo 116 de la Ley 39/2015, ¿cuál de las siguientes es una causa de inadmisión de los recursos administrativos?",
+      "opciones": [
+        "Carecer de legitimación el recurrente.",
+        "Haber presentado el recurso en un formato electrónico distinto al requerido.",
+        "No haber aportado la firma digital del representante legal en todo caso.",
+        "Fundamentar el recurso exclusivamente en la anulabilidad del acto."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 116 enumera las causas de inadmisión, entre las cuales se encuentra explícitamente el carecer de legitimación el recurrente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a116",
+          "quote": "b) Carecer de legitimación el recurrente."
+        }
+      ]
+    },
+    {
+      "pregunta": "De conformidad con el artículo 1 de la Ley reguladora de la Jurisdicción Contenciosoadministrativa, ¿conoce este orden jurisdiccional de los Decretos legislativos?",
+      "opciones": [
+        "Sí, exclusivamente cuando excedan los límites de la delegación.",
+        "Sí, en todos los casos con independencia de los límites de la delegación.",
+        "No, en ningún caso por tener rango de ley formal.",
+        "Solo cuando sean ratificados por las Cortes Generales."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 1.1 indica que los órganos de este orden conocerán de las pretensiones en relación con la actuación sujeta al Derecho Administrativo, disposiciones generales de rango inferior a la Ley y Decretos legislativos cuando excedan los límites de la delegación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a1",
+          "quote": "con las disposiciones generales de rango inferior a la Ley y con los Decretos legislativos cuando excedan los límites de la delegación."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 3 de la Ley de la Jurisdicción Contenciosoadministrativa, ¿qué cuestión NO corresponde a este orden jurisdiccional?",
+      "opciones": [
+        "La responsabilidad patrimonial de las Administraciones públicas.",
+        "Los contratos administrativos y actos de preparación y adjudicación.",
+        "Los conflictos de jurisdicción entre los Juzgados y Tribunales y la Administración pública.",
+        "La protección jurisdiccional de los derechos fundamentales en relación con los actos del Gobierno."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 3.c excluye expresamente del orden contencioso-administrativo los conflictos de jurisdicción entre los Juzgados y Tribunales y la Administración pública.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a3",
+          "quote": "c) Los conflictos de jurisdicción entre los Juzgados y Tribunales y la Administración pública y los conflictos de atribuciones entre órganos de una misma Administración."
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con el artículo 6 de la Ley 29/1998, ¿cuál de los siguientes órganos integra el orden jurisdiccional contencioso-administrativo?",
+      "opciones": [
+        "Las Audiencias Provinciales.",
+        "Los Tribunales Económico-Administrativos Regionales.",
+        "Los Juzgados de lo Mercantil.",
+        "Los Juzgados Centrales de lo Contencioso-administrativo."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 6 enumera los órganos integrantes del orden, incluyendo de forma expresa a los Juzgados Centrales de lo Contencioso-administrativo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a6",
+          "quote": "b) Juzgados Centrales de lo Contencioso-administrativo."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 28 de la Ley reguladora de la Jurisdicción Contenciosoadministrativa, ¿es admisible el recurso contra actos confirmatorios?",
+      "opciones": [
+        "Sí, si se fundamenta en causas de nulidad de pleno derecho.",
+        "Sí, siempre que se interponga en el plazo de dos meses.",
+        "Solo cuando se trate de actos dictados por la Administración General del Estado.",
+        "No es admisible el recurso respecto de los actos que sean reproducción de otros anteriores definitivos y firmes y los confirmatorios de actos consentidos."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 28 establece claramente que no es admisible el recurso contencioso-administrativo respecto de los actos que sean reproducción de otros anteriores definitivos y firmes y los confirmatorios de actos consentidos por no haber sido recurridos en tiempo y forma.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a28",
+          "quote": "No es admisible el recurso contencioso-administrativo respecto de los actos que sean reproducción de otros anteriores definitivos y firmes y los confirmatorios de actos consentidos por no haber sido recurridos en tiempo y forma."
+        }
+      ]
+    },
+    {
+      "pregunta": "Conforme al artículo 46, ¿cuál es el plazo general para interponer el recurso contencioso-administrativo contra un acto expreso que ponga fin a la vía administrativa?",
+      "opciones": [
+        "Un mes.",
+        "Diez días.",
+        "Dos meses.",
+        "Seis meses."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 46.1 dispone que el plazo para interponer el recurso contencioso-administrativo será de dos meses contados desde el día siguiente al de la publicación de la disposición o al de la notificación o publicación del acto expreso.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1998-16718#a46",
+          "quote": "El plazo para interponer el recurso contencioso-administrativo será de dos meses contados desde el día siguiente al de la publicación de la disposición impugnada o al de la notificación o publicación del acto que ponga fin a la vía administrativa, si fuera expreso."
+        }
+      ]
+    }
+  ],
+  "descartes": []
+}

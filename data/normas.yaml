@@ -42,6 +42,7 @@ claves:
       - titulo: Tratado de Funcionamiento de la Unión Europea (artículo 288)
         url: https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:12016E/TXT
   - clave: acto-administrativo
+    parcial: true # el concepto y las clases son doctrina
     patron: "^El acto administrativo"
     normas: [{ ref: Ley 39/2015, articulos: "34-46,97-105" }]
   - clave: procedimiento-administrativo

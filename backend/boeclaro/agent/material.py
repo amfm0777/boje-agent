@@ -8,6 +8,7 @@ segunda comprobación en la que el modelo responde sin ver la solución.
 from __future__ import annotations
 
 import random
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -110,11 +111,17 @@ def _baraja(pregunta: Pregunta) -> Pregunta:
     )
 
 
+def _otro_alfabeto(*textos: str) -> bool:
+    """Los modelos cuelan a veces letras o cifras de otra escritura («१५ días»)."""
+    return any(ch.isalnum() and ord(ch) >= 0x250 for t in textos for ch in t)
+
+
 def _valida(p: Pregunta) -> bool:
     return (
         len(p.opciones) == 4
         and len({o.strip().lower() for o in p.opciones}) == 4
         and 0 <= p.correcta < 4
+        and not _otro_alfabeto(p.pregunta, p.explicacion, *p.opciones)
     )
 
 
@@ -169,10 +176,12 @@ def generar(
 
     esquema: list[PuntoEsquema] = []
     for punto in generado.esquema:
-        if citas := citas_validas(punto.citas):
-            esquema.append(punto.model_copy(update={"citas": citas}))
+        citas = citas_validas(punto.citas)
+        if citas and not _otro_alfabeto(punto.titulo, punto.texto):
+            titulo = re.sub(r"^\d+[.)]\s*", "", punto.titulo)  # la web ya numera
+            esquema.append(punto.model_copy(update={"citas": citas, "titulo": titulo}))
         else:
-            descartes.append(f"punto sin cita válida: {punto.titulo}")
+            descartes.append(f"punto no válido: {punto.titulo}")
     test: list[Pregunta] = []
     for p in generado.test:
         citas = citas_validas(p.citas)

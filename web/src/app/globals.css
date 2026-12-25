@@ -488,6 +488,10 @@ details.ficha > summary {
 .oposicion h3 {
   scroll-margin-top: 6rem; /* cabecera fija */
 }
+.oposicion .chip,
+.oposicion .badge {
+  white-space: nowrap;
+}
 .oposicion .chip {
   text-decoration: none;
 }
@@ -498,6 +502,7 @@ details.ficha > summary {
 }
 .indice {
   display: flex;
+  margin-bottom: 1.5rem;
   flex-wrap: wrap;
   gap: 0.5rem;
 }

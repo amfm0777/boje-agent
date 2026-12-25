@@ -1,0 +1,305 @@
+{
+  "clave": "acto-administrativo",
+  "enunciado": "El acto administrativo: concepto, elementos y clases. Requisitos. Motivación, notificación y publicación. Eficacia y ejecutividad. La ejecución forzosa. Distinción entre acto administrativo y disposición de carácter general.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:02:43.662849Z",
+  "parcial": true,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2015-10565",
+      "titulo": "Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.",
+      "articulos": "34-46,97-105",
+      "versiones": {
+        "a34": "20161002",
+        "a35": "20161002",
+        "a36": "20161002",
+        "a37": "20161002",
+        "a38": "20161002",
+        "a39": "20161002",
+        "a40": "20161002",
+        "a41": "20161002",
+        "a42": "20161002",
+        "a43": "20161002",
+        "a44": "20161002",
+        "a45": "20161002",
+        "a46": "20161002",
+        "a97": "20161002",
+        "a98": "20161002",
+        "a99": "20161002",
+        "a100": "20161002",
+        "a101": "20161002",
+        "a102": "20161002",
+        "a103": "20161002",
+        "a104": "20161002",
+        "a105": "20161002"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Producción y contenido de los actos administrativos",
+      "texto": "Los actos administrativos se dictan por el órgano competente ajustándose a los requisitos y procedimiento establecido. Su contenido debe ajustarse al ordenamiento jurídico, ser determinado y adecuado a sus fines.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a34",
+          "quote": "se producirán por el órgano competente ajustándose a los requisitos y al procedimiento establecido."
+        }
+      ]
+    },
+    {
+      "titulo": "La motivación",
+      "texto": "Deben ser motivados con referencia de hechos y fundamentos de derecho los actos que limiten derechos subjetivos, resuelvan recursos, se separen de precedentes, rechacen pruebas, impongan sanciones, entre otros supuestos legales expresos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a35",
+          "quote": "Serán motivados, con sucinta referencia de hechos y fundamentos de derecho"
+        }
+      ]
+    },
+    {
+      "titulo": "Forma de los actos",
+      "texto": "Los actos se producen por escrito a través de medios electrónicos, salvo que su naturaleza exija otra forma. Se admite la constancia escrita de actos verbales o la refundición de actos de la misma naturaleza en un único acto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a36",
+          "quote": "Los actos administrativos se producirán por escrito a través de medios electrónicos, a menos que su naturaleza exija otra forma"
+        }
+      ]
+    },
+    {
+      "titulo": "Inderogabilidad singular",
+      "texto": "Las resoluciones administrativas de carácter particular no pueden vulnerar lo establecido en una disposición de carácter general. Son nulas las resoluciones que incurran en esta vulneración.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a37",
+          "quote": "Las resoluciones administrativas de carácter particular no podrán vulnerar lo establecido en una disposición de carácter general"
+        }
+      ]
+    },
+    {
+      "titulo": "Eficacia y ejecutividad",
+      "texto": "Los actos sujetos al Derecho Administrativo se presumen válidos y producen efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa. La eficacia queda demorada cuando lo exija el contenido del acto o esté supeditada a su notificación, publicación o aprobación superior.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a39",
+          "quote": "se presumirán válidos y producirán efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones generales de la notificación",
+      "texto": "La notificación se cursará en diez días y se practicará preferentemente por medios electrónicos cuando el interesado esté obligado. Debe contener el texto íntegro, recursos, plazos y órgano competente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a40",
+          "quote": "Toda notificación deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado"
+        }
+      ]
+    },
+    {
+      "titulo": "Práctica de notificaciones en papel y por medios electrónicos",
+      "texto": "Las notificaciones electrónicas se realizan por comparecencia en la sede electrónica o dirección electrónica habilitada. Las de papel se ponen a disposición en sede electrónica o se practican en el domicilio intentándose dos veces.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a43",
+          "quote": "Las notificaciones por medios electrónicos se practicarán mediante comparecencia en la sede electrónica de la Administración u Organismo actuante"
+        }
+      ]
+    },
+    {
+      "titulo": "Notificación infructuosa y publicación",
+      "texto": "Si los interesados son desconocidos, se ignora el lugar de la notificación o esta no se ha podido practicar, se notifica con un anuncio en el BOE. Los actos se publican cuando lo ordenen las normas del procedimiento o lo aconsejen razones de interés público; la publicación sustituye a la notificación si el acto se dirige a una pluralidad indeterminada de personas o forma parte de un procedimiento selectivo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a44",
+          "quote": "la notificación se hará por medio de un anuncio publicado en el «Boletín Oficial del Estado»."
+        }
+      ]
+    },
+    {
+      "titulo": "Ejecución forzosa y sus medios",
+      "texto": "Las Administraciones pueden proceder a la ejecución forzosa, previo apercibimiento. Los medios son el apremio sobre el patrimonio, la ejecución subsidiaria, la multa coercitiva y la compulsión sobre las personas, respetando la proporcionalidad.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a100",
+          "quote": "La ejecución forzosa por las Administraciones Públicas se efectuará, respetando siempre el principio de proporcionalidad, por los siguientes medios"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿En qué plazo máximo debe cursarse toda notificación a partir de la fecha en que el acto haya sido dictado?",
+      "opciones": [
+        "Quince días",
+        "Cinco días",
+        "Diez días",
+        "Un mes"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 40.2 establece que toda notificación deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a40",
+          "quote": "Toda notificación deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado"
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 37, ¿qué ocurre con las resoluciones administrativas particulares que vulneren una disposición reglamentaria?",
+      "opciones": [
+        "Son nulas",
+        "Son válidas pero ineficaces",
+        "Son meramente anulables",
+        "Están sujetas a convalidación automática"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 37.2 dispone expresamente que son nulas las resoluciones administrativas que vulneren lo establecido en una disposición reglamentaria.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a37",
+          "quote": "Son nulas las resoluciones administrativas que vulneren lo establecido en una disposición reglamentaria"
+        }
+      ]
+    },
+    {
+      "pregunta": "Cuando una notificación electrónica sea de carácter obligatorio y no se acceda a su contenido, ¿cuándo se entiende rechazada?",
+      "opciones": [
+        "A los quince días hábiles",
+        "A los diez días naturales",
+        "Al mes de su puesta a disposición",
+        "A los cinco días naturales"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 43.2 señala que se entenderá rechazada cuando hayan transcurrido diez días naturales desde la puesta a disposición sin acceder a su contenido.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a43",
+          "quote": "se entenderá rechazada cuando hayan transcurrido diez días naturales desde la puesta a disposición de la notificación"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál de los siguientes actos NO requiere ser motivado obligatoriamente según el artículo 35?",
+      "opciones": [
+        "Los actos que limiten derechos subjetivos",
+        "Las propuestas de resolución en procedimientos de carácter sancionador",
+        "Los actos de trámite ordinario no incluidos expresamente en la ley",
+        "Los actos que rechacen pruebas propuestas por los interesados"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 35 enumera los supuestos tasados de motivación, entre los que no figuran los actos de trámite ordinario genéricos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a35",
+          "quote": "Serán motivados, con sucinta referencia de hechos y fundamentos de derecho:"
+        }
+      ]
+    },
+    {
+      "pregunta": "Si intentada la notificación en el domicilio del interesado nadie se hiciera cargo de ella, ¿cómo debe procederse con el segundo intento?",
+      "opciones": [
+        "Se remite por correo electrónico de forma obligatoria",
+        "Debe realizarse en una hora distinta dentro de los tres días siguientes, guardando un margen de tres horas",
+        "Debe publicarse directamente en el BOE",
+        "Debe repetirse en el mismo horario exacto"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 42.2 exige repetirlo por una sola vez y en una hora distinta dentro de los tres días siguientes, con al menos un margen de diferencia de tres horas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a42",
+          "quote": "intento que se repetirá por una sola vez y en una hora distinta dentro de los tres días siguientes"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué medio de ejecución forzosa se aplica cuando se trata de actos que no siendo personalísimos pueden ser realizados por sujeto distinto del obligado?",
+      "opciones": [
+        "Compulsión sobre las personas",
+        "Ejecución subsidiaria",
+        "Multa coercitiva",
+        "Apremio sobre el patrimonio"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 102.1 establece que habrá lugar a la ejecución subsidiaria cuando se trate de actos no personalísimos realizados por sujeto distinto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a102",
+          "quote": "Habrá lugar a la ejecución subsidiaria cuando se trate de actos que por no ser personalísimos puedan ser realizados por sujeto distinto"
+        }
+      ]
+    },
+    {
+      "pregunta": "Con carácter general, ¿cuándo producen efectos los actos de las Administraciones Públicas sujetos al Derecho Administrativo?",
+      "opciones": [
+        "Desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa",
+        "Desde el momento de su notificación personal",
+        "Desde el momento de su ejecución material",
+        "A los veinte días de su publicación"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 39.1 dispone que se presumirán válidos y producirán efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a39",
+          "quote": "producirán efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa."
+        }
+      ]
+    },
+    {
+      "pregunta": "Cuando los interesados en un procedimiento sean desconocidos o se ignore el lugar de la notificación, ¿dónde se publicará el anuncio preceptivo?",
+      "opciones": [
+        "En el «Boletín Oficial del Estado»",
+        "En el Boletín Oficial de la Comunidad Autónoma",
+        "En la sede electrónica local únicamente",
+        "En el tablón de edictos del Ayuntamiento"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 44 señala que la notificación se hará por medio de un anuncio publicado en el «Boletín Oficial del Estado» cuando sean desconocidos o se ignore el lugar.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a44",
+          "quote": "la notificación se hará por medio de un anuncio publicado en el «Boletín Oficial del Estado»."
+        }
+      ]
+    },
+    {
+      "pregunta": "Para entrar en el domicilio de un afectado como medida de ejecución forzosa, si este no consiente, ¿qué se requiere?",
+      "opciones": [
+        "La autorización de un superior jerárquico",
+        "Un informe de la asesoría jurídica",
+        "La oportuna autorización judicial",
+        "Una orden del alcalde"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 100.3 indica que si fuese necesario entrar en el domicilio se deberá obtener el consentimiento del titular o, en su defecto, la oportuna autorización judicial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a100",
+          "quote": "las Administraciones Públicas deberán obtener el consentimiento del mismo o, en su defecto, la oportuna autorización judicial."
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con el artículo 98, los actos de las Administraciones Públicas serán inmediatamente ejecutivos, salvo que:",
+      "opciones": [
+        "Transcurran más de diez días sin notificar",
+        "Se trate de una resolución de un procedimiento sancionador contra la que quepa recurso en vía administrativa",
+        "Lo ordene un funcionario de inferior rango",
+        "El interesado solicite una prórroga por escrito"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 98.1.b) exceptúa la ejecutividad inmediata cuando se trate de un procedimiento sancionador contra el que quepa algún recurso en vía administrativa.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a98",
+          "quote": "Se trate de una resolución de un procedimiento de naturaleza sancionadora contra la que quepa algún recurso en vía administrativa"
+        }
+      ]
+    }
+  ],
+  "descartes": []
+}

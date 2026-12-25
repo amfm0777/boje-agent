@@ -10,7 +10,6 @@ from typing import Annotated
 import typer
 from pydantic import ValidationError
 
-from boeclaro import cli
 from boeclaro.agent.calendario import load_festivos
 from boeclaro.agent.fetch import Fetcher, FetchError
 from boeclaro.agent.material import (
@@ -39,6 +38,10 @@ from boeclaro.llm.ask import load_prompt
 from boeclaro.llm.base import LlmError
 from boeclaro.storage import LocalStore
 
+ConfigOption = Annotated[
+    Path | None,
+    typer.Option("--config", help="Ruta del YAML (por defecto, CONFIG_PATH o config.yaml)."),
+]
 DataOption = Annotated[Path, typer.Option("--data", help="Carpeta de datos versionados.")]
 DATA = Path("data")
 app = typer.Typer()
@@ -64,9 +67,11 @@ def oposicion(
         typer.Option("--fecha-publicacion", formats=["%Y-%m-%d"], help="Para el BOJA."),
     ] = None,
     data: DataOption = DATA,
-    config: cli.ConfigOption = None,
+    config: ConfigOption = None,
 ) -> None:
     """Extrae y verifica los datos de las convocatorias de oposición."""
+    from boeclaro import cli  # aquí: cli importa este módulo al cargarse
+
     cfg = load_config(config)
     store = LocalStore(cfg.storage.path)
     ids = list(doc or []) + (store.document_ids() if all_docs else [])
@@ -120,7 +125,7 @@ def oposicion(
 
 
 @app.command()
-def normas(data: DataOption = DATA, config: cli.ConfigOption = None) -> None:
+def normas(data: DataOption = DATA, config: ConfigOption = None) -> None:
     """Busca en el BOE las normas citadas en los temarios que aún no están en la tabla."""
     cfg = load_config(config)
     store = LocalStore(cfg.storage.path)
@@ -163,9 +168,11 @@ def material(
         bool, typer.Option("--revisar", help="Solo comprueba si han cambiado las normas.")
     ] = False,
     data: DataOption = DATA,
-    config: cli.ConfigOption = None,
+    config: ConfigOption = None,
 ) -> None:
     """Genera esquema y test de los temas que faltan; se puede cortar y repetir."""
+    from boeclaro import cli  # aquí: cli importa este módulo al cargarse
+
     cfg = load_config(config)
     store = LocalStore(cfg.storage.path)
     op = store.get_oposicion(doc)

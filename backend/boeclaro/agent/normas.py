@@ -60,6 +60,7 @@ class Clave(_Base):
     patron: str
     normas: list[RefArticulos] = Field(default_factory=list)
     externos: list[Externo] = Field(default_factory=list)
+    parcial: bool = False  # parte del tema es doctrina, no norma
 
 
 class TablaNormas(_Base):
@@ -146,7 +147,9 @@ def fuentes(texto: str, tabla: TablaNormas) -> FuentesTema:
             if re.search(c.patron, texto, re.IGNORECASE):
                 enlaces = [_enlace(r.ref, tabla, r.articulos) for r in c.normas]
                 enlaces += [Enlace(ref=x.titulo, titulo=x.titulo, url=x.url) for x in c.externos]
-                return FuentesTema(clave=c.clave, enlaces=enlaces, parcial=bool(c.externos))
+                return FuentesTema(
+                    clave=c.clave, enlaces=enlaces, parcial=c.parcial or bool(c.externos)
+                )
     enlaces = [_enlace(r, tabla) for r in refs] + ue
     digest = hashlib.sha256(normalize(texto).encode()).hexdigest()[:12]
     parcial = bool(_SIN_TEXTO.search(texto)) or any(e.id is None for e in enlaces)

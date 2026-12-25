@@ -43,6 +43,8 @@ ancla entre corchetes. Devuelve solo el objeto `oposicion` en JSON con el esquem
 - Cada dato lleva al menos una cita: el ancla exacta (sin corchetes) y un fragmento literal de hasta
   25 palabras. Cita todos los párrafos de los que salgan las cifras que escribas.
 - `denominacion` es el cuerpo o la plaza, sin el organismo. `plazas` da el total por turno.
+- Si el sistema o las notas cambian según el turno, pon en el campo los del turno libre y explica los de
+  promoción interna en la descripción del ejercicio. `moneda` es «EUR».
 - En `ejercicios`, incluye solo las pruebas de la fase de oposición. `turnos` indica quién lo hace.
 - Escribe requisitos y ejercicios en lenguaje claro, con frases cortas y sin omitir condiciones.
 - En los hitos, pon `fecha` (AAAA-MM-DD) solo si el texto la da. Si da un plazo, rellena `plazo` y
@@ -52,6 +54,8 @@ ancla entre corchetes. Devuelve solo el objeto `oposicion` en JSON con el esquem
 - Incluye solo hitos del proceso (solicitud, listas, subsanación, exámenes, duración máxima), no
   recursos ni protección de datos.
 - En `inscripcion.url` copia solo una dirección que aparezca en el texto.
+- En `bases_externas`, una entrada por cada boletín donde estén las bases y otra por cada rectificación;
+  en `boletin`, añade «(rectificación)» si lo es. No incluyas extractos ni anuncios.
 - No incluyas el temario.
 <!-- /prompt -->
 

@@ -151,7 +151,7 @@ export default async function OposicionPage({ params }) {
               <span className="hito-fecha">
                 {h.fecha ? (
                   <>
-                    {h.es_maximo && "Como tarde, "}
+                    {h.es_maximo ? "Como tarde, el " : h.tipo === "solicitud" ? "Hasta el " : ""}
                     <time dateTime={h.fecha}>{fechaLarga(h.fecha)}</time>
                   </>
                 ) : (

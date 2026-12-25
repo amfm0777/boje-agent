@@ -13,7 +13,8 @@
       "a_quien_afecta": [
         "Órganos de gobierno y personal de la Autoridad Portuaria de Málaga"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-25329",
@@ -29,6 +30,12 @@
       "a_quien_afecta": [
         "Personas interesadas en optar a la plaza de Técnico/a de Patrimonio Histórico en el Ayuntamiento de Mijas."
       ]
+    },
+    "oposicion": {
+      "denominacion": "Técnico/a de Patrimonio Histórico",
+      "plazas": 1,
+      "fin_solicitud": "2026-12-17",
+      "fin_estimado": true
     }
   },
   {
@@ -45,7 +52,8 @@
       "a_quien_afecta": [
         "Personas interesadas en optar a la plaza de Agente Administrativo/a Intervención en el Ayuntamiento de Ronda."
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-25931",
@@ -61,7 +69,8 @@
       "a_quien_afecta": [
         "Estudiantes de posgrado e interesados en el Máster Universitario en Biotecnología y Biología Vegetal impartido por la Universidad de Málaga y la Universidad Internacional de Andalucía."
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-26020",
@@ -79,7 +88,8 @@
         "Coleccionistas de monedas",
         "Entidades bancarias y establecimientos comerciales"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-26040",
@@ -96,7 +106,8 @@
         "Miguel Ángel Santed Germán",
         "Universidad Nacional de Educación a Distancia (UNED)"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-26057",
@@ -113,6 +124,12 @@
         "Personas tituladas en Náutica y Transporte Marítimo, Ingeniería Marina, Tecnologías Marinas, Ingeniería Radioelectrónica Naval o titulaciones equivalentes.",
         "Personal funcionario de carrera de cuerpos o escalas del subgrupo A2 de la Administración para las plazas de promoción interna."
       ]
+    },
+    "oposicion": {
+      "denominacion": "Cuerpo Especial Facultativo de Marina Civil",
+      "plazas": 30,
+      "fin_solicitud": "2027-01-13",
+      "fin_estimado": true
     }
   },
   {
@@ -129,6 +146,12 @@
       "a_quien_afecta": [
         "Personas que deseen optar a un puesto de trabajo como operario/a de servicios múltiples en el Ayuntamiento de Cortes de la Frontera."
       ]
+    },
+    "oposicion": {
+      "denominacion": "Operario/a de servicios múltiples",
+      "plazas": 2,
+      "fin_solicitud": "2027-01-13",
+      "fin_estimado": true
     }
   },
   {
@@ -147,7 +170,8 @@
         "Inversores de la Unión Europea y de la Asociación Europea de Libre Comercio (AELC)",
         "Sociedades de capital españolas, sus socios y administradores"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOE-A-2026-26919",
@@ -166,7 +190,8 @@
         "Consumidores y usuarios de productos no alimenticios",
         "Autoridades de vigilancia del mercado estatales y autonómicas"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00001-16263",
@@ -182,7 +207,8 @@
       "a_quien_afecta": [
         "Titulares de las explotaciones ganaderas incluidas en el anexo (expedientes ES290880000135-NZ y ES290960000084-EQ)"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00001-16276",
@@ -199,7 +225,8 @@
         "Pedro Luis Cobos Cano",
         "Universidad de Málaga"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00005-16295",
@@ -216,7 +243,8 @@
         "Estudiantes de la Universidad de Huelva procedentes de países en vías de desarrollo",
         "Personas matriculadas en un título oficial de la Universidad de Huelva"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00012-16273",
@@ -232,7 +260,8 @@
       "a_quien_afecta": [
         "Personal previamente vinculado al Sistema Nacional de Salud como personal estatutario fijo, funcionario de carrera o laboral fijo."
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00013-16270",
@@ -248,7 +277,8 @@
       "a_quien_afecta": [
         "Personal estatutario fijo, funcionario de carrera o laboral fijo del Sistema Nacional de Salud con titulación en Enfermería."
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00013-16272",
@@ -264,7 +294,8 @@
       "a_quien_afecta": [
         "Personal sanitario estatutario fijo, funcionario de carrera o laboral fijo con titulación en Enfermería vinculado al Sistema Nacional de Salud"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-238-00014-16183",
@@ -281,7 +312,8 @@
         "Personas físicas",
         "Entidades e instituciones públicas y privadas"
       ]
-    }
+    },
+    "oposicion": null
   },
   {
     "id": "BOJA26-246-00004-16971",
@@ -299,6 +331,7 @@
         "Pacientes y personas residentes",
         "Acompañantes y visitantes que accedan a los centros"
       ]
-    }
+    },
+    "oposicion": null
   }
 ]

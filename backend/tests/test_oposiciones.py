@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime
 from functools import cache
@@ -280,6 +282,17 @@ def test_url_inventada_se_descarta() -> None:
     assert op.datos.inscripcion.instrucciones == "Modelo 790"
 
 
+def test_el_propio_documento_no_es_una_base_externa() -> None:
+    propia = {
+        "boletin": "BOE",
+        "numero": "26057",
+        "fecha": None,
+        "citas": [cita(marina(), "26057")],
+    }
+    datos = DatosOposicion.model_validate(datos_marina(bases_externas=[propia]))
+    assert construir(datos, marina(), model="m", festivos=FESTIVOS).datos.bases_externas == []
+
+
 def test_numeros_en_cifra_y_palabra() -> None:
     assert numeros("1.250,50 euros y veinte días del subgrupo A2") == {1250.5, 20.0}
 
@@ -456,6 +469,14 @@ def test_material_descarta_citas_falsas_y_respuestas_dudosas(tmp_path: Path) -> 
     assert cambios(material, {"L": arts}) == ["L#a1"]
 
 
+def test_descarta_opciones_en_otro_alfabeto() -> None:
+    data = json.loads(tema_json())
+    data["test"][0]["opciones"][1] = "१५ días"
+    data["esquema"][0]["titulo"] = "1. Plazo"
+    material = genera(Resuelve(json.dumps(data), fallos=0))
+    assert len(material.test) == 7 and material.esquema[0].titulo == "Plazo"
+
+
 def test_material_insuficiente_no_se_publica() -> None:
     with pytest.raises(MaterialError, match="4 preguntas"):
         genera(Resuelve(tema_json(), fallos=4))
@@ -498,3 +519,11 @@ def test_cli_y_exportacion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     payload = json.loads((out / "oposiciones" / f"{MARINA}.json").read_text(encoding="utf-8"))
     assert len(payload["temas"]) == 118 and "descartes" not in payload
     assert payload["temas"][0]["enlaces"][0]["id"] == "BOE-A-1978-31229"
+
+
+def test_la_cli_arranca_como_modulo() -> None:
+    """Así la lanza el contenedor worker; una importación circular la rompería."""
+    result = subprocess.run(
+        [sys.executable, "-m", "boeclaro.cli", "--help"], capture_output=True, check=False
+    )
+    assert result.returncode == 0, result.stderr.decode(errors="replace")

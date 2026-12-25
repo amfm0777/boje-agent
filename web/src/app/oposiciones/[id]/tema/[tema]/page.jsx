@@ -66,7 +66,7 @@ export default async function TemaPage({ params }) {
         Material generado con IA a partir de la norma oficial. Puede contener errores: compruébalo en
         la fuente.
         {material.parcial &&
-          " No cubre todo el tema: una parte se regula en textos que no están en la legislación consolidada del BOE."}
+          " No cubre todo el tema: hay partes que no están en la legislación consolidada del BOE (doctrina, tratados o convenios)."}
         {material.pendiente_revision && " La norma ha cambiado después de prepararlo: está pendiente de revisar."}
       </p>
 

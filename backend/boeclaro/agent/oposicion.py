@@ -250,6 +250,9 @@ def verificar(datos: DatosOposicion, document: Document) -> tuple[DatosOposicion
     bases = []
     for b in datos.bases_externas:
         nombre = f"bases en {b.boletin} {b.numero}"
+        if b.numero and document.id.endswith(f"-{b.numero}"):
+            v.descartes.append(f"{nombre}: es este mismo documento")
+            continue
         if not v.cifras(b, nombre, _cifras(b.numero)):
             continue
         citado_bases = "\n".join(v.paragraphs[c.ancla.strip()].text for c in b.citas)
