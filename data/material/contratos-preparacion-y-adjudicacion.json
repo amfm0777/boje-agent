@@ -1,0 +1,295 @@
+{
+  "clave": "contratos-preparacion-y-adjudicacion",
+  "enunciado": "Los contratos del sector público (II). La preparación del contrato: consultas, expediente de contratación y pliegos. La adjudicación del contrato: normas generales y procedimientos de adjudicación. Ejecución y extinción.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:09:18.473787Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2017-12902",
+      "titulo": "Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, por la que se transponen al ordenamiento jurídico español las Directivas del Parlamento Europeo y del Consejo 2014/23/UE y 2014/24/UE, de 26 de febrero de 2014.",
+      "articulos": "115-124,131-171,188-195,198,203,209-213",
+      "versiones": {
+        "a1-27": "20180309",
+        "a1-28": "20191106",
+        "a1-29": "20180309",
+        "a1-30": "20200206",
+        "a1-31": "20180309",
+        "a1-32": "20180309",
+        "a1-33": "20180309",
+        "a1-34": "20230302",
+        "a1-35": "20180309",
+        "a1-36": "20180309",
+        "a1-43": "20180309",
+        "a1-44": "20180309",
+        "a1-45": "20180309",
+        "a1-46": "20180309",
+        "a1-47": "20180309",
+        "a1-48": "20180309",
+        "a1-49": "20180309",
+        "a1-50": "20180309",
+        "a1-51": "20180309",
+        "a1-52": "20180309",
+        "a1-53": "20180309",
+        "a1-54": "20180309",
+        "a1-55": "20180309",
+        "a1-56": "20180309",
+        "a1-57": "20180309",
+        "a1-58": "20180309",
+        "a1-59": "20180309",
+        "a1-60": "20180309",
+        "a1-61": "20180309",
+        "a1-62": "20230101",
+        "a1-63": "20180309",
+        "a1-64": "20180309",
+        "a1-65": "20180309",
+        "a1-66": "20210423",
+        "a1-67": "20180309",
+        "a1-68": "20180309",
+        "a1-69": "20180309",
+        "a1-70": "20180309",
+        "a1-71": "20220101",
+        "a1-72": "20180309",
+        "a1-73": "20180309",
+        "a1-74": "20180309",
+        "a1-75": "20180309",
+        "a1-76": "20180309",
+        "a1-77": "20180309",
+        "a1-78": "20180309",
+        "a1-79": "20180309",
+        "a1-80": "20230101",
+        "a1-81": "20180309",
+        "a1-82": "20180309",
+        "a1-83": "20180309",
+        "a1-100": "20180309",
+        "a1-101": "20180309",
+        "a1-102": "20180309",
+        "a1-103": "20180309",
+        "a1-104": "20180309",
+        "a1-105": "20180309",
+        "a1-106": "20180309",
+        "a1-107": "20180309",
+        "a1-110": "20180309",
+        "a2-15": "20180309",
+        "a2-21": "20180309",
+        "a2-22": "20180309",
+        "a2-23": "20261119",
+        "a2-24": "20261119",
+        "a2-25": "20180309"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Consultas preliminares del mercado",
+      "texto": "Los órganos de contratación pueden realizar estudios de mercado y dirigir consultas a operadores económicos para preparar correctamente la licitación, elaborando un informe motivado que se incorpora al expediente y se publica en el perfil del contratante.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-27",
+          "quote": "Los órganos de contratación podrán realizar estudios de mercado y dirigir consultas a los operadores económicos que estuvieran activos"
+        }
+      ]
+    },
+    {
+      "titulo": "Expediente de contratación: iniciación, contenido y tramitación",
+      "texto": "La celebración de contratos exige la previa tramitación de un expediente que motive la necesidad, se refiera a la totalidad del objeto, incorpore pliegos y certificado de crédito, y se apruebe por resolución motivada. Admite tramitación urgente o de emergencia.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-28",
+          "quote": "La celebración de contratos por parte de las Administraciones Públicas requerirá la previa tramitación del correspondiente expediente"
+        }
+      ]
+    },
+    {
+      "titulo": "Contratos menores",
+      "texto": "Se consideran contratos menores los de valor estimado inferior a 40.000 euros, si son de obras, o a 15.000 euros, si son de suministro o de servicios.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-30",
+          "quote": "Se consideran contratos menores los contratos de valor estimado inferior a 40.000 euros, cuando se trate de contratos de obras"
+        },
+        {
+          "ancla": "BOE-A-2017-12902#a1-30",
+          "quote": "a 15.000 euros, cuando se trate de contratos de suministro o de servicios"
+        }
+      ]
+    },
+    {
+      "titulo": "Normas generales de adjudicación y principios",
+      "texto": "Los contratos se adjudican con arreglo a los principios de igualdad, transparencia, proporcionalidad y libre competencia, utilizando ordinariamente una pluralidad de criterios basados en la mejor relación calidad-precio y los procedimientos abierto o restringido.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-43",
+          "quote": "Los contratos que celebren las Administraciones Públicas se adjudicarán con arreglo a las normas de la presente sección."
+        }
+      ]
+    },
+    {
+      "titulo": "Proposiciones y presentación de la documentación",
+      "texto": "Las proposiciones de los interesados deben ajustarse a los pliegos, ser secretas y acompañarse de una declaración responsable que siga el formulario del documento europeo único de contratación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-51",
+          "quote": "Las proposiciones de los interesados deberán ajustarse a los pliegos y documentación que rigen la licitación"
+        }
+      ]
+    },
+    {
+      "titulo": "Extinción de los contratos",
+      "texto": "Los contratos se extinguen por su cumplimiento mediante acto formal de recepción o conformidad, o por resolución motivada derivada de causas legales como la demora, el incumplimiento culpable o el mutuo acuerdo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a2-21",
+          "quote": "Los contratos se extinguirán por su cumplimiento o por resolución, acordada de acuerdo con lo regulado en esta Subsección"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Cuál es el límite de valor estimado para considerar un contrato como contrato menor de suministro?",
+      "opciones": [
+        "30.000 euros",
+        "15.000 euros",
+        "40.000 euros",
+        "50.000 euros"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 118.1 establece que se consideran contratos menores los de valor estimado inferior a 40.000 euros para obras, o a 15.000 euros para suministros o servicios.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-30",
+          "quote": "a 15.000 euros, cuando se trate de contratos de suministro o de servicios"
+        }
+      ]
+    },
+    {
+      "pregunta": "En la tramitación de emergencia, si el contrato ha sido celebrado por la Administración General del Estado, ¿en qué plazo máximo debe darse cuenta al Consejo de Ministros?",
+      "opciones": [
+        "Quince días",
+        "Diez días",
+        "Dos meses",
+        "Treinta días"
+      ],
+      "correcta": 3,
+      "explicacion": "Según el artículo 120.1.b), se dará cuenta de dichos acuerdos al Consejo de Ministros en el plazo máximo de treinta días.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-32",
+          "quote": "se dará cuenta de dichos acuerdos al Consejo de Ministros en el plazo máximo de treinta días."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 139, ¿cuántas proposiciones puede presentar cada licitador, sin perjuicio de lo previsto sobre variantes y subasta electrónica?",
+      "opciones": [
+        "Una sola",
+        "Tantas como considere oportuno",
+        "Dos, si una de ellas es en unión temporal",
+        "Una por cada criterio de adjudicación"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 139.3 determina claramente que cada licitador no podrá presentar más de una proposición, sin perjuicio de la admisibilidad de variantes o subasta electrónica.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-51",
+          "quote": "Cada licitador no podrá presentar más de una proposición, sin perjuicio de lo dispuesto en el artículo 142 sobre admisibilidad de variantes"
+        }
+      ]
+    },
+    {
+      "pregunta": "En el procedimiento abierto simplificado, ¿cuál es el límite de valor estimado para contratos de obras?",
+      "opciones": [
+        "Inferior a 40.000 euros",
+        "Igual o inferior a 5.000.000 de euros",
+        "Igual o inferior a 2.000.000 de euros",
+        "Inferior a 500.000 euros"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 159.1.a) establece que el valor estimado debe ser igual o inferior a 2.000.000 de euros para contratos de obras.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-71",
+          "quote": "Que su valor estimado sea igual o inferior a 2.000.000 de euros en el caso de contratos de obras"
+        }
+      ]
+    },
+    {
+      "pregunta": "En el procedimiento restringido, ¿cuál es el número mínimo de empresarios a los que se invitará a presentar proposiciones?",
+      "opciones": [
+        "Cinco",
+        "Diez",
+        "No existe mínimo",
+        "Tres"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 162.2 señala que el órgano de contratación señalará el número mínimo de empresarios a los que invitará a participar, que no podrá ser inferior a cinco.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-74",
+          "quote": "que no podrá ser inferior a cinco."
+        }
+      ]
+    },
+    {
+      "pregunta": "Si el contratista incurre en demora respecto al cumplimiento del plazo total por causas imputables al mismo, ¿qué penalidades diarias puede imponer la Administración en defecto de otras previstas en los pliegos?",
+      "opciones": [
+        "0,60 euros por cada 1.000 euros del precio, IVA excluido",
+        "1 euro por cada 1.000 euros del precio",
+        "0,50 euros por cada 1.000 euros del precio",
+        "El 1 por ciento diario del precio del contrato"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 193.3 establece penalidades diarias en la proporción de 0,60 euros por cada 1.000 euros del precio del contrato, IVA excluido.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a1-105",
+          "quote": "penalidades diarias en la proporción de 0,60 euros por cada 1.000 euros del precio del contrato, IVA excluido."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 210.2, ¿en qué plazo máximo debe realizarse por parte de la Administración el acto formal y positivo de recepción o conformidad?",
+      "opciones": [
+        "Dentro de los veinte días siguientes",
+        "Dentro del mes siguiente a la entrega o realización",
+        "Dentro de los quince días siguientes",
+        "Dentro de los dos meses siguientes"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 210.2 exige un acto formal y positivo de recepción o conformidad dentro del mes siguiente a la entrega o realización del objeto del contrato.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a2-22",
+          "quote": "un acto formal y positivo de recepción o conformidad dentro del mes siguiente a la entrega o realización del objeto del contrato"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué plazo máximo de instrucción y resolución tienen los expedientes de resolución contractual según el artículo 212?",
+      "opciones": [
+        "Ocho meses",
+        "Seis meses",
+        "Tres meses",
+        "Un año"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 212.8 determina que los expedientes de resolución contractual deberán ser instruidos y resueltos en el plazo máximo de ocho meses.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2017-12902#a2-24",
+          "quote": "Los expedientes de resolución contractual deberán ser instruidos y resueltos en el plazo máximo de ocho meses."
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "punto no válido: Criterios de adjudicación",
+    "punto no válido: Clasificación de ofertas, adjudicación y formalización",
+    "punto no válido: Procedimientos de adjudicación: Abierto, Restringido y con Negociación",
+    "punto no válido: Ejecución de los contratos y prerrogativas de la Administración",
+    "pregunta con sin cita válida: ¿Cuál es el plazo general que tiene la Administración para abonar el precio del contrato desde la aprobación de las certificaciones de obra o documentos acreditativos?"
+  ]
+}

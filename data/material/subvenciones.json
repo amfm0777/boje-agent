@@ -1,0 +1,307 @@
+{
+  "clave": "subvenciones",
+  "enunciado": "El régimen jurídico de las subvenciones públicas: concepto y ámbito de aplicación. Los procedimientos de concesión. Gestión, justificación y control. El reintegro de subvenciones.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:11:04.757715Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2003-20977",
+      "titulo": "Ley 38/2003, de 17 de noviembre, General de Subvenciones.",
+      "articulos": "1-49",
+      "versiones": {
+        "a1": "20040218",
+        "a2": "20261023",
+        "a3": "20130702",
+        "a4": "20040218",
+        "a5": "20040218",
+        "a6": "20040218",
+        "a7": "20160520",
+        "a8": "20230101",
+        "a9": "20040218",
+        "a10": "20210101",
+        "a11": "20040218",
+        "a12": "20130702",
+        "a13": "20230630",
+        "a14": "20040218",
+        "a15": "20130702",
+        "a16": "20140108",
+        "a17": "20180522",
+        "a18": "20141217",
+        "a19": "20040218",
+        "a20": "20230101",
+        "a21": "20040218",
+        "a22": "20130101",
+        "a23": "20141217",
+        "a24": "20040218",
+        "a25": "20040218",
+        "a26": "20040218",
+        "a27": "20040218",
+        "a28": "20040218",
+        "a29": "20170629",
+        "a30": "20040218",
+        "a31": "20221019",
+        "a32": "20040218",
+        "a33": "20040218",
+        "a34": "20100414",
+        "a35": "20040218",
+        "a36": "20040218",
+        "a37": "20170629",
+        "a38": "20230101",
+        "a39": "20040218",
+        "a40": "20040218",
+        "a41": "20040218",
+        "a42": "20040218",
+        "a43": "20040218",
+        "a44": "20040218",
+        "a45": "20230102",
+        "a46": "20040218",
+        "a47": "20141217",
+        "a48": "20040218",
+        "a49": "20220101"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Concepto y ámbito de aplicación",
+      "texto": "La ley tiene por objeto la regulación del régimen jurídico general de las subvenciones otorgadas por las Administraciones públicas, entendiéndose por subvención toda disposición dineraria realizada sin contraprestación directa y destinada al fomento de una actividad de utilidad pública o interés social.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a1",
+          "quote": "Esta ley tiene por objeto la regulación del régimen jurídico general de las subvenciones otorgadas por las Administraciones públicas."
+        },
+        {
+          "ancla": "BOE-A-2003-20977#a2",
+          "quote": "Se entiende por subvención, a los efectos de esta ley, toda disposición dineraria realizada por cualesquiera de los sujetos contemplados en el artículo 3 de esta ley"
+        }
+      ]
+    },
+    {
+      "titulo": "Ámbito subjetivo",
+      "texto": "Se aplica a las subvenciones otorgadas por la Administración General del Estado, las entidades que integran la Administración local, y la Administración de las comunidades autónomas, así como a organismos y entidades vinculadas en el ejercicio de potestades administrativas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a3",
+          "quote": "Se entiende por Administraciones públicas a los efectos de esta ley: a) La Administración General del Estado. b) Las entidades que integran la Administración local. c) La Administración de las comunidades autónomas."
+        }
+      ]
+    },
+    {
+      "titulo": "Principios generales de gestión",
+      "texto": "La gestión de las subvenciones se realiza de acuerdo con los principios de publicidad, transparencia, concurrencia, objetividad, igualdad y no discriminación, eficacia en el cumplimiento de los objetivos y eficiencia en la asignación y utilización de los recursos públicos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a8",
+          "quote": "La gestión de las subvenciones a que se refiere esta ley se realizará de acuerdo con los siguientes principios: a) Publicidad, transparencia, concurrencia, objetividad, igualdad y no discriminación."
+        }
+      ]
+    },
+    {
+      "titulo": "Requisitos para el otorgamiento",
+      "texto": "Con carácter previo al otorgamiento de las subvenciones deberán aprobarse las normas que establezcan las bases reguladoras. Asimismo, se requiere la competencia del órgano, la existencia de crédito adecuado y suficiente, la tramitación del procedimiento, la fiscalización previa y la aprobación del gasto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a9",
+          "quote": "Con carácter previo al otorgamiento de las subvenciones, deberán aprobarse las normas que establezcan las bases reguladoras de concesión en los términos establecidos en esta ley."
+        }
+      ]
+    },
+    {
+      "titulo": "Beneficiarios y entidades colaboradoras",
+      "texto": "Tendrán la consideración de beneficiario la persona que haya de realizar la actividad que fundamentó su otorgamiento. Las entidades colaboradoras actúan en nombre y por cuenta del órgano concedente entregando y distribuyendo los fondos o colaborando en su gestión.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a11",
+          "quote": "Tendrá la consideración de beneficiario de subvenciones la persona que haya de realizar la actividad que fundamentó su otorgamiento"
+        },
+        {
+          "ancla": "BOE-A-2003-20977#a12",
+          "quote": "Será entidad colaboradora aquella que, actuando en nombre y por cuenta del órgano concedente a todos los efectos relacionados con la subvención, entregue y distribuya los fondos públicos"
+        }
+      ]
+    },
+    {
+      "titulo": "Procedimiento de concurrencia competitiva",
+      "texto": "El procedimiento ordinario de concesión se tramitará en régimen de concurrencia competitiva, mediante la comparación de las solicitudes presentadas para establecer una prelación de acuerdo con los criterios de valoración previamente fijados.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a22",
+          "quote": "El procedimiento ordinario de concesión de subvenciones se tramitará en régimen de concurrencia competitiva."
+        }
+      ]
+    },
+    {
+      "titulo": "Gestión, justificación y control",
+      "texto": "La justificación de la subvención revestirá la forma de cuenta justificativa del gasto realizado, acreditarse por módulos o mediante estados contables. El control financiero de subvenciones corresponde a la Intervención General de la Administración del Estado.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a44",
+          "quote": "La competencia para el ejercicio del control financiero de subvenciones corresponderá a la Intervención General de la Administración del Estado"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Cuál es el objeto de la Ley General de Subvenciones según su artículo 1?",
+      "opciones": [
+        "La regulación del régimen jurídico general de las subvenciones otorgadas por las Administraciones públicas.",
+        "La fijación de los presupuestos generales del Estado en materia de gasto social.",
+        "La regulación de los contratos del sector público.",
+        "La regulación exclusiva de las ayudas comunitarias europeas."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 1 establece expresamente que la ley tiene por objeto la regulación del régimen jurídico general de las subvenciones otorgadas por las Administraciones públicas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a1",
+          "quote": "Esta ley tiene por objeto la regulación del régimen jurídico general de las subvenciones otorgadas por las Administraciones públicas."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 2, ¿cuál de los siguientes supuestos NO tiene el carácter de subvención?",
+      "opciones": [
+        "Una disposición dineraria sin contraprestación directa para fomentar una actividad de interés social.",
+        "Una disposición dineraria a favor de personas públicas o privadas para el fomento de una utilidad pública.",
+        "Las prestaciones contributivas y no contributivas del Sistema de la Seguridad Social.",
+        "Una entrega dineraria sujeta al cumplimiento de un objetivo o proyecto concreto."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 2.4 dispone expresamente que no tienen carácter de subvenciones las prestaciones contributivas y no contributivas del Sistema de la Seguridad Social.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a2",
+          "quote": "No tienen carácter de subvenciones los siguientes supuestos: a) Las prestaciones contributivas y no contributivas del Sistema de la Seguridad Social."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué órgano es competente para autorizar subvenciones de la Administración General del Estado de cuantía superior a 12 millones de euros?",
+      "opciones": [
+        "El Ministro correspondiente.",
+        "El Tribunal de Cuentas.",
+        "El Consejo de Ministros o la Comisión Delegada del Gobierno para Asuntos Económicos.",
+        "La Intervención General de la Administración del Estado."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 10.2 establece que la concesión de subvenciones de cuantía superior a 12 millones de euros requerirá la previa autorización del Consejo de Ministros o de la Comisión Delegada del Gobierno para Asuntos Económicos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a10",
+          "quote": "la concesión de subvenciones de cuantía superior a 12 millones de euros requerirá la previa autorización del Consejo de Ministros o, en el caso de que así lo establezca la normativa... de la Comisión Delegada del Gobierno para Asuntos Económicos."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el procedimiento ordinario de concesión de subvenciones?",
+      "opciones": [
+        "El procedimiento de adjudicación directa mediante convenio.",
+        "El procedimiento de concesión directa.",
+        "El procedimiento abreviado por urgencia.",
+        "El procedimiento en régimen de concurrencia competitiva."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 22.1 determina que el procedimiento ordinario de concesión de subvenciones se tramitará en régimen de concurrencia competitiva.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a22",
+          "quote": "El procedimiento ordinario de concesión de subvenciones se tramitará en régimen de concurrencia competitiva."
+        }
+      ]
+    },
+    {
+      "pregunta": "En el procedimiento de concurrencia competitiva, ¿cómo se inicia siempre?",
+      "opciones": [
+        "A instancia de parte mediante solicitud del interesado.",
+        "Siempre de oficio mediante convocatoria aprobada por el órgano competente.",
+        "Mediante resolución de la Intervención General.",
+        "Por acuerdo entre el beneficiario y la entidad colaboradora."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 23.1 señala claramente que el procedimiento para la concesión de subvenciones se inicia siempre de oficio, mediante convocatoria aprobada por el órgano competente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a23",
+          "quote": "1. El procedimiento para la concesión de subvenciones se inicia siempre de oficio. 2. La iniciación de oficio se realizará siempre mediante convocatoria aprobada por el órgano competente"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo máximo general para resolver y notificar la resolución del procedimiento de concesión, salvo que una norma con rango de ley establezca uno mayor?",
+      "opciones": [
+        "Seis meses.",
+        "Tres meses.",
+        "Nueve meses.",
+        "Doce meses."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 25.4 fija que el plazo máximo para resolver y notificar la resolución del procedimiento no podrá exceder de seis meses, salvo norma con rango de ley en contrario.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a25",
+          "quote": "El plazo máximo para resolver y notificar la resolución del procedimiento no podrá exceder de seis meses, salvo que una norma con rango de ley establezca un plazo mayor"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué organismo es competente para el ejercicio del control financiero de subvenciones respecto de las otorgadas con cargo a los Presupuestos Generales del Estado?",
+      "opciones": [
+        "El órgano concedente de la subvención.",
+        "El Ministerio de Hacienda en todo caso.",
+        "El Tribunal de Cuentas exclusivamente.",
+        "La Intervención General de la Administración del Estado."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 44.3 establece que la competencia para el ejercicio del control financiero de subvenciones corresponderá a la Intervención General de la Administración del Estado, sin perjuicio de las funciones del Tribunal de Cuentas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a44",
+          "quote": "La competencia para el ejercicio del control financiero de subvenciones corresponderá a la Intervención General de la Administración del Estado, sin perjuicio de las funciones que la Constitución y las leyes atribuyan al Tribunal de Cuentas"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo de prescripción del derecho de la Administración a reconocer o liquidar el reintegro de una subvención?",
+      "opciones": [
+        "Tres años.",
+        "Cinco años.",
+        "Dos años.",
+        "Cuatro años."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 39.1 dispone que prescribirá a los cuatro años el derecho de la Administración a reconocer o liquidar el reintegro.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a39",
+          "quote": "Prescribirá a los cuatro años el derecho de la Administración a reconocer o liquidar el reintegro."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo máximo para resolver y notificar la resolución del procedimiento de reintegro?",
+      "opciones": [
+        "12 meses desde la fecha del acuerdo de iniciación.",
+        "9 meses desde el acuerdo de iniciación.",
+        "6 meses desde el acuerdo de iniciación.",
+        "24 meses desde la fecha del acuerdo de iniciación."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 42.4 establece que el plazo máximo para resolver y notificar la resolución del procedimiento de reintegro será de 12 meses desde la fecha del acuerdo de iniciación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-20977#a42",
+          "quote": "El plazo máximo para resolver y notificar la resolución del procedimiento de reintegro será de 12 meses desde la fecha del acuerdo de iniciación."
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "punto no válido: Procedimiento de concesión directa",
+    "punto no válido: El reintegro de subvenciones",
+    "pregunta con sin cita válida: Según el artículo 30, a falta de previsión en las bases reguladoras, ¿cuál es el plazo máximo para presentar la cuenta justificativa desde la finalización de la actividad?"
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "clave": "fuentes-derecho-administrativo",
+  "enunciado": "Las fuentes del derecho administrativo: concepto y clases (la Constitución, los tratados internacionales, la ley y el reglamento). Las fuentes del derecho de la Unión Europea: derecho originario y derivado (reglamentos, directivas y decisiones).",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:07:46.883381Z",
+  "parcial": true,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-1978-31229",
+      "titulo": "Constitución Española.",
+      "articulos": "9,81-97,161-164",
+      "versiones": {
+        "a9": "19781229",
+        "a81": "19781229",
+        "a82": "19781229",
+        "a83": "19781229",
+        "a84": "19781229",
+        "a85": "19781229",
+        "a86": "19781229",
+        "a87": "19781229",
+        "a88": "19781229",
+        "a89": "19781229",
+        "a90": "19781229",
+        "a91": "19781229",
+        "a92": "19781229",
+        "a93": "19781229",
+        "a94": "19781229",
+        "a95": "19781229",
+        "a96": "19781229",
+        "a97": "19781229",
+        "a161": "19781229",
+        "a162": "19781229",
+        "a163": "19781229",
+        "a164": "19781229"
+      }
+    },
+    {
+      "id": "BOE-A-2015-10565",
+      "titulo": "Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.",
+      "articulos": "127-133",
+      "versiones": {
+        "a127": "20161002",
+        "a128": "20161002",
+        "a129": "20180622",
+        "a130": "20180622",
+        "a131": "20161002",
+        "a132": "20180622",
+        "a133": "20180622"
+      }
+    },
+    {
+      "id": "BOE-A-1997-25336",
+      "titulo": "Ley 50/1997, de 27 de noviembre, del Gobierno.",
+      "articulos": "22-28",
+      "versiones": {
+        "a22": "20161002",
+        "a23": "20161002",
+        "a24": "20161002",
+        "a25": "20161002",
+        "a26": "20250403",
+        "a27": "20161002",
+        "a28": "20161002"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Sujeción al ordenamiento y principios constitucionales",
+      "texto": "Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico. La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a9",
+          "quote": "Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico."
+        }
+      ]
+    },
+    {
+      "titulo": "La Ley Orgánica y la Ley Ordinaria",
+      "texto": "Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución. Su aprobación, modificación o derogación exigirá mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a81",
+          "quote": "Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas"
+        }
+      ]
+    },
+    {
+      "titulo": "La legislación delegada: Decretos Legislativos",
+      "texto": "Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley sobre materias determinadas mediante una ley de bases para textos articulados o por una ley ordinaria para refundir textos legales. Recibirán el título de Decretos Legislativos y la delegación no podrá ser implícita, por tiempo indeterminado ni permitir subdelegación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a82",
+          "quote": "Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley"
+        }
+      ]
+    },
+    {
+      "titulo": "Los Decretos-leyes",
+      "texto": "En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes. No podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades del Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a86",
+          "quote": "En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes"
+        }
+      ]
+    },
+    {
+      "titulo": "Los Tratados Internacionales",
+      "texto": "Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. Sus disposiciones sólo podrán ser derogadas, modificadas o suspendidas en la forma prevista en los propios tratados o de acuerdo con las normas generales del Derecho internacional.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a96",
+          "quote": "Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno."
+        }
+      ]
+    },
+    {
+      "titulo": "La potestad reglamentaria y jerarquía de los reglamentos",
+      "texto": "El ejercicio de la potestad reglamentaria corresponde al Gobierno de la Nación, a los órganos de Gobierno de las Comunidades Autónomas y a los órganos de gobierno locales. Los reglamentos no podrán vulnerar la Constitución o las leyes, y se ordenarán según la jerarquía: Reales Decretos y Órdenes Ministeriales.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a128",
+          "quote": "El ejercicio de la potestad reglamentaria corresponde al Gobierno de la Nación, a los órganos de Gobierno de las Comunidades Autónomas"
+        }
+      ]
+    },
+    {
+      "titulo": "Principios de buena regulación",
+      "texto": "En el ejercicio de la iniciativa legislativa y la potestad reglamentaria, las Administraciones Públicas actuarán de acuerdo con los principios de necesidad, eficacia, proporcionalidad, seguridad jurídica, transparencia y eficiencia.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a129",
+          "quote": "En el ejercicio de la iniciativa legislativa y la potestad reglamentaria, las Administraciones Públicas actuarán de acuerdo con los principios de necesidad, eficacia, proporcionalidad, seguridad jurídica, transparencia, y eficiencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Publicidad y entrada en vigor de las normas",
+      "texto": "Las normas con rango de ley, los reglamentos y disposiciones administrativas habrán de publicarse en el diario oficial correspondiente para que entren en vigor y produzcan efectos jurídicos. La publicación del Boletín Oficial del Estado en la sede electrónica tendrá carácter oficial y auténtico.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a131",
+          "quote": "Las normas con rango de ley, los reglamentos y disposiciones administrativas habrán de publicarse en el diario oficial correspondiente para que entren en vigor y produzcan efectos jurídicos."
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Qué mayoría se exige para la aprobación, modificación o derogación de las leyes orgánicas?",
+      "opciones": [
+        "Mayoría absoluta de ambas Cámaras",
+        "Mayoría simple del Congreso",
+        "Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto",
+        "Tres quintos de ambas Cámaras"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 81.2 de la Constitución establece que la aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a81",
+          "quote": "La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 82 de la Constitución, ¿cómo debe otorgarse la delegación legislativa para la formación de textos articulados?",
+      "opciones": [
+        "Mediante una ley ordinaria",
+        "Mediante ley orgánica",
+        "Mediante Real Decreto-ley",
+        "Mediante una ley de bases"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 82.2 dispone que la delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a82",
+          "quote": "La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué título reciben las disposiciones del Gobierno que contienen legislación delegada?",
+      "opciones": [
+        "Órdenes Ministeriales",
+        "Decretos Legislativos",
+        "Reales Decretos",
+        "Decretos-leyes"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 85 de la Constitución señala que las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a85",
+          "quote": "Las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos."
+        }
+      ]
+    },
+    {
+      "pregunta": "En relación con los Decretos-leyes, ¿en qué plazo máximo debe someterse a debate y votación de totalidad en el Congreso de los Diputados?",
+      "opciones": [
+        "En el plazo de los treinta días siguientes a su promulgación",
+        "En el plazo de dos meses",
+        "En el plazo de veinte días naturales",
+        "En el plazo de los quince días siguientes a su promulgación"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 86.2 establece que los Decretos-leyes deberán ser inmediatamente sometidos a debate y votación en el plazo de los treinta días siguientes a su promulgación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a86",
+          "quote": "en el plazo de los treinta días siguientes a su promulgación."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál de las siguientes materias está expresamente excluida para la iniciativa legislativa popular?",
+      "opciones": [
+        "Legislación laboral",
+        "Procedimiento administrativo común",
+        "Materias de carácter internacional",
+        "Derecho mercantil"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 87.3 determina que no procederá la iniciativa popular en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a87",
+          "quote": "No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 96 de la Constitución, ¿cómo forman parte del ordenamiento interno los tratados internacionales?",
+      "opciones": [
+        "Desde su aprobación mediante ley orgánica",
+        "Desde su firma por el Gobierno",
+        "Una vez publicados oficialmente en España",
+        "Una vez ratificados por las Cortes Generales"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 96.1 indica que los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-31229#a96",
+          "quote": "Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno."
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con el artículo 128 de la Ley 39/2015, los reglamentos y disposiciones administrativas...",
+      "opciones": [
+        "Podrán establecer penas o sanciones si proceden del Consejo de Ministros",
+        "No podrán vulnerar la Constitución o las leyes ni tipificar delitos, faltas o infracciones administrativas",
+        "Podrán tipificar infracciones administrativas y establecer tributos si lo autoriza una ley de bases",
+        "Podrán regular materias reservadas a las Cortes Generales si hay urgencia"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 128.2 prohíbe expresamente a los reglamentos tipificar delitos, faltas o infracciones administrativas, establecer penas o sanciones, así como tributos o exacciones.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a128",
+          "quote": "no podrán tipificar delitos, faltas o infracciones administrativas, establecer penas o sanciones, así como tributos"
+        }
+      ]
+    },
+    {
+      "pregunta": "Indique cuáles son los principios de buena regulación recogidos en el artículo 129 de la Ley 39/2015:",
+      "opciones": [
+        "Oportunidad, necesidad, discrecionalidad, publicidad y eficiencia",
+        "Jerarquía, publicidad, retroactividad, seguridad jurídica y eficacia",
+        "Celeridad, eficacia, proporcionalidad, legalidad, transparencia y coste cero",
+        "Necesidad, eficacia, proporcionalidad, seguridad jurídica, transparencia y eficiencia"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 129.1 enumera los principios de necesidad, eficacia, proporcionalidad, seguridad jurídica, transparencia y eficiencia.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a129",
+          "quote": "necesidad, eficacia, proporcionalidad, seguridad jurídica, transparencia, y eficiencia."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 24 de la Ley del Gobierno, ¿cómo se ordenan los reglamentos según su jerarquía?",
+      "opciones": [
+        "1.º Acuerdos de Consejo de Ministros; 2.º Resoluciones de las Comisiones Delegadas",
+        "1.º Órdenes Ministeriales; 2.º Reales Decretos",
+        "1.º Decretos Legislativos; 2.º Reales Decretos-leyes",
+        "1.º Disposiciones del Presidente o del Consejo de Ministros; 2.º Disposiciones aprobadas por Orden Ministerial"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 24.2 de la Ley del Gobierno ordena los reglamentos en primer lugar para los aprobados por Real Decreto del Presidente o del Consejo de Ministros, y en segundo lugar los aprobados por Orden Ministerial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1997-25336#a24",
+          "quote": "1.º Disposiciones aprobadas por Real Decreto del Presidente del Gobierno o acordado en el Consejo de Ministros. 2.º Disposiciones aprobadas por Orden Ministerial."
+        }
+      ]
+    },
+    {
+      "pregunta": "Conforme al artículo 131 de la Ley 39/2015, la publicación del Boletín Oficial del Estado en la sede electrónica del Organismo competente:",
+      "opciones": [
+        "Sustituye a la edición impresa únicamente para normas reglamentarias locales",
+        "Tiene carácter oficial y auténtico",
+        "Carece de efectos jurídicos hasta que transcurran veinte días",
+        "Tiene carácter meramente informativo y complementario"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 131 establece que la publicación del BOE en la sede electrónica del Organismo competente tendrá carácter oficial y auténtico.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10565#a131",
+          "quote": "La publicación del «Boletín Oficial del Estado» en la sede electrónica del Organismo competente tendrá carácter oficial y auténtico"
+        }
+      ]
+    }
+  ],
+  "descartes": []
+}

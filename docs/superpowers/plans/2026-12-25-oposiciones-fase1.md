@@ -39,10 +39,10 @@ Crear `backend/boeclaro/agent/temario.py`: `es_oposicion(document) -> bool`,
 - Temario: empieza en un párrafo «Programa» o «Temario» y acaba en el siguiente «ANEXO». Un tema
   nuevo es el número anterior + 1, o 1 tras un encabezado de bloque; lo demás continúa el anterior.
 
-- [ ] Tests: los 18 documentos publicados dan exactamente BOE-A-2026-26057, 26063 y 25329; Marina
+- [x] Tests: los 18 documentos publicados dan exactamente BOE-A-2026-26057, 26063 y 25329; Marina
   Civil da 17 + 101 temas; el tema específico 9 empieza por «Estructura y competencias de la
   Administración marítima (1):»; un hueco lanza `TemarioError`; un nombramiento da `False`.
-- [ ] Implementar, tests en verde y commit.
+- [x] Implementar, tests en verde y commit.
 
 ### Tarea 2: calendario
 
@@ -51,9 +51,9 @@ Crear `backend/boeclaro/agent/calendario.py` y `data/festivos.yaml`: `load_festi
 
 - Festivos nacionales de 2027: contrastarlos con la resolución de 8-10-2026 (BOE de 13-10-2026).
 
-- [ ] Tests: 20 días hábiles desde 2026-12-11 → 2027-01-13; 4 meses → 2027-04-11; 1 mes desde
+- [x] Tests: 20 días hábiles desde 2026-12-11 → 2027-01-13; 4 meses → 2027-04-11; 1 mes desde
   2027-01-31 → 2027-02-28; año sin lista → `None`.
-- [ ] Implementar, tests en verde y commit.
+- [x] Implementar, tests en verde y commit.
 
 ### Tarea 3: datos con LLM y verificación
 
@@ -68,9 +68,9 @@ Añadir `save_oposicion` y `get_oposicion` a `LocalStore`, y
   `--fecha-publicacion`, sus hitos calculados quedan pendientes.
 - Además de la cita, los números, fechas y URL deben aparecer en el párrafo citado.
 
-- [ ] Tests: cita falsa, número o URL que no está en el párrafo → fuera; reintento con JSON no
+- [x] Tests: cita falsa, número o URL que no está en el párrafo → fuera; reintento con JSON no
   válido; el temario no se envía al LLM; orden CLI con cliente falso.
-- [ ] Implementar, tests en verde y commit.
+- [x] Implementar, tests en verde y commit.
 
 ### Tarea 4: normas del temario
 
@@ -90,9 +90,9 @@ Crear `backend/boeclaro/agent/normas.py` y `data/normas.yaml`: `referencias(text
 - Temas sin norma citada: palabras clave en `normas.yaml` (por ejemplo, «acto administrativo» →
   Ley 39/2015), con el identificador siempre comprobado contra la API.
 
-- [ ] Tests: «Ley 14/2014» se resuelve a la estatal; reglamento UE a ELI de EUR-Lex; tema sin norma
+- [x] Tests: «Ley 14/2014» se resuelve a la estatal; reglamento UE a ELI de EUR-Lex; tema sin norma
   se enlaza por palabra clave; título que no coincide → error.
-- [ ] Implementar, tests en verde y commit.
+- [x] Implementar, tests en verde y commit.
 
 ### Tarea 5: exportación y web
 
@@ -100,5 +100,5 @@ Modificar `backend/boeclaro/export_web.py` y `web/`: `oposiciones/<id>.json`, ca
 índice, ruta `web/src/app/oposiciones/[id]/page.jsx`, botón «Preparar esta oposición» en
 `DocBrowser.jsx` y `DocViewer.jsx`, y filtro «Oposiciones». Estado del plazo calculado en el navegador.
 
-- [ ] Tests de exportación; `npm run build`; revisión en navegador a 375 y 1280 px.
-- [ ] Generar los tres casos reales con Gemini, comparar con el PDF, actualizar Estado y publicar.
+- [x] Tests de exportación; `npm run build`; revisión en navegador a 375 y 1280 px.
+- [x] Generar los tres casos reales con Gemini, comparar con el PDF, actualizar Estado y publicar.

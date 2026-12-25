@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -32,6 +33,23 @@ _DIRECTIVA = re.compile(r"\bDirectiva\s+(?:\(UE\)\s+)?(\d{4})/(\d+)")
 _SIN_TEXTO = re.compile(
     r"\bConvenio\b|\bConvención\b|\bCódigo\b|\bResolución\b|\bOMI\b|\bProtocolo\b"
 )
+
+# Las leyes antiguas numeran en letra: «Artículo primero», «Artículo treinta y uno».
+_LETRA = {
+    palabra: valor
+    for palabras, desde, paso in (
+        ("primero segundo tercero cuarto quinto sexto septimo octavo noveno decimo", 1, 1),
+        ("uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce", 1, 1),
+        ("quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos", 15, 1),
+        ("veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho", 23, 1),
+        ("veintinueve treinta", 29, 1),
+        ("cuarenta cincuenta sesenta setenta ochenta noventa", 40, 10),
+        ("cien ciento", 100, 0),
+    )
+    for valor, palabra in zip(
+        (desde + paso * i for i in range(len(palabras.split()))), palabras.split(), strict=True
+    )
+}
 
 
 class _Base(BaseModel):
@@ -183,6 +201,24 @@ def comprobar_titulo(fetcher: Fetcher, norma: Norma) -> None:
         raise ValueError(f"{norma.id}: el BOE lo titula «{titulo}», no «{norma.titulo}»")
 
 
+def numero_articulo(titulo: str) -> int | None:
+    """Número de «Artículo 12», «Art. 12» o «Artículo treinta y uno»."""
+    match = re.match(r"Art(?:ículo|\.)\s*(.+)", titulo, re.IGNORECASE)
+    if not match:
+        return None
+    if cifra := re.match(r"\d+", match.group(1)):
+        return int(cifra.group())
+    plano = unicodedata.normalize("NFD", match.group(1).lower())
+    total = 0
+    for palabra in re.findall(r"[a-z]+", re.sub(r"[\u0300-\u036f]", "", plano)):
+        if palabra == "y" and total:
+            continue
+        if palabra not in _LETRA:
+            break
+        total += _LETRA[palabra]
+    return total or None
+
+
 def parse_norma(xml: str, norma_id: str, hoy: date) -> list[Articulo]:
     """Artículos y disposiciones en su redacción vigente."""
     limite = hoy.strftime("%Y%m%d")
@@ -203,11 +239,10 @@ def parse_norma(xml: str, norma_id: str, hoy: date) -> list[Articulo]:
             " ".join("".join(el.itertext()).split()) for el in version if el.tag != "blockquote"
         ]
         titulo = " ".join((bloque.get("titulo") or "").split())
-        numero = re.match(r"Art(?:ículo|\.)\s*(\d+)", titulo, re.IGNORECASE)
         out.append(
             Articulo(
                 anchor=f"{norma_id}#{bloque.get('id')}",
-                numero=int(numero.group(1)) if numero else None,
+                numero=numero_articulo(titulo),
                 titulo=titulo,
                 texto="\n".join(p for p in partes if p),
                 version=version.get("fecha_vigencia") or "",

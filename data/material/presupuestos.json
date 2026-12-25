@@ -1,0 +1,336 @@
+{
+  "clave": "presupuestos",
+  "enunciado": "Los Presupuestos Generales del Estado. Estructura. El ciclo presupuestario: elaboración, aprobación, ejecución, modificación y control. El procedimiento de gestión de gastos.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:10:39.131289Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2003-21614",
+      "titulo": "Ley 47/2003, de 26 de noviembre, General Presupuestaria.",
+      "articulos": "26-79,140-150",
+      "versiones": {
+        "a26": "20120701",
+        "a27": "20160101",
+        "a28": "20120701",
+        "a29": "20040101",
+        "a30": "20040101",
+        "a31": "20040101",
+        "a32": "20040101",
+        "a33": "20170629",
+        "a34": "20150101",
+        "a35": "20040101",
+        "a36": "20120701",
+        "a37": "20210101",
+        "a38": "20210101",
+        "a39": "20040101",
+        "a40": "20120701",
+        "a41": "20040101",
+        "a42": "20040101",
+        "a43": "20170629",
+        "a44": "20170629",
+        "a45": "20040101",
+        "a46": "20040101",
+        "a47": "20220101",
+        "a47bis": "20130101",
+        "a48": "20040101",
+        "a49": "20050101",
+        "a50": "20140101",
+        "a51": "20040101",
+        "a52": "20180705",
+        "a53": "20120701",
+        "a54": "20220101",
+        "a55": "20140101",
+        "a56": "20140101",
+        "a57": "20150101",
+        "a58": "20230101",
+        "a59": "20130101",
+        "a60": "20040101",
+        "a61": "20040101",
+        "a62": "20080116",
+        "a63": "20100525",
+        "a64": "20090113",
+        "a65": "20090113",
+        "a66": "20210101",
+        "a67": "20220101",
+        "a68": "20090113",
+        "a69": "20050101",
+        "a70": "20050101",
+        "a71": "20050101",
+        "a72": "20050101",
+        "a73": "20230101",
+        "a74": "20210101",
+        "a75": "20050101",
+        "a76": "20100113",
+        "a77": "20130101",
+        "a78": "20090113",
+        "a79": "20210101",
+        "a140": "20050101",
+        "a141": "20050101",
+        "a142": "20150101",
+        "a143": "20140101",
+        "a144": "20120701",
+        "a145": "20210101",
+        "a146": "20150101",
+        "a147": "20050101",
+        "a148": "20050117",
+        "a149": "20180705",
+        "a150": "20150101",
+        "a150bis": "20140101"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Concepto y Estructura de los Presupuestos Generales del Estado",
+      "texto": "Los Presupuestos Generales del Estado constituyen la expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar durante el ejercicio por cada uno de los órganos y entidades que forman parte del sector público estatal. Se estructuran mediante clasificaciones orgánica, por programas y económica en el estado de gastos, y orgánica y económica en el estado de ingresos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a32",
+          "quote": "Los Presupuestos Generales del Estado constituyen la expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar"
+        }
+      ]
+    },
+    {
+      "titulo": "El Ciclo Presupuestario: Elaboración y Aprobación",
+      "texto": "El procedimiento de elaboración se rige por orden del Ministerio de Hacienda, encargándose este último de formar el anteproyecto y elevarlo al Gobierno. El proyecto de Ley de Presupuestos Generales del Estado debe remitirse a las Cortes Generales antes del día 1 de octubre del año anterior.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a36",
+          "quote": "El procedimiento por el cual se regirá la elaboración de los Presupuestos Generales del Estado se establecerá por orden del Ministro de Hacienda"
+        }
+      ]
+    },
+    {
+      "titulo": "Prórroga Presupuestaria",
+      "texto": "Si la Ley de Presupuestos Generales del Estado no se aprobara antes del primer día del ejercicio económico correspondiente, se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior hasta la aprobación y publicación de los nuevos en el Boletín Oficial del Estado.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a38",
+          "quote": "se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior hasta la aprobación y publicación de los nuevos"
+        }
+      ]
+    },
+    {
+      "titulo": "Ejecución Presupuestaria y Limitación de Créditos",
+      "texto": "Los créditos presupuestarios tienen carácter limitativo. No podrán adquirirse compromisos de gasto ni obligaciones por cuantía superior al importe de los créditos autorizados, siendo nulos de pleno derecho los actos que incumplan esta limitación. Excepcionalmente, se pueden adquirir compromisos de gasto plurianuales con un límite general de cuatro ejercicios.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a46",
+          "quote": "Los créditos para gastos son limitativos. No podrán adquirirse compromisos de gasto ni adquirirse obligaciones por cuantía superior"
+        },
+        {
+          "ancla": "BOE-A-2003-21614#a47",
+          "quote": "El número de ejercicios a que pueden aplicarse los gastos no será superior a cuatro."
+        }
+      ]
+    },
+    {
+      "titulo": "Modificaciones Presupuestarias",
+      "texto": "La cuantía y finalidad de los créditos contenidos en los presupuestos de gastos sólo podrán ser modificadas durante el ejercicio mediante transferencias, generaciones, ampliaciones, créditos extraordinarios y suplementos de crédito, e incorporaciones. El Fondo de Contingencia sirve para financiar determinadas modificaciones inaplazables.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a51",
+          "quote": "La cuantía y finalidad de los créditos contenidos en los presupuestos de gastos sólo podrán ser modificadas durante el ejercicio"
+        }
+      ]
+    },
+    {
+      "titulo": "Pagos Especiales: Anticipos de Caja Fija y Pagos a Justificar",
+      "texto": "Los anticipos de caja fija son provisiones de fondos de carácter extrapresupuestario y permanente para gastos periódicos o repetitivos de gastos corrientes. Por otro lado, los pagos a justificar se tramitan excepcionalmente cuando no pueda aportarse la documentación justificativa de las obligaciones en el momento del reconocimiento.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a78",
+          "quote": "Se entienden por anticipos de caja fija las provisiones de fondos de carácter extrapresupuestario y permanente que se realicen a pagadurías"
+        }
+      ]
+    },
+    {
+      "titulo": "Control de la Gestión Económico-Financiera",
+      "texto": "El control externo del sector público estatal corresponde al Tribunal de Cuentas, mientras que el control interno se ejerce por la Intervención General de la Administración del Estado, el cual comprende la función interventora, el control financiero permanente y la auditoría pública.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a142",
+          "quote": "El control se realizará mediante el ejercicio de la función interventora, el control financiero permanente y la auditoría pública"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Cuál es la fecha límite establecida para la remisión del proyecto de Ley de Presupuestos Generales del Estado a las Cortes Generales?",
+      "opciones": [
+        "Antes del 1 de octubre del año anterior.",
+        "Antes del 15 de octubre del año anterior.",
+        "Antes del 1 de septiembre del año anterior.",
+        "Antes del 1 de noviembre del año anterior."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 37.1 establece que el proyecto de Ley de Presupuestos Generales del Estado será remitido a las Cortes Generales antes del día 1 de octubre del año anterior al que se refiera.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a37",
+          "quote": "será remitido a las Cortes Generales antes del día 1 de octubre del año anterior al que se refiera."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ocurre si la Ley de Presupuestos Generales del Estado no se aprueba antes del primer día del ejercicio económico correspondiente?",
+      "opciones": [
+        "Se procederá a la disolución de las Cortes Generales.",
+        "Se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior hasta la aprobación y publicación de los nuevos.",
+        "Se suspenderá la ejecución del gasto público hasta la aprobación del nuevo presupuesto.",
+        "Se prorrogarán los presupuestos del año anterior con un incremento automático del dos por ciento."
+      ],
+      "correcta": 1,
+      "explicacion": "Según el artículo 38.1, si la ley no se aprueba antes del primer día del ejercicio, se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a38",
+          "quote": "se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior hasta la aprobación y publicación de los nuevos"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el carácter de los créditos presupuestarios para gastos según el artículo 46 de la ley?",
+      "opciones": [
+        "Son limitativos, siendo nulos de pleno derecho los actos que superen su importe.",
+        "Son discrecionales para los centros gestores.",
+        "Son flexibles y ampliables de forma general.",
+        "Son estimativos y orientativos."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 46 dispone que los créditos para gastos son limitativos y que no podrán adquirirse compromisos ni obligaciones por cuantía superior, siendo nulos de pleno derecho los actos que incumplan esta limitación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a46",
+          "quote": "Los créditos para gastos son limitativos. No podrán adquirirse compromisos de gasto ni adquirirse obligaciones por cuantía superior... siendo nulos de pleno derecho"
+        }
+      ]
+    },
+    {
+      "pregunta": "En los compromisos de gasto de carácter plurianual, ¿cuál es, por regla general, el número máximo de ejercicios a que pueden aplicarse?",
+      "opciones": [
+        "Tres ejercicios.",
+        "Cinco ejercicios.",
+        "Cuatro ejercicios.",
+        "Dos ejercicios."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 47.2 establece que el número de ejercicios a que pueden aplicarse los gastos plurianuales no será superior a cuatro.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a47",
+          "quote": "El número de ejercicios a que pueden aplicarse los gastos no será superior a cuatro."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el porcentaje que constituye el Fondo de Contingencia de ejecución presupuestaria sobre el total de gastos para operaciones no financieras?",
+      "opciones": [
+        "El cinco por ciento.",
+        "El dos por ciento.",
+        "El tres por ciento.",
+        "El uno por ciento."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 50.1 señala que el Fondo de Contingencia se dota por importe del dos por ciento del total de gastos para operaciones no financieras con determinadas exclusiones.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a50",
+          "quote": "incluirá una sección bajo la rúbrica «Fondo de Contingencia de ejecución presupuestaria», por importe del dos por ciento del total de gastos"
+        }
+      ]
+    },
+    {
+      "pregunta": "Señale cuáles son las fases de la gestión del Presupuesto de gastos del Estado según el artículo 73:",
+      "opciones": [
+        "Autorización, disposición, obligación, ordenación y pago.",
+        "Aprobación, compromiso, reconocimiento de la obligación, ordenación del pago y pago material.",
+        "Previsión, compromiso, liquidación, mandato y pago.",
+        "Propuesta, aprobación, reconocimiento, intervención y pago."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 73.1 enumera las fases: aprobación del gasto, compromiso de gasto, reconocimiento de la obligación, ordenación del pago y pago material.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a73",
+          "quote": "se realizará a través de las siguientes fases: a) Aprobación del gasto. b) Compromiso de gasto. c) Reconocimiento de la obligación. d) Ordenación del pago. e) Pago material."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se define el pago indebido según el artículo 77?",
+      "opciones": [
+        "Aquel que se destina a una finalidad distinta a la autorizada por la Ley de Presupuestos.",
+        "Aquel que se efectúa fuera del ejercicio presupuestario corriente.",
+        "Aquel que se realiza sin la previa fiscalización de la intervención.",
+        "Aquel que se realiza por error material, aritmético o de hecho, a favor de persona sin derecho de cobro o en cuantía superior a la reconocida."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 77.1 define el pago indebido como el realizado por error material, aritmético o de hecho, en favor de persona sin derecho de cobro o en cuantía superior a la consignada.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a77",
+          "quote": "se entiende por pago indebido el que se realiza por error material, aritmético o de hecho, en favor de persona en quien no concurra derecho alguno"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el límite máximo general establecido para la cuantía global de los anticipos de caja fija respecto al capítulo de gastos corrientes en bienes y servicios?",
+      "opciones": [
+        "El tres por ciento.",
+        "El diez por ciento.",
+        "El cinco por ciento.",
+        "El siete por ciento."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 78.3 establece que la cuantía global de los anticipos de caja fija no podrá superar para cada ministerio u organismo autónomo el siete por ciento del total de créditos del capítulo destinado a gastos corrientes.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a78",
+          "quote": "la cuantía global de los anticipos de caja fija no podrá superar para cada ministerio u organismo autónomo el siete por ciento del total de créditos del capítulo destinado a gastos corrientes"
+        }
+      ]
+    },
+    {
+      "pregunta": "Con carácter general, ¿cuál es el plazo de rendición de las cuentas justificativas de los pagos a justificar?",
+      "opciones": [
+        "Tres meses.",
+        "Doce meses.",
+        "Un mes.",
+        "Seis meses."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 79.4 fija con carácter general el plazo de tres meses para la rendición de las cuentas justificativas, salvo excepciones como expropiaciones o pagos en el extranjero.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a79",
+          "quote": "El plazo de rendición de las cuentas será de tres meses, excepto las correspondientes a pagos de expropiaciones y pagos en el extranjero"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿A qué órgano corresponde el control externo del sector público estatal?",
+      "opciones": [
+        "A las Cortes Generales directamente sin auxilio técnico.",
+        "A la Intervención General de la Administración del Estado.",
+        "Al Ministerio de Hacienda.",
+        "Al Tribunal de Cuentas."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 140.1 atribuye al Tribunal de Cuentas el control externo del sector público estatal.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2003-21614#a140",
+          "quote": "corresponde al Tribunal de Cuentas el control externo del sector público estatal"
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "punto no válido: El Procedimiento de Gestión de Gastos"
+  ]
+}

@@ -29,6 +29,7 @@ from boeclaro.agent.normas import (
     comprobar_titulo,
     fuentes,
     load_tabla,
+    numero_articulo,
     parse_norma,
     referencias,
     seleccionar,
@@ -388,6 +389,26 @@ def test_redaccion_vigente_y_seleccion() -> None:
     assert arts[0].texto == "Artículo 1\nEl plazo será de diez días."
     assert [a.numero for a in seleccionar(arts, "2-5")] == [2]
     assert seleccionar(arts, None) == arts
+
+
+@pytest.mark.parametrize(
+    ("titulo", "numero"),
+    [
+        ("Artículo 12", 12),
+        ("Artículo 28 ter", 28),
+        ("Artículo primero", 1),
+        ("Artículo séptimo", 7),
+        ("Artículo dieciséis", 16),
+        ("Artículo veintidós", 22),
+        ("Artículo treinta y uno", 31),
+        ("Artículo cuarenta siete", 47),  # errata del BOE en la ley de 1954
+        ("Artículo cincuenta y ocho", 58),
+        ("Artículo ciento uno", 101),
+        ("Disposición adicional primera", None),
+    ],
+)
+def test_numero_de_articulo_en_cifra_o_en_letra(titulo: str, numero: int | None) -> None:
+    assert numero_articulo(titulo) == numero
 
 
 # ---------- Material ----------

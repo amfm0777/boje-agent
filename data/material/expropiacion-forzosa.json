@@ -1,0 +1,334 @@
+{
+  "clave": "expropiacion-forzosa",
+  "enunciado": "Procedimientos administrativos especiales (II). La expropiación forzosa. Actos administrativos previos de expropiación. Justiprecio. Jurado Provincial de Expropiación. Pago y ocupación de bienes. Inscripción registral.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:16:49.010912Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-1954-15431",
+      "titulo": "Ley de 16 de diciembre de 1954 sobre expropiación forzosa.",
+      "articulos": "1-58",
+      "versiones": {
+        "aprimero": "19550417",
+        "asegundo": "19550417",
+        "atercero": "19550417",
+        "acuarto": "19550417",
+        "aquinto": "19550417",
+        "asexto": "19550417",
+        "aseptimo": "19550417",
+        "aoctavo": "19550417",
+        "anoveno": "19550417",
+        "adiez": "19550417",
+        "aonce": "19550417",
+        "adoce": "19550417",
+        "atrece": "19550417",
+        "acatorce": "19550417",
+        "aquince": "19550417",
+        "adieciseis": "19550417",
+        "adiecisiete": "19550417",
+        "adieciocho": "19550417",
+        "adiecinueve": "19550417",
+        "aveinte": "19550417",
+        "aveintiuno": "19550417",
+        "aveintidos": "19550417",
+        "aveintitres": "19550417",
+        "aveinticuatro": "19550417",
+        "aveinticinco": "19550417",
+        "aveintiseis": "19550417",
+        "aveintisiete": "19550417",
+        "aveintiocho": "19550417",
+        "aveintinueve": "19550417",
+        "atreinta": "19550417",
+        "atreintayuno": "19550417",
+        "atreintaydos": "20130101",
+        "atreintaytres": "19550417",
+        "atreintaycuatro": "20010101",
+        "atreintaycinco": "19550417",
+        "atreintayseis": "19550417",
+        "atreintaysiete": "19550417",
+        "atreintayocho": "20070701",
+        "atreintaynueve": "20070701",
+        "acuarenta": "19550417",
+        "acuarentayuno": "19550417",
+        "acuarentaydos": "19550417",
+        "acuarentaytres": "20151031",
+        "acuarentaycuatro": "19550417",
+        "acuarentaycinco": "19550417",
+        "acuarentayseis": "19550417",
+        "acuarentasiete": "19550417",
+        "acuarentayocho": "19870113",
+        "acuarentaynueve": "19550417",
+        "acincuenta": "19550417",
+        "acincuentayuno": "20030101",
+        "acincuentaydos": "20030101",
+        "acincuentaytres": "19870113",
+        "acincuentaycuatro": "19991107",
+        "acincuentaycinco": "19991107",
+        "acincuentayseis": "19550417",
+        "acincuentaysiete": "19550417",
+        "acincuentayocho": "20130101"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Concepto y objeto de la expropiación forzosa",
+      "texto": "La expropiación forzosa comprende cualquier forma de privación singular de la propiedad privada o de derechos o intereses patrimoniales legítimos por causa de utilidad pública o interés social.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#aprimero",
+          "quote": "Es objeto de la presente Ley la expropiación forzosa por causa de utilidad pública o interés social"
+        }
+      ]
+    },
+    {
+      "titulo": "Sujetos intervinientes en el procedimiento",
+      "texto": "La expropiación solo puede ser acordada por el Estado, la Provincia o el Municipio. Las actuaciones se entienden en primer lugar con el propietario, así como con titulares de derechos reales e intereses económicos directos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#asegundo",
+          "quote": "La expropiación forzosa sólo podrá ser acordada por el Estado, la Provincia o el Municipio."
+        },
+        {
+          "ancla": "BOE-A-1954-15431#atercero",
+          "quote": "Las actuaciones del expediente expropiatorio se entenderán, en primer lugar, con el propietario"
+        }
+      ]
+    },
+    {
+      "titulo": "Necesidad de ocupación",
+      "texto": "Declarada la utilidad pública o el interés social, la Administración resolverá sobre la necesidad concreta de ocupar los bienes. El acuerdo de necesidad de ocupación inicia el expediente expropiatorio y se publica y notifica individualmente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#aquince",
+          "quote": "Declarada la utilidad pública o el interés social, la Administración resolverá sobre la necesidad concreta de ocupar los bienes"
+        },
+        {
+          "ancla": "BOE-A-1954-15431#aveintiuno",
+          "quote": "El acuerdo de necesidad de ocupación inicia el expediente expropiatorio."
+        }
+      ]
+    },
+    {
+      "titulo": "Determinación del justiprecio: Fases y hojas de aprecio",
+      "texto": "Una vez firme el acuerdo de necesidad de ocupación, se determina el justo precio mediante pieza separada. La Administración requiere al propietario para que presente hoja de aprecio en veinte días.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#aveinticinco",
+          "quote": "Una vez firme el acuerdo por el que se declara la necesidad de ocupación de bienes o adquisición de derechos expropiables, se procederá a determinar su justo precio."
+        },
+        {
+          "ancla": "BOE-A-1954-15431#aveintinueve",
+          "quote": "En cada uno de los expediente así formados la Administración requerirá a los propietarios para que en el plazo de veinte días... presenten hoja de aprecio"
+        }
+      ]
+    },
+    {
+      "titulo": "El Jurado Provincial de Expropiación",
+      "texto": "Si el propietario rechaza el precio fundado ofrecido por la Administración, el expediente de justiprecio se pasa al Jurado Provincial de Expropiación, compuesto por un Presidente magistrado y vocales técnicos, fiscales y representativos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#atreintayuno",
+          "quote": "Si el propietario rechazara el precio fundado ofrecido por la Administración, se pasará el expediente de justiprecio al Jurado provincial de expropiación."
+        },
+        {
+          "ancla": "BOE-A-1954-15431#atreintaydos",
+          "quote": "El Jurado provincial de expropiación, que se constituirá en cada capital de provincia, estará formado por un Presidente... y los siguientes cuatro vocales"
+        }
+      ]
+    },
+    {
+      "titulo": "Resolución del Jurado y premio de afección",
+      "texto": "El Jurado decidirá ejecutoriamente sobre el justo precio mediante resolución motivada que ultimará la vía gubernativa. A todo expropiado se le abonará además un cinco por ciento como premio de afección.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#atreintaycuatro",
+          "quote": "El Jurado de Expropiación, a la vista de las hojas de aprecio formuladas por los propietarios y por la Administración, decidirá ejecutoriamente sobre el justo precio"
+        }
+      ]
+    },
+    {
+      "titulo": "Pago de la cantidad resultante",
+      "texto": "Determinado el justo precio, se procede a su pago en un plazo máximo de seis meses mediante talón nominativo o transferencia. El pago está exento de toda clase de gastos e impuestos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acuarentayocho",
+          "quote": "Una vez determinado el justo precio, se procederá al pago de la cantidad que resultare en el plazo máximo de seis meses."
+        },
+        {
+          "ancla": "BOE-A-1954-15431#acuarentaynueve",
+          "quote": "El pago del precio estará exento de toda clase de gastos, de impuestos y gravámenes o arbitrios del Estado, Provincia o Municipio"
+        }
+      ]
+    },
+    {
+      "titulo": "Ocupación de los bienes",
+      "texto": "Hecho efectivo el justo precio o consignado, podrá ocuparse la finca por vía administrativa. Existe un procedimiento de urgencia que permite la ocupación inmediata tras el acta previa y el depósito previo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acincuentayuno",
+          "quote": "Hecho efectivo el justo precio, o consignado en la forma prevista en el artículo anterior, podrá ocuparse la finca por vía administrativa"
+        },
+        {
+          "ancla": "BOE-A-1954-15431#acincuentaydos",
+          "quote": "Excepcionalmente y mediante acuerdo del Consejo de Ministros, podrá declararse urgente la ocupación de los bienes afectados"
+        }
+      ]
+    },
+    {
+      "titulo": "Inscripción registral",
+      "texto": "El acta de ocupación acompañada de los justificantes del pago o de la consignación será título bastante para la inscripción de la transmisión de dominio y cancelación de cargas en el Registro de la Propiedad.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acincuentaytres",
+          "quote": "El acta de ocupación que se extenderá a continuación del pago, acompañada de los justificantes del mismo, será título bastante para que en el Registro de la Propiedad... se inscriba"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Quiénes pueden acordar la expropiación forzosa según el artículo segundo?",
+      "opciones": [
+        "Las cámaras de comercio y colegios profesionales.",
+        "El Estado, la Provincia o el Municipio.",
+        "Cualquier entidad privada con ánimo de lucro.",
+        "Exclusivamente el Estado y las Comunidades Autónomas."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo segundo establece taxativamente que la expropiación forzosa sólo podrá ser acordada por el Estado, la Provincia o el Municipio.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#asegundo",
+          "quote": "La expropiación forzosa sólo podrá ser acordada por el Estado, la Provincia o el Municipio."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué porcentaje se abona al expropiado como premio de afección en todo caso de expropiación?",
+      "opciones": [
+        "Un tres por ciento",
+        "No se contempla premio de afección",
+        "Un diez por ciento",
+        "Un cinco por ciento"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo cuarenta y siete establece que se abonará al expropiado, además del justo precio, un cinco por ciento como premio de afección.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acuarentasiete",
+          "quote": "se abonará al expropiado, además del justo precio fijado en la forma establecida en los artículos anteriores, un cinco por ciento como premio de afección."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo treinta y dos, ¿quién preside el Jurado Provincial de Expropiación?",
+      "opciones": [
+        "El Abogado del Estado jefe",
+        "El Magistrado que designe el Presidente de la audiencia correspondiente",
+        "El Gobernador Civil",
+        "El Interventor territorial de la provincia"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo treinta y dos determina que el Jurado estará formado por un Presidente, que lo será el Magistrado que designe el Presidente de la audiencia correspondiente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#atreintaydos",
+          "quote": "un Presidente, que lo será el Magistrado que designe el Presidente de la audiencia correspondiente"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué efectos produce la resolución del Jurado de Expropiación en vía gubernativa?",
+      "opciones": [
+        "No es recurrible en ninguna vía",
+        "Permite recurso de alzada ante el Ministerio",
+        "Requiere ratificación del Consejo de Ministros",
+        "Ultima la vía gubernativa y solo procede recurso contencioso-administrativo"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo treinta y cinco señala que la resolución del Jurado ultimará la vía gubernativa y contra la misma procederá tan sólo el recurso contencioso-administrativo.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#atreintaycinco",
+          "quote": "Esta resolución, que se notificará a la Administración y al propietario, ultimará la vía gubernativa y contra la misma procederá tan sólo el recurso contencioso-administrativo."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo máximo para proceder al pago de la cantidad resultante una vez determinado el justo precio?",
+      "opciones": [
+        "Tres meses",
+        "Cuatro años",
+        "Seis meses",
+        "Un año"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo cuarenta y ocho dispone que una vez determinado el justo precio, se procederá al pago en el plazo máximo de seis meses.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acuarentayocho",
+          "quote": "Una vez determinado el justo precio, se procederá al pago de la cantidad que resultare en el plazo máximo de seis meses."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué ocurre si transcurren cuatro años sin que el pago del justo precio se haga efectivo o se consigne?",
+      "opciones": [
+        "Se procederá a evaluar de nuevo las cosas o derechos objeto de expropiación (retasación)",
+        "El propietario pierde el derecho a cobrar",
+        "Se devenga un interés penal del 20%",
+        "Se extingue la expropiación automáticamente"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo cincuenta y ocho indica que si transcurren cuatro años sin pago o consignación, habrá de procederse a evaluar de nuevo las cosas o derechos objeto de expropiación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acincuentayocho",
+          "quote": "Si transcurrieran cuatro años sin que el pago de la cantidad fijada como justo precio se haga efectivo o se consigne, habrá de procederse a evaluar de nuevo las cosas o derechos"
+        }
+      ]
+    },
+    {
+      "pregunta": "En el procedimiento de urgencia del artículo cincuenta y dos, ¿con qué antelación mínima debe notificarse a los interesados el día y hora para levantar el acta previa a la ocupación?",
+      "opciones": [
+        "Cuarenta y ocho horas",
+        "Ocho días",
+        "Quince días",
+        "Cinco días"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo cincuenta y dos determina que la notificación se llevará a efecto con una antelación mínima de ocho días y mediante cédula.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acincuentaydos",
+          "quote": "Esta notificación se llevará a efecto con una antelación mínima de ocho días y mediante cédula."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué órgano debe declarar la urgencia de la ocupación a los efectos del artículo cincuenta y dos?",
+      "opciones": [
+        "El Consejo de Ministros",
+        "El Ministerio de Hacienda",
+        "El Gobernador Civil",
+        "El Jurado Provincial de Expropiación"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo cincuenta y dos prescribe que excepcionalmente y mediante acuerdo del Consejo de Ministros, podrá declararse urgente la ocupación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1954-15431#acincuentaydos",
+          "quote": "Excepcionalmente y mediante acuerdo del Consejo de Ministros, podrá declararse urgente la ocupación de los bienes afectados"
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "pregunta con opciones no válidas: ¿Cuál es el plazo concedido al propietario para presentar su hoja de aprecio tras ser requerido por la Administración?",
+    "pregunta con sin cita válida: Según el artículo cincuenta y tres, ¿qué valor tiene el acta de ocupación acompañada de los justificantes del pago?"
+  ]
+}

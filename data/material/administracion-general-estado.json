@@ -1,0 +1,303 @@
+{
+  "clave": "administracion-general-estado",
+  "enunciado": "La Administración General del Estado: organización y funcionamiento. La Organización Central: los Ministerios y su estructura interna. Especial referencia al Ministerio de Transportes y Movilidad Sostenible. La Organización Territorial: Delegados y Subdelegados del Gobierno. Organización de los servicios territoriales.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-25T17:07:21.596477Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2015-10566",
+      "titulo": "Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.",
+      "articulos": "54-80",
+      "versiones": {
+        "a54": "20240822",
+        "a55": "20161002",
+        "a5-2": "20240822",
+        "a56": "20161002",
+        "a57": "20161002",
+        "a58": "20161002",
+        "a59": "20161002",
+        "a60": "20161002",
+        "a61": "20161002",
+        "a62": "20161002",
+        "a63": "20231221",
+        "a64": "20161002",
+        "a65": "20161002",
+        "a66": "20231221",
+        "a67": "20161002",
+        "a68": "20161002",
+        "a69": "20161002",
+        "a70": "20161002",
+        "a71": "20161002",
+        "a72": "20161002",
+        "a73": "20161002",
+        "a74": "20161002",
+        "a75": "20161002",
+        "a76": "20161002",
+        "a77": "20161002",
+        "a78": "20161002",
+        "a79": "20161002",
+        "a80": "20161002"
+      }
+    },
+    {
+      "id": "BOE-A-1997-25336",
+      "titulo": "Ley 50/1997, de 27 de noviembre, del Gobierno.",
+      "articulos": "1-10",
+      "versiones": {
+        "a1": "19971218",
+        "a2": "19971218",
+        "a3": "19971218",
+        "a4": "20161002",
+        "a5": "20250403",
+        "a6": "20161002",
+        "a7": "20161002",
+        "a8": "20230630",
+        "a9": "20161002",
+        "a10": "20161002"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Principios organizativos de la Administración General del Estado",
+      "texto": "La Administración General del Estado actúa y se organiza de acuerdo con los principios del artículo 3 de la ley, así como los de descentralización funcional y desconcentración funcional y territorial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a54",
+          "quote": "La Administración General del Estado actúa y se organiza de acuerdo con los principios establecidos en el artículo 3, así como los de descentralización funcional y desconcentración funcional y territorial."
+        }
+      ]
+    },
+    {
+      "titulo": "Presencia equilibrada de mujeres y hombres",
+      "texto": "Las personas titulares de las Secretarías de Estado y de los órganos directivos se nombrarán atendiendo al principio de representación equilibrada, de tal manera que las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento en el ámbito de cada departamento ministerial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a5-2",
+          "quote": "Las personas titulares de las Secretarías de Estado y de los órganos directivos de la Administración General del Estado se nombrarán atendiendo al principio de representación equilibrada"
+        }
+      ]
+    },
+    {
+      "titulo": "Elementos organizativos básicos: unidades administrativas",
+      "texto": "Las unidades administrativas son los elementos organizativos básicos de las estructuras orgánicas, comprendiendo puestos de trabajo o dotaciones de plantilla vinculados funcionalmente por razón de sus cometidos y orgánicamente por una jefatura común.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a56",
+          "quote": "Las unidades administrativas son los elementos organizativos básicos de las estructuras orgánicas. Las unidades comprenden puestos de trabajo o dotaciones de plantilla vinculados funcionalmente"
+        }
+      ]
+    },
+    {
+      "titulo": "Los Ministerios y su organización interna",
+      "texto": "La Administración General del Estado se organiza en Presidencia del Gobierno y en Ministerios. En los Ministerios pueden existir Secretarías de Estado y Secretarías Generales, contando en todo caso con una Subsecretaría y una Secretaría General Técnica.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a57",
+          "quote": "La Administración General del Estado se organiza en Presidencia del Gobierno y en Ministerios, comprendiendo a cada uno de ellos uno o varios sectores funcionalmente homogéneos"
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones y ordenación jerárquica en los Ministerios",
+      "texto": "Los Ministros son los jefes superiores del Departamento. Los órganos directivos se ordenan jerárquicamente entre sí de la siguiente forma: Subsecretario, Director general y Subdirector general, teniendo los Secretarios generales categoría de Subsecretario y los Secretarios Generales Técnicos categoría de Director general.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a60",
+          "quote": "Los órganos directivos dependen de alguno de los anteriores y se ordenan jerárquicamente entre sí de la siguiente forma: Subsecretario, Director general y Subdirector general."
+        }
+      ]
+    },
+    {
+      "titulo": "Organización de los servicios territoriales",
+      "texto": "Los servicios territoriales de la Administración General del Estado en la Comunidad Autónoma se organizarán, atendiendo al mejor cumplimiento de sus fines, en servicios integrados y no integrados en las Delegaciones del Gobierno.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a71",
+          "quote": "Los servicios territoriales de la Administración General del Estado en la Comunidad Autónoma se organizarán atendiendo al mejor cumplimiento de sus fines, en servicios integrados y no integrados"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿A qué órgano corresponden las competencias en materia de organización administrativa y empleo público no atribuidas específicamente a otro órgano por Ley?",
+      "opciones": [
+        "A la Presidencia del Gobierno",
+        "Al Ministerio de Política Territorial",
+        "Al Consejo de Ministros",
+        "Al Ministerio de Hacienda y Administraciones Públicas"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 54.2 establece que las competencias en materia de organización administrativa, régimen de personal, procedimientos e inspección de servicios no atribuidas específicamente a otro órgano corresponden al Ministerio de Hacienda y Administraciones Públicas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a54",
+          "quote": "corresponderán al Ministerio de Hacienda y Administraciones Públicas."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según la Ley, ¿qué rango tienen los Delegados del Gobierno en las Comunidades Autónomas?",
+      "opciones": [
+        "Ministro",
+        "Director General",
+        "Secretario de Estado",
+        "Subsecretario"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 55.4 indica que los Delegados del Gobierno en las Comunidades Autónomas tendrán rango de Subsecretario.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a55",
+          "quote": "Delegados del Gobierno en las Comunidades Autónomas, que tendrán rango de Subsecretario"
+        }
+      ]
+    },
+    {
+      "pregunta": "En los órganos superiores y directivos, ¿cuál es el porcentaje mínimo de personas de cada sexo exigido para garantizar la representación equilibrada en cada departamento ministerial?",
+      "opciones": [
+        "El cincuenta por ciento",
+        "El veinticinco por ciento",
+        "El cuarenta por ciento",
+        "El treinta por ciento"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 55 bis señala que las personas de cada sexo no superarán el sesenta por ciento ni serán menos del cuarenta por ciento en el ámbito de cada departamento ministerial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a5-2",
+          "quote": "no superen el sesenta por ciento ni sean menos del cuarenta por ciento en el ámbito de cada departamento ministerial."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué norma establece el número, la denominación y el ámbito de competencia respectivo de los Ministerios?",
+      "opciones": [
+        "Una Orden del Ministerio de Hacienda y Administraciones Públicas",
+        "Un Real Decreto del Presidente del Gobierno",
+        "Un Real Decreto del Consejo de Ministros",
+        "Una Ley Orgánica"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 57.3 determina que la determinación del número, denominación y ámbito de competencia de los Ministerios y Secretarías de Estado se establece mediante Real Decreto del Presidente del Gobierno.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a57",
+          "quote": "se establecen mediante Real Decreto del Presidente del Gobierno."
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con la estructura interna de los Ministerios, ¿cuál de los siguientes órganos debe existir en todo caso?",
+      "opciones": [
+        "Una Subsecretaría",
+        "Una Secretaría General",
+        "Unidad de Gabinete",
+        "Una Secretaría de Estado"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 58.2 dispone que los Ministerios contarán, en todo caso, con una Subsecretaría, y dependiendo de ella una Secretaría General Técnica.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a58",
+          "quote": "Los Ministerios contarán, en todo caso, con una Subsecretaría"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se crean, modifican y suprimen las Direcciones Generales?",
+      "opciones": [
+        "Por Real Decreto del Presidente del Gobierno",
+        "Por Real Decreto del Consejo de Ministros, a iniciativa del Ministro interesado y a propuesta del Ministro de Hacienda y Administraciones Públicas",
+        "Mediante las relaciones de puestos de trabajo",
+        "Por Orden del Ministro respectivo"
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 59.1 establece que las Subsecretarías, Secretarías Generales, Secretarías Generales Técnicas, Direcciones Generales y Subdirecciones Generales se crean, modifican y suprimen por Real Decreto del Consejo de Ministros, a iniciativa del Ministro interesado y a propuesta del Ministro de Hacienda y Administraciones Públicas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a59",
+          "quote": "se crean, modifican y suprimen por Real Decreto del Consejo de Ministros, a iniciativa del Ministro interesado y a propuesta del Ministro de Hacienda y Administraciones Públicas."
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 63.3 de la Ley 40/2015, los nombramientos de Subsecretarios habrán de efectuarse entre:",
+      "opciones": [
+        "Cualquier persona con experiencia privada",
+        "Diputados o Senadores en activo",
+        "Personal laboral fijo de cualquier categoría",
+        "Funcionarios de carrera del Estado, Comunidades Autónomas o Entidades Locales del Subgrupo A1"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 63.3 exige que los nombramientos de Subsecretarios se efectúen entre funcionarios de carrera del Estado, de las Comunidades Autónomas o de las Entidades locales, pertenecientes al Subgrupo A1.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a63",
+          "quote": "Los nombramientos habrán de efectuarse entre funcionarios de carrera del Estado, de las Comunidades Autónomas o de las Entidades locales, pertenecientes al Subgrupo A1"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿A qué Ministerio están adscritas orgánicamente las Delegaciones del Gobierno en las Comunidades Autónomas?",
+      "opciones": [
+        "Al Ministerio de Hacienda y Administraciones Públicas",
+        "Al Ministerio de Política Territorial exclusivamente",
+        "Al Ministerio del Interior",
+        "A la Presidencia del Gobierno"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 69.3 establece que las Delegaciones del Gobierno están adscritas orgánicamente al Ministerio de Hacienda y Administraciones Públicas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a69",
+          "quote": "Las Delegaciones del Gobierno están adscritas orgánicamente al Ministerio de Hacienda y Administraciones Públicas."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué nivel orgánico tienen los Subdelegados del Gobierno en las provincias?",
+      "opciones": [
+        "Subdirector General",
+        "Subsecretario",
+        "Secretario de Estado",
+        "Director General"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 74 indica que existirá un Subdelegado del Gobierno, con nivel de Subdirector General.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a74",
+          "quote": "existirá un Subdelegado del Gobierno, con nivel de Subdirector General"
+        }
+      ]
+    },
+    {
+      "pregunta": "De acuerdo con el artículo 71, ¿cómo se organizan los servicios territoriales de la Administración General del Estado en la Comunidad Autónoma?",
+      "opciones": [
+        "Exclusivamente en servicios integrados",
+        "Exclusivamente en servicios no integrados",
+        "En servicios integrados y no integrados en las Delegaciones del Gobierno",
+        "Mediante comisiones de asistencia de carácter temporal"
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 71.1 señala que los servicios territoriales se organizarán, atendiendo al mejor cumplimiento de sus fines, en servicios integrados y no integrados en las Delegaciones del Gobierno.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2015-10566#a71",
+          "quote": "se organizarán atendiendo al mejor cumplimiento de sus fines, en servicios integrados y no integrados en las Delegaciones del Gobierno."
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "punto no válido: Estructura general y órganos superiores y directivos",
+    "punto no válido: Creación, modificación y supresión de órganos y unidades",
+    "punto no válido: Organización Territorial: Delegaciones y Subdelegaciones del Gobierno",
+    "punto no válido: Competencias de los Delegados del Gobierno"
+  ]
+}
