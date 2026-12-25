@@ -16,8 +16,10 @@
 
 0. **Oposiciones:** fases 1 y 2 en marcha (diseño en `docs/superpowers/specs/`, proceso en
    `data/plantillas/oposicion.md`). Pendiente:
-   - Material de los temas específicos de Marina Civil: `boeclaro material --doc BOE-A-2026-26057
-     --limit 5` cada día; después `export-web`, commit y push. Se salta lo ya hecho.
+   - Material de los temas específicos de Marina Civil (50 previstos): lo genera la tarea diaria
+     `.github/workflows/material.yml` en la rama `material-pendiente`, cuando exista el secreto
+     `GEMINI_API_KEY`. Leer preguntas y explicaciones, corregir o borrar en esa rama y fusionar.
+     Si se edita algo, `boeclaro actualizar-material` antes del commit.
    - Fase 3: leer las bases del BOP de Málaga (Cortes de la Frontera y Mijas). Antes, comprobar
      robots.txt y condiciones de uso.
 1. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario (p. ej. «malaga»)

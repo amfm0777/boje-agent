@@ -15,6 +15,7 @@ from boeclaro.agent.fetch import Fetcher, FetchError
 from boeclaro.agent.material import (
     PROMPT_COMPROBACION,
     PROMPT_TEMA,
+    FuentesError,
     Material,
     MaterialError,
     cambios,
@@ -31,9 +32,16 @@ from boeclaro.agent.normas import (
     referencias,
     seleccionar,
 )
-from boeclaro.agent.oposicion import PROMPT_OPOSICION, DatosOposicion, construir, extraer_datos
+from boeclaro.agent.oposicion import (
+    PROMPT_OPOSICION,
+    DatosOposicion,
+    Oposicion,
+    construir,
+    extraer_datos,
+)
 from boeclaro.agent.temario import TemarioError, es_oposicion
 from boeclaro.config import load_config
+from boeclaro.export_web import actualizar_material, load_publicada
 from boeclaro.llm.ask import load_prompt
 from boeclaro.llm.base import LlmError
 from boeclaro.storage import LocalStore
@@ -167,6 +175,10 @@ def material(
     revisar: Annotated[
         bool, typer.Option("--revisar", help="Solo comprueba si han cambiado las normas.")
     ] = False,
+    web: Annotated[
+        Path | None,
+        typer.Option(help="Datos de la web (web/public/data), si no hay almacén local."),
+    ] = None,
     data: DataOption = DATA,
     config: ConfigOption = None,
 ) -> None:
@@ -175,14 +187,18 @@ def material(
 
     cfg = load_config(config)
     store = LocalStore(cfg.storage.path)
-    op = store.get_oposicion(doc)
+    publicada = web / "oposiciones" / f"{doc}.json" if web else None
+    if publicada and publicada.exists():
+        op: Oposicion | None = load_publicada(publicada)
+    else:
+        op = store.get_oposicion(doc)
     if op is None:
         raise typer.BadParameter(f"{doc} no está procesada: ejecuta antes `boeclaro oposicion`")
     if desconocidos := set(tema or []) - {t.codigo for t in op.temas}:
         raise typer.BadParameter(f"No existen los temas {sorted(desconocidos)}")
     tabla = load_tabla(data)
     cache, hoy = _normas_cache(store), date.today()
-    hechos = failures = 0
+    hechos = failures = sin_fuentes = 0
     with Fetcher(cfg.crawler) as fetcher:
         for t in op.temas:
             if tema and t.codigo not in tema:
@@ -212,6 +228,10 @@ def material(
                     fuentes=fts,
                     textos=textos,
                 )
+            except FuentesError as exc:  # no gasta cupo: no debe impedir que avancen los demás
+                typer.echo(f"Tema {t.codigo}: no se publica: {exc}", err=True)
+                sin_fuentes += 1
+                continue
             except (MaterialError, FetchError) as exc:
                 typer.echo(f"Tema {t.codigo}: no se publica: {exc}", err=True)
                 failures += 1
@@ -227,8 +247,17 @@ def material(
             )
             for descarte in nuevo.descartes:
                 typer.echo(f"  descartado: {descarte}")
-    if failures:
+    if failures or sin_fuentes:
         raise typer.Exit(code=1)
+
+
+@app.command("actualizar-material")
+def actualizar_material_cmd(
+    web: Annotated[Path, typer.Option(help="Datos de la web.")] = Path("web/public/data"),
+    data: DataOption = DATA,
+) -> None:
+    """Pone en la web el material nuevo sin necesitar el almacén local."""
+    typer.echo(f"{actualizar_material(web, data)} temas con material en la web")
 
 
 def _revisar(fetcher: Fetcher, previo: Material, cache: Path, hoy: date, data: Path) -> None:

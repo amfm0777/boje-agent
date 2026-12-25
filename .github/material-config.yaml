@@ -1,0 +1,16 @@
+# Configuración de la tarea diaria de temas (material.yml). Sin claves: van en los secretos.
+sources: # obligatorio en la configuración; esta tarea no rastrea boletines
+  - id: boe
+    name: "Boletín Oficial del Estado"
+    mode: root
+    root: "https://www.boe.es/"
+
+crawler:
+  user_agent: "BOEBOJAClaro/0.1 (+https://github.com/amfm0777/boje-agent)"
+  rate_limit_rps: 1
+
+llm:
+  provider: openai_compatible
+  model: "gemini-3.5-flash"
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  api_key_env: "GEMINI_API_KEY"

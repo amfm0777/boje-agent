@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -15,10 +16,17 @@ import pytest
 from pydantic import BaseModel
 from typer.testing import CliRunner
 
-from boeclaro import cli
+from boeclaro import cli, cli_oposiciones
 from boeclaro.agent.calendario import fin_de_plazo, load_festivos, siguiente_habil
 from boeclaro.agent.ingest import ingest_file, process_pdf
-from boeclaro.agent.material import MaterialError, cambios, generar, load_material, save_material
+from boeclaro.agent.material import (
+    FuentesError,
+    MaterialError,
+    cambios,
+    generar,
+    load_material,
+    save_material,
+)
 from boeclaro.agent.models import Document, Paragraph
 from boeclaro.agent.normas import (
     Enlace,
@@ -37,7 +45,7 @@ from boeclaro.agent.normas import (
 from boeclaro.agent.oposicion import DatosOposicion, construir, extraer_datos, numeros
 from boeclaro.agent.temario import TemarioError, es_oposicion, extract_temario
 from boeclaro.config import LlmConfig
-from boeclaro.export_web import export
+from boeclaro.export_web import actualizar_material, export
 from boeclaro.llm.ask import load_prompt
 from boeclaro.llm.base import ChatMessage, LlmReply
 from boeclaro.storage import LocalStore
@@ -540,6 +548,46 @@ def test_cli_y_exportacion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     payload = json.loads((out / "oposiciones" / f"{MARINA}.json").read_text(encoding="utf-8"))
     assert len(payload["temas"]) == 118 and "descartes" not in payload
     assert payload["temas"][0]["enlaces"][0]["id"] == "BOE-A-1978-31229"
+
+
+def test_actualizar_material_sin_almacen_no_cambia_lo_publicado(tmp_path: Path) -> None:
+    web = tmp_path / "data"
+    publicado = ROOT / "web" / "public" / "data"
+    for sub in ("oposiciones", "material"):
+        shutil.copytree(publicado / sub, web / sub)
+    quitado = web / "material" / "constitucion.json"
+    original = quitado.read_bytes()
+    quitado.unlink()
+    assert actualizar_material(web, DATA) > 0
+    assert quitado.read_bytes() == original
+    ruta = Path("oposiciones") / f"{MARINA}.json"
+    antes, despues = (json.loads((d / ruta).read_bytes()) for d in (publicado, web))
+    for tema in (*antes["temas"], *despues["temas"]):
+        tema.pop("material")  # puede haber material nuevo aún sin exportar
+    assert despues == antes
+
+
+def test_temas_demasiado_largos_no_gastan_el_limite(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"  # sin material: todos los temas están por hacer
+    shutil.copytree(DATA / "plantillas", data / "plantillas")
+    for nombre in ("normas.yaml", "normas_boe.json"):
+        shutil.copy(DATA / nombre, data / nombre)
+    intentos: list[str] = []
+
+    def falla(*args: Any, enunciado: str, **kwargs: Any) -> Any:
+        intentos.append(enunciado)
+        raise FuentesError("largo") if len(intentos) <= 3 else MaterialError("pocas")
+
+    monkeypatch.setattr(cli_oposiciones, "generar", falla)
+    monkeypatch.setattr(cli_oposiciones, "descargar_norma", lambda *a, **k: [])
+    monkeypatch.setattr(cli, "client_factory", lambda _: FakeLlm(""))
+    monkeypatch.setenv("CONFIG_PATH", str(ROOT / ".github" / "material-config.yaml"))
+    args = ["material", "--doc", MARINA, "--limit", "2", "--data", str(data)]
+    web = ROOT / "web" / "public" / "data"
+    result = CliRunner().invoke(cli.app, [*args, "--web", str(web)])
+    assert result.exit_code == 1 and len(intentos) == 5, result.output
 
 
 def test_la_cli_arranca_como_modulo() -> None:

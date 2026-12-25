@@ -34,6 +34,10 @@ class MaterialError(Exception):
     """El tema no alcanza el mínimo publicable."""
 
 
+class FuentesError(MaterialError):
+    """Los artículos no sirven tal como están; no se ha gastado ninguna petición al LLM."""
+
+
 class PuntoEsquema(_Strict):
     titulo: str
     texto: str
@@ -159,10 +163,10 @@ def generar(
 ) -> Material:
     todos = [a for _, arts in textos for a in arts]
     if not todos:
-        raise MaterialError("ninguna norma del tema tiene los artículos indicados")
+        raise FuentesError("ninguna norma del tema tiene los artículos indicados")
     user = f"Tema: {enunciado}\n\nArtículos:\n{_render(todos)}"
     if estimate_tokens(user) > llm.max_input_tokens - MARGEN_TOKENS:
-        raise MaterialError("los artículos superan llm.max_input_tokens: acótalos en normas.yaml")
+        raise FuentesError("los artículos superan llm.max_input_tokens: acótalos en normas.yaml")
     generado, model = ask_json(
         client, system=prompt, user=user, schema=TemaGenerado, max_attempts=llm.max_attempts
     )

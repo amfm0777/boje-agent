@@ -1,0 +1,108 @@
+name: Temas de oposiciones
+
+# Cada día genera hasta 5 temas con Gemini y los deja en la rama `material-pendiente`.
+# No toca `main`: se publican al fusionar esa rama, después de revisarlos.
+on:
+  schedule:
+    - cron: '43 9 * * *' # después de que se renueve el cupo diario de Gemini
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: material
+
+env:
+  DOC: BOE-A-2026-26057
+  RAMA: material-pendiente
+  MAX_PENDIENTES: '10' # con más temas sin revisar, no genera otros
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar la clave y recuperar los temas sin revisar
+        id: previo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::Falta el secreto GEMINI_API_KEY; no se genera nada."
+            exit 0
+          fi
+          # Solo los que no están en main: así una rama antigua no deshace correcciones.
+          if git rev-parse -q --verify "origin/$RAMA" >/dev/null; then
+            git diff --no-renames --name-only --diff-filter=A HEAD "origin/$RAMA" -- data/material > /tmp/pendientes
+            while read -r f; do git checkout "origin/$RAMA" -- "$f"; done < /tmp/pendientes
+          else
+            : > /tmp/pendientes
+          fi
+          n=$(wc -l < /tmp/pendientes)
+          echo "$n temas pendientes de revisar"
+          if [ "$n" -ge "$MAX_PENDIENTES" ]; then
+            echo "::notice::Hay $n temas sin revisar; no se generan más."
+            exit 0
+          fi
+          echo "seguir=si" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.previo.outputs.seguir == 'si'
+        with:
+          python-version: '3.12'
+
+      - name: Instalar
+        if: steps.previo.outputs.seguir == 'si'
+        run: pip install -q -e backend
+
+      - name: Generar temas
+        if: steps.previo.outputs.seguir == 'si'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CONFIG_PATH: .github/material-config.yaml
+        run: |
+          set -o pipefail
+          # Un tema fallido o el fin del cupo no impiden guardar los demás.
+          boeclaro material --doc "$DOC" --limit 5 --web web/public/data 2>&1 | tee /tmp/salida.txt \
+            || echo "::warning::Algún tema no se ha generado; mira la salida."
+          boeclaro actualizar-material
+
+      - name: Subir a la rama de revisión
+        if: steps.previo.outputs.seguir == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Temas generados con IA, **sin revisar**. Al fusionar se publican en la web."
+            echo
+            echo "Última ejecución:"
+            echo '```'
+            cut -c1-500 /tmp/salida.txt | head -c 20000
+            echo
+            echo '```'
+          } > /tmp/cuerpo.md
+          cat /tmp/cuerpo.md >> "$GITHUB_STEP_SUMMARY"
+          git add data/material web/public/data
+          if git diff --cached --quiet; then
+            echo "No hay temas nuevos."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'feat: temas de oposición pendientes de revisar'
+          git push --force origin "HEAD:refs/heads/$RAMA"
+          pr=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file /tmp/cuerpo.md
+          else
+            gh pr create --base main --head "$RAMA" --title 'Temas de oposición para revisar' \
+              --body-file /tmp/cuerpo.md \
+              || echo "::warning::GitHub no permite crear el PR; los temas están en la rama $RAMA."
+          fi

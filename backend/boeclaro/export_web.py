@@ -19,6 +19,7 @@ from boeclaro.agent.material import load_material
 from boeclaro.agent.models import document_title
 from boeclaro.agent.normas import TablaNormas, fuentes, load_tabla
 from boeclaro.agent.oposicion import Oposicion
+from boeclaro.agent.temario import Tema
 from boeclaro.storage import LocalStore
 
 PAGE_SCALE = 1.25
@@ -63,10 +64,11 @@ def _oposicion_entry(op: Oposicion) -> dict[str, Any]:
     }
 
 
-def _export_oposicion(
-    op: Oposicion, entry: dict[str, Any], tabla: TablaNormas, data_dir: Path, out: Path
-) -> None:
-    """Datos de la oposición, con las fuentes y el material de cada tema."""
+def _export_temas(
+    op: Oposicion, tabla: TablaNormas, data_dir: Path, out: Path
+) -> list[dict[str, Any]]:
+    """Temas con sus fuentes; copia a la web el material de los que lo tienen."""
+    (out / "material").mkdir(parents=True, exist_ok=True)
     temas = []
     for tema in op.temas:
         fts = fuentes(tema.texto, tabla)
@@ -84,12 +86,39 @@ def _export_oposicion(
                 "previsto": bool(fts.con_texto),
             }
         )
+    return temas
+
+
+def load_publicada(path: Path) -> Oposicion:
+    """Oposición a partir del JSON de la web, para trabajar sin el almacén local."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    campos = Tema.model_fields
+    raw["temas"] = [{k: v for k, v in t.items() if k in campos} for t in raw["temas"]]
+    return Oposicion.model_validate({**raw, "descartes": []})
+
+
+def actualizar_material(out: Path, data_dir: Path) -> int:
+    """Pone en la web el material nuevo sin el almacén; devuelve los temas con material."""
+    tabla = load_tabla(data_dir)
+    total = 0
+    for path in sorted((out / "oposiciones").glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["temas"] = _export_temas(load_publicada(path), tabla, data_dir, out)
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        total += sum(t["material"] is not None for t in payload["temas"])
+    return total
+
+
+def _export_oposicion(
+    op: Oposicion, entry: dict[str, Any], tabla: TablaNormas, data_dir: Path, out: Path
+) -> None:
+    """Datos de la oposición, con las fuentes y el material de cada tema."""
     payload = {
         **op.model_dump(mode="json", exclude={"descartes", "temas"}),
         "source": entry["source"],
         "title": entry["title"],
         "url": entry["url"],
-        "temas": temas,
+        "temas": _export_temas(op, tabla, data_dir, out),
     }
     (out / "oposiciones" / f"{op.doc_id}.json").write_text(
         json.dumps(payload, ensure_ascii=False), encoding="utf-8"
