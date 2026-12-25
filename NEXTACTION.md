@@ -17,7 +17,7 @@
 0. **Apartado de oposiciones** (diseño aprobado el 2026-12-24):
    `docs/superpowers/specs/2026-12-24-oposiciones-design.md`. Para cada convocatoria se sigue la
    plantilla `data/plantillas/oposicion.md` (datos en `oposicion.json`): código y Gemini hacen el
-   trabajo; Claude solo revisa los fallos. Siguiente paso: plan de la fase 1.
+   trabajo; Claude solo revisa los fallos. Plan de la fase 1: `docs/superpowers/plans/2026-12-25-oposiciones-fase1.md` (ejecutar desde la tarea 1).
 
 1. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario (p. ej. «malaga»)
    → `summarize` con Gemini → `export-web` → `upload-pages` → commit y push (Cloudflare despliega).
