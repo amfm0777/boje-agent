@@ -64,3 +64,11 @@ class Document(Frozen):
     last_modified: str | None = None
     pages_without_text: list[int] = Field(default_factory=list)
     paragraphs: list[Paragraph]
+
+
+def document_title(document: Document) -> str:
+    """Primer párrafo largo del encabezado: suele ser el título oficial."""
+    for para in document.paragraphs[:10]:
+        if len(para.text) > 60 and not para.text.isupper():
+            return para.text
+    return document.id

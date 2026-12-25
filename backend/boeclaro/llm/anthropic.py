@@ -66,7 +66,7 @@ class AnthropicClient:
             raise LlmError(f"No se pudo conectar con Anthropic: {exc}") from exc
 
         if response.stop_reason == "refusal":
-            category = response.stop_details.category if response.stop_details else None
+            category = getattr(response.stop_details, "category", None)
             raise LlmError(f"El modelo declinó el resumen (categoría: {category})")
         if response.stop_reason == "max_tokens":
             raise LlmError("Respuesta truncada: aumenta llm.max_output_tokens")

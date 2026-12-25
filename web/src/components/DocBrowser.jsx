@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
+import PlazoInscripcion from "./PlazoInscripcion";
 
 const SOURCES = [
   { id: "BOE", name: "Boletín Oficial del Estado" },
@@ -15,6 +16,7 @@ function DocCard({ doc }) {
       <p className="card-meta">
         <span className={`badge badge-${doc.source.toLowerCase()}`}>{doc.source}</span>
         {summary && <span className="badge badge-tipo">{summary.tipo}</span>}
+        {doc.oposicion && <span className="badge badge-oposicion">oposición</span>}
         <span>{doc.id}</span>
       </p>
       <h3>
@@ -24,6 +26,18 @@ function DocCard({ doc }) {
         <p>{summary.en_una_frase}</p>
       ) : (
         <p className="muted">Resumen en lenguaje claro pendiente. Ya puedes leer el texto por párrafos.</p>
+      )}
+      {doc.oposicion && (
+        <p className="card-oposicion">
+          <Link className="boton boton-mini" href={`/oposiciones/${doc.id}/`}>
+            Preparar esta oposición
+          </Link>
+          <PlazoInscripcion
+            compacto
+            fin={doc.oposicion.fin_solicitud}
+            estimado={doc.oposicion.fin_estimado}
+          />
+        </p>
       )}
       <p className="card-foot">
         {doc.pages} {doc.pages === 1 ? "página" : "páginas"} · {doc.paragraphs} párrafos
@@ -51,18 +65,22 @@ export function normalize(text) {
 function haystack(doc) {
   const s = doc.summary;
   return normalize(
-    [doc.id, doc.source, doc.title, s?.titulo_llano, s?.en_una_frase, s?.tipo].join(" "),
+    [doc.id, doc.source, doc.title, s?.titulo_llano, s?.en_una_frase, s?.tipo, doc.oposicion && "oposición oposiciones"].join(
+      " ",
+    ),
   );
 }
 
 export default function DocBrowser({ docs }) {
   const [query, setQuery] = useState("");
   const [source, setSource] = useState("todos");
+  const [soloOposiciones, setSoloOposiciones] = useState(false);
   const deferred = useDeferredValue(query);
   const indexed = useMemo(() => docs.map((doc) => ({ doc, text: haystack(doc) })), [docs]);
 
   const terms = normalize(deferred).split(/\s+/).filter(Boolean);
   const visible = indexed
+    .filter(({ doc }) => !soloOposiciones || doc.oposicion)
     .filter(({ doc }) => source === "todos" || doc.source === source)
     .filter(({ text }) => terms.every((t) => text.includes(t)))
     .map(({ doc }) => doc);
@@ -93,6 +111,14 @@ export default function DocBrowser({ docs }) {
             ))}
           </select>
         </div>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={soloOposiciones}
+            onChange={(e) => setSoloOposiciones(e.target.checked)}
+          />{" "}
+          Solo oposiciones
+        </label>
         <p className="muted" aria-live="polite">
           {visible.length === docs.length
             ? `${docs.length} documentos`

@@ -17,3 +17,11 @@ export function getIndex() {
 export function getDocument(id) {
   return readJson(path.join("docs", `${id}.json`), null);
 }
+
+export function getOposicion(id) {
+  return readJson(path.join("oposiciones", `${id}.json`), null);
+}
+
+export function getMaterial(clave) {
+  return readJson(path.join("material", `${clave}.json`), null);
+}

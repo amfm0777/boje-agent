@@ -3,8 +3,6 @@
 Sirve para cualquier convocatoria del BOE o del BOJA. El formato de los datos está en
 `oposicion.json`. Diseño: `docs/superpowers/specs/2026-12-24-oposiciones-design.md`.
 
-**Estado:** los pasos marcados con (F1) o (F2) dependen de código de la fase 1 o 2, aún sin escribir.
-
 ## Regla de ahorro
 
 Cada trabajo lo hace el medio más barato que sirva:
@@ -21,15 +19,18 @@ Gemini. Si un fallo se repite en dos convocatorias, se corrige la regla o el pro
 ## Proceso
 
 1. Ingerir y resumir: `boeclaro crawl` o `boeclaro ingest`, y `boeclaro summarize` (ya existen).
-2. (F1) Detectar si es oposición. Si no lo es, terminar.
-3. (F1) Extraer el temario con reglas y comprobar que la numeración no tiene huecos.
-4. (F1) Rellenar `oposicion` con el prompt A. Se envían solo las bases, sin el temario.
-5. (F1) Verificar citas y calcular fechas. Lo no verificado no se publica.
-6. (F2) Buscar cada tema en el material ya hecho y reutilizarlo si coinciden normas y artículos.
-7. (F2) Generar solo los temas que falten, con el prompt B, y pasar la segunda comprobación del test.
+2. `boeclaro oposicion --all`: detecta las oposiciones, extrae el temario, rellena los datos con el
+   prompt A (sin enviar el temario), verifica las citas y calcula las fechas. En el BOJA hay que
+   añadir `--doc <id> --fecha-publicacion AAAA-MM-DD`.
+3. Revisar solo las líneas «descartado» que imprime.
+4. `boeclaro normas`: busca en el BOE las normas nuevas del temario.
+5. Si un tema no cita norma y no encaja en ningún patrón, añadir el patrón a `data/normas.yaml`.
+6. `boeclaro material --doc <id> --limit N`: reutiliza el material existente y genera con los
+   prompts B y C solo lo que falta. Si se agota el límite de Gemini, se repite la misma orden.
+7. De vez en cuando, `boeclaro material --doc <id> --revisar`: avisa si ha cambiado una ley.
 8. Publicar: `boeclaro export-web`, `boeclaro upload-pages`, commit y push (ya existen).
 
-Si las bases están en otro boletín, se rellena `bases_externas` y el proceso para en el paso 5 hasta
+Si las bases están en otro boletín, se rellena `bases_externas` y no hay temario ni material hasta
 disponer de ellas.
 
 ## Prompt A: datos de la convocatoria
@@ -39,10 +40,17 @@ Extraes los datos de una convocatoria de oposición. Recibes sus párrafos, cada
 ancla entre corchetes. Devuelve solo el objeto `oposicion` en JSON con el esquema indicado.
 
 - No inventes nada. Si un dato no aparece, usa null o una lista vacía.
-- Cada dato lleva al menos una cita: el ancla exacta y un fragmento literal de hasta 25 palabras.
+- Cada dato lleva al menos una cita: el ancla exacta (sin corchetes) y un fragmento literal de hasta
+  25 palabras. Cita todos los párrafos de los que salgan las cifras que escribas.
+- `denominacion` es el cuerpo o la plaza, sin el organismo. `plazas` da el total por turno.
+- En `ejercicios`, incluye solo las pruebas de la fase de oposición. `turnos` indica quién lo hace.
 - Escribe requisitos y ejercicios en lenguaje claro, con frases cortas y sin omitir condiciones.
 - En los hitos, pon `fecha` (AAAA-MM-DD) solo si el texto la da. Si da un plazo, rellena `plazo` y
-  deja `fecha` en null. No calcules fechas.
+  deja `fecha` en null. No calcules fechas. Usa `tipo` «solicitud» solo para el plazo de presentar la
+  solicitud y «examen» para la celebración de las pruebas. `es_maximo` es true si el texto fija un
+  tope («en un plazo máximo de»). `desde` es «otro» si no se cuenta desde esta publicación.
+- Incluye solo hitos del proceso (solicitud, listas, subsanación, exámenes, duración máxima), no
+  recursos ni protección de datos.
 - En `inscripcion.url` copia solo una dirección que aparezca en el texto.
 - No incluyas el temario.
 <!-- /prompt -->
@@ -61,6 +69,15 @@ el esquema indicado.
   Las opciones falsas deben ser verosímiles y claramente incorrectas según el artículo.
 - Cada punto y cada pregunta llevan una cita: ancla exacta y fragmento literal de hasta 25 palabras.
 - Si los artículos no cubren una parte del enunciado, no la desarrolles.
+<!-- /prompt -->
+
+## Prompt C: comprobación del test
+
+<!-- prompt:comprobacion-v1 -->
+Resuelves un test de oposición usando solo los artículos que recibes. Para cada pregunta, en orden,
+devuelve la posición (de 0 a 3) de la única opción correcta según esos artículos. Devuelve -1 si
+ninguna es correcta, si hay más de una o si los artículos no bastan para decidir. Responde solo con el
+objeto JSON con el esquema indicado.
 <!-- /prompt -->
 
 ## Revisión final

@@ -1,6 +1,7 @@
 """Exporta el almacén a JSON + imágenes de página para la web estática.
 
-Genera en ``out``: ``index.json``, ``docs/<id>.json`` y ``pages/<id>/<n>.jpg``.
+Genera en ``out``: ``index.json``, ``docs/<id>.json``, ``oposiciones/<id>.json``,
+``material/<clave>.json`` y ``pages/<id>/<n>.jpg``.
 La web (Next.js en exportación estática) lee estos ficheros al compilar.
 """
 
@@ -14,19 +15,14 @@ from typing import Any
 import pymupdf
 
 from boeclaro.agent.ficha import extract_ficha
-from boeclaro.agent.models import Document
+from boeclaro.agent.material import load_material
+from boeclaro.agent.models import document_title
+from boeclaro.agent.normas import TablaNormas, fuentes, load_tabla
+from boeclaro.agent.oposicion import Oposicion
 from boeclaro.storage import LocalStore
 
 PAGE_SCALE = 1.25
 JPEG_QUALITY = 60
-
-
-def document_title(document: Document) -> str:
-    """Primer párrafo largo del encabezado: suele ser el título oficial."""
-    for para in document.paragraphs[:10]:
-        if len(para.text) > 60 and not para.text.isupper():
-            return para.text
-    return document.id
 
 
 def source_of(doc_id: str) -> str:
@@ -57,11 +53,56 @@ def _render_pages(pdf: bytes, target: Path) -> list[dict[str, Any]]:
     return pages
 
 
-def export(store: LocalStore, out: Path) -> list[dict[str, Any]]:
+def _oposicion_entry(op: Oposicion) -> dict[str, Any]:
+    fin = next((h for h in op.hitos if h.tipo == "solicitud" and h.fecha), None)
+    return {
+        "denominacion": op.datos.denominacion.valor,
+        "plazas": sum(p.numero for p in op.datos.plazas if p.turno != "discapacidad"),
+        "fin_solicitud": fin.fecha.isoformat() if fin and fin.fecha else None,
+        "fin_estimado": bool(fin and fin.estado == "estimado"),
+    }
+
+
+def _export_oposicion(
+    op: Oposicion, entry: dict[str, Any], tabla: TablaNormas, data_dir: Path, out: Path
+) -> None:
+    """Datos de la oposición, con las fuentes y el material de cada tema."""
+    temas = []
+    for tema in op.temas:
+        fts = fuentes(tema.texto, tabla)
+        material = load_material(data_dir, fts)
+        if material:
+            (out / "material" / f"{material.clave}.json").write_text(
+                material.model_dump_json(exclude={"descartes"}), encoding="utf-8"
+            )
+        temas.append(
+            {
+                **tema.model_dump(mode="json"),
+                "codigo": tema.codigo,
+                "enlaces": [e.model_dump(mode="json") for e in fts.enlaces],
+                "material": material.clave if material else None,
+                "previsto": bool(fts.con_texto),
+            }
+        )
+    payload = {
+        **op.model_dump(mode="json", exclude={"descartes", "temas"}),
+        "source": entry["source"],
+        "title": entry["title"],
+        "url": entry["url"],
+        "temas": temas,
+    }
+    (out / "oposiciones" / f"{op.doc_id}.json").write_text(
+        json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def export(store: LocalStore, out: Path, data_dir: Path | None = None) -> list[dict[str, Any]]:
     """Exporta todos los documentos del almacén y devuelve el índice."""
-    for sub in ("docs", "pages"):
+    for sub in ("docs", "pages", "oposiciones", "material"):
         shutil.rmtree(out / sub, ignore_errors=True)
-    (out / "docs").mkdir(parents=True, exist_ok=True)
+    for sub in ("docs", "oposiciones", "material"):
+        (out / sub).mkdir(parents=True, exist_ok=True)
+    tabla = load_tabla(data_dir) if data_dir else TablaNormas()
 
     index: list[dict[str, Any]] = []
     for doc_id in store.document_ids():
@@ -70,6 +111,7 @@ def export(store: LocalStore, out: Path) -> list[dict[str, Any]]:
             continue
         pdf = store.pdf_path(document.sha256).read_bytes()
         summary = store.get_summary(doc_id)
+        op = store.get_oposicion(doc_id)
         entry: dict[str, Any] = {
             "id": doc_id,
             "source": source_of(doc_id),
@@ -87,7 +129,10 @@ def export(store: LocalStore, out: Path) -> list[dict[str, Any]]:
                 if summary
                 else None
             ),
+            "oposicion": _oposicion_entry(op) if op else None,
         }
+        if op:
+            _export_oposicion(op, entry, tabla, data_dir or Path("data"), out)
         detail = {
             **entry,
             "page_sizes": _render_pages(pdf, out / "pages" / doc_id),

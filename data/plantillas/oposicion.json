@@ -24,11 +24,12 @@
     "hitos": [
       {
         "que": "",
+        "tipo": "solicitud | examen | otro",
         "fecha": null,
         "plazo": {
           "cantidad": 0,
           "unidad": "dias_habiles | dias_naturales | meses | anios",
-          "desde": "publicacion_boe | otro",
+          "desde": "publicacion_boe | publicacion_boja | otro",
           "es_maximo": false
         },
         "citas": []

@@ -367,7 +367,9 @@ def export_web(
     from boeclaro.export_web import export
 
     cfg = load_config(config)
-    index = export(LocalStore(cfg.storage.path), out)
+    data_dir = Path("data")
+    has_tabla = (data_dir / "normas.yaml").exists()
+    index = export(LocalStore(cfg.storage.path), out, data_dir if has_tabla else None)
     summarized = sum(1 for e in index if e["summary"])
     typer.echo(f"Exportados {len(index)} documentos ({summarized} con resumen) en {out}")
 
@@ -400,6 +402,11 @@ def worker() -> None:
     typer.echo("Worker inicializado; la cola se implementará en un hito posterior.")
     Event().wait()
 
+
+# Al final porque ese módulo usa opciones y ``client_factory`` de este.
+from boeclaro import cli_oposiciones  # noqa: E402
+
+app.add_typer(cli_oposiciones.app)
 
 if __name__ == "__main__":
     app()

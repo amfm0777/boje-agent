@@ -14,6 +14,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from boeclaro.agent.models import Document
+from boeclaro.agent.oposicion import Oposicion
 from boeclaro.agent.summary_models import StoredSummary
 
 
@@ -91,3 +92,18 @@ class LocalStore:
         if not path.exists():
             return None
         return StoredSummary.model_validate_json(path.read_bytes())
+
+    def _oposicion_path(self, doc_id: str) -> Path:
+        return self.root / "oposiciones" / f"{doc_id}.json"
+
+    def save_oposicion(self, oposicion: Oposicion) -> None:
+        _write_atomic(
+            self._oposicion_path(oposicion.doc_id),
+            oposicion.model_dump_json(indent=2).encode("utf-8"),
+        )
+
+    def get_oposicion(self, doc_id: str) -> Oposicion | None:
+        path = self._oposicion_path(doc_id)
+        if not path.exists():
+            return None
+        return Oposicion.model_validate_json(path.read_bytes())

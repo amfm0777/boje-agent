@@ -429,3 +429,152 @@ details.ficha > summary {
   background: var(--hl-strong);
   mix-blend-mode: multiply;
 }
+
+/* ---------- Oposiciones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover {
+  background: #166534;
+}
+.boton:disabled {
+  background: #6b7a70;
+  cursor: not-allowed;
+}
+.boton-mini {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.92rem;
+}
+.card-oposicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.badge-oposicion,
+.badge-estimado {
+  background: #fef3c7;
+  color: #78350f;
+}
+.badge-confirmado {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.badge-pendiente {
+  background: #e5e7eb;
+  color: #374151;
+}
+.badge-cerrado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.oposicion {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+.oposicion section {
+  margin-top: 2.5rem;
+}
+.oposicion h2,
+.oposicion h3 {
+  scroll-margin-top: 6rem; /* cabecera fija */
+}
+.oposicion .chip {
+  text-decoration: none;
+}
+.plazas,
+.hitos {
+  list-style: none;
+  padding: 0;
+}
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.indice a {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+.hito {
+  display: grid;
+  gap: 0.15rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.hito-fecha {
+  font-weight: 700;
+}
+.hito-pendiente .hito-fecha {
+  color: var(--muted);
+}
+@media (min-width: 40rem) {
+  .hito {
+    grid-template-columns: 15rem 1fr;
+  }
+}
+.ejercicios li,
+.temas li {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.tema-texto {
+  margin: 0 0 0.3rem;
+}
+.tema-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.esquema blockquote {
+  margin: 0.4rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.pregunta {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.pregunta legend {
+  float: left; /* dentro del recuadro */
+  width: 100%;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+.pregunta legend + * {
+  clear: both;
+}
+.opcion {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+.opcion.acierto {
+  background: var(--green-soft);
+}
+.opcion.fallo {
+  background: #fee2e2;
+}
+.explicacion {
+  margin-bottom: 0;
+}

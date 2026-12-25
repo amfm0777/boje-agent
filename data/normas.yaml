@@ -1,0 +1,92 @@
+# Temas que no citan norma: qué leyes los regulan y qué artículos se estudian.
+# Gana el primer patrón que coincida con el enunciado. `clave` da nombre al material, que se
+# reutiliza en cualquier oposición con un tema equivalente.
+# Las normas con número («Ley 39/2015») las busca `boeclaro normas` y las guarda en
+# normas_boe.json. Aquí solo van las que no tienen número; el título se comprueba con el BOE.
+normas:
+  Constitución Española:
+    id: BOE-A-1978-31229
+    titulo: Constitución Española.
+  Ley de Expropiación Forzosa:
+    id: BOE-A-1954-15431
+    titulo: Ley de 16 de diciembre de 1954 sobre expropiación forzosa.
+
+claves:
+  - clave: constitucion
+    patron: "^La Constitución Española"
+    normas: [{ ref: Constitución Española }]
+  - clave: union-europea
+    patron: "^La Unión Europea"
+    externos:
+      - titulo: Tratado de la Unión Europea (versión consolidada)
+        url: https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:12016M/TXT
+      - titulo: Tratado de Funcionamiento de la Unión Europea (versión consolidada)
+        url: https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:12016E/TXT
+  - clave: organizacion-territorial
+    patron: "Comunidades Autónomas: Estatutos"
+    normas:
+      - { ref: Constitución Española, articulos: "137-158" }
+      - { ref: Ley 7/1985, articulos: "1-45" }
+  - clave: administracion-general-estado
+    patron: "^La Administración General del Estado"
+    normas:
+      - { ref: Ley 40/2015, articulos: "54-80" }
+      - { ref: Ley 50/1997, articulos: "1-10" }
+  - clave: fuentes-derecho-administrativo
+    patron: "fuentes del derecho administrativo"
+    normas:
+      - { ref: Constitución Española, articulos: "9,81-97,161-164" }
+      - { ref: Ley 39/2015, articulos: "127-133" }
+      - { ref: Ley 50/1997, articulos: "22-28" }
+    externos:
+      - titulo: Tratado de Funcionamiento de la Unión Europea (artículo 288)
+        url: https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:12016E/TXT
+  - clave: acto-administrativo
+    patron: "^El acto administrativo"
+    normas: [{ ref: Ley 39/2015, articulos: "34-46,97-105" }]
+  - clave: procedimiento-administrativo
+    patron: "^El procedimiento administrativo común"
+    normas: [{ ref: Ley 39/2015, articulos: "3-8,13-33,53-96" }]
+  - clave: nulidad-y-recursos
+    patron: "^Nulidad y anulabilidad"
+    normas:
+      - { ref: Ley 39/2015, articulos: "47-52,106-126" }
+      - { ref: Ley 29/1998, articulos: "1-57,68-72" }
+  - clave: sancionador-y-responsabilidad
+    patron: "potestad sancionadora.*responsabilidad patrimonial"
+    normas:
+      - { ref: Ley 40/2015, articulos: "25-37" }
+      - { ref: Ley 39/2015, articulos: "55-56,63-65,67,77,81,85,89-92,96" }
+  - clave: expropiacion-forzosa
+    patron: "expropiación forzosa"
+    normas: [{ ref: Ley de Expropiación Forzosa, articulos: "1-58" }]
+  - clave: contratos-ambito-y-tipos
+    patron: "contratos del sector público.*Ámbito subjetivo"
+    normas: [{ ref: Ley 9/2017, articulos: "1-27,61-68" }]
+  - clave: contratos-preparacion-y-adjudicacion
+    patron: "contratos del sector público.*preparación del contrato"
+    normas: [{ ref: Ley 9/2017, articulos: "115-124,131-171,188-195,198,203,209-213" }]
+  - clave: presupuestos
+    patron: "^Los Presupuestos Generales del Estado"
+    normas: [{ ref: Ley 47/2003, articulos: "26-79,140-150" }]
+  - clave: subvenciones
+    patron: "subvenciones públicas"
+    normas: [{ ref: Ley 38/2003, articulos: "1-49" }]
+  - clave: empleo-publico
+    patron: "empleo público en las Administraciones"
+    normas:
+      - { ref: Real Decreto Legislativo 5/2015, articulos: "1-13,55-68,78-84" }
+      - { ref: Ley 53/1984 }
+  - clave: datos-y-transparencia
+    patron: "protección de datos.*Transparencia"
+    normas:
+      - { ref: Ley Orgánica 3/2018, articulos: "1-37,44-50,63-78" }
+      - { ref: Ley 19/2013, articulos: "1-40" }
+  - clave: igualdad
+    patron: "igualdad efectiva de mujeres y hombres"
+    normas:
+      - { ref: Ley Orgánica 3/2007, articulos: "1-22,51-64" }
+      - { ref: Ley Orgánica 1/2004, articulos: "1-32" }
+      - { ref: Ley 4/2023, articulos: "1-16" }
+      - { ref: Real Decreto Legislativo 1/2013, articulos: "1-7" }
+      - { ref: Ley 39/2006, articulos: "1-15" }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 const KIND_LABEL = { punto: "", plazo: "Plazo", cuantia: "Cuantía", vigor: "Entrada en vigor" };
@@ -130,6 +131,13 @@ export default function DocViewer({ doc }) {
           <h1>{summary ? summary.resumen.titulo_llano : doc.title}</h1>
           {summary && <p className="lead">{summary.resumen.en_una_frase}</p>}
           {summary && <p className="muted">{doc.title}</p>}
+          {doc.oposicion && (
+            <p>
+              <Link className="boton" href={`/oposiciones/${doc.id}/`}>
+                Preparar esta oposición
+              </Link>
+            </p>
+          )}
           {doc.url && (
             <p>
               <a href={doc.url} target="_blank" rel="noopener noreferrer">
