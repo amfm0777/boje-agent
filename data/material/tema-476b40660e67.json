@@ -1,0 +1,352 @@
+{
+  "clave": "tema-476b40660e67",
+  "enunciado": "Ley 14/2014, de 24 de julio, de Navegación Marítima (1): Título preliminar. Disposiciones generales. Título I. De la ordenación administrativa de la navegación.",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-26T15:48:22.203427Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2014-7877",
+      "titulo": "Ley 14/2014, de 24 de julio, de Navegación Marítima.",
+      "articulos": "1-55",
+      "versiones": {
+        "a1": "20140925",
+        "a2": "20140925",
+        "a3": "20140925",
+        "a4": "20140925",
+        "a5": "20140925",
+        "a6": "20140925",
+        "a7": "20140925",
+        "a8": "20140925",
+        "a9": "20140925",
+        "a10": "20140925",
+        "a11": "20140925",
+        "a12": "20140925",
+        "a13": "20140925",
+        "a14": "20140925",
+        "a15": "20140925",
+        "a16": "20140925",
+        "a17": "20140925",
+        "a18": "20140925",
+        "a19": "20140925",
+        "a20": "20140925",
+        "a21": "20140925",
+        "a22": "20140925",
+        "a23": "20140925",
+        "a24": "20140925",
+        "a25": "20140925",
+        "a26": "20140925",
+        "a27": "20140925",
+        "a28": "20140925",
+        "a29": "20140925",
+        "a30": "20140925",
+        "a31": "20140925",
+        "a32": "20140925",
+        "a33": "20140925",
+        "a34": "20140925",
+        "a35": "20140925",
+        "a36": "20140925",
+        "a37": "20140925",
+        "a38": "20140925",
+        "a39": "20140925",
+        "a40": "20140925",
+        "a41": "20140925",
+        "a42": "20140925",
+        "a43": "20140925",
+        "a44": "20140925",
+        "a45": "20140925",
+        "a46": "20140925",
+        "a47": "20140925",
+        "a48": "20140925",
+        "a49": "20140925",
+        "a50": "20140925",
+        "a51": "20140925",
+        "a52": "20140925",
+        "a53": "20140925",
+        "a54": "20140925",
+        "a55": "20140925"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Objeto, concepto de navegación marítima y fuentes de regulación",
+      "texto": "La Ley 14/2014 regula las situaciones y relaciones jurídicas derivadas de la navegación marítima. Se considera navegación marítima no solo la del mar, sino la de ríos, lagos y embalses hasta donde sea sensible la marea o existan puertos de interés general. Las fuentes primarias son los tratados internacionales vigentes y las normas de la UE, aplicándose supletoriamente leyes y reglamentos complementarios, usos marítimos y el Derecho común.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a1",
+          "quote": "El objeto de esta ley es la regulación de las situaciones y relaciones jurídicas nacidas con ocasión de la navegación marítima."
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a2",
+          "quote": "La presente ley se aplicará en tanto no se oponga a lo dispuesto en los tratados internacionales vigentes en España"
+        }
+      ]
+    },
+    {
+      "titulo": "Navegación de buques de Estado y de guerra",
+      "texto": "Las disposiciones de la ley no son aplicables a buques de Estado ni de guerra salvo previsión expresa. Son buques de Estado los afectos a la Defensa Nacional u otros públicos dedicados en exclusiva a servicios públicos no comerciales. Los buques de guerra son buques de Estado adscritos a las Fuerzas Armadas con sus distintivos exteriores, bajo el mando de un oficial en escalafón y dotación sometida a la disciplina militar.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a3",
+          "quote": "Son buques y embarcaciones de Estado los afectos a la Defensa Nacional u otros de titularidad o uso público"
+        }
+      ]
+    },
+    {
+      "titulo": "Ámbito de aplicación de la policía de la navegación",
+      "texto": "Las normas de policía de la navegación del Título I se aplican a todos los buques en espacios marítimos donde España ejerza soberanía, derechos soberanos o jurisdicción. A los buques nacionales se aplican dondequiera que estén. También se extienden a artefactos navales y embarcaciones en lo compatible con su naturaleza, regulándose reglamentariamente las especialidades para buques de recreo o deportivos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a4",
+          "quote": "Las normas de policía de la navegación contenidas en el presente título serán de aplicación a todos los buques que se encuentren en espacios marítimos"
+        }
+      ]
+    },
+    {
+      "titulo": "Régimen de estancia, entrada y cierre de puertos",
+      "texto": "Los buques pueden entrar en puertos abiertos con sujeción a la normativa correspondiente. La entrada puede prohibirse o condicionarse por motivos de seguridad o salud pública. Corresponde a la Autoridad Portuaria ordenar el cierre temporal del puerto previo informe de la Capitanía Marítima. En caso de arribada forzosa, el armador, capitán o consignatario informará a la Administración Marítima.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a8",
+          "quote": "Corresponde a la Autoridad Portuaria correspondiente, de acuerdo con la normativa vigente, ordenar el cierre temporal de puertos y terminales a la navegación de buques"
+        }
+      ]
+    },
+    {
+      "titulo": "Polizones, consignación y jurisdicción sobre buques extranjeros en puerto",
+      "texto": "El capitán debe comunicar previamente a la Administración Marítima la presencia de polizones. El armador y consignatario responden solidariamente de los gastos de su manutención, asistencia y repatriación. Todo buque extranjero exige consignatario en puerto nacional, salvo embarcaciones de recreo. La jurisdicción civil y penal española se extiende sobre los buques extranjeros en puertos o aguas interiores.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a12",
+          "quote": "la jurisdicción civil y penal de los tribunales españoles se extenderá a todos los buques extranjeros mientras permanezcan en los puertos nacionales"
+        }
+      ]
+    },
+    {
+      "titulo": "Despacho, régimen general de navegación y exhibición de pabellón",
+      "texto": "Para emprender la navegación todo buque requiere autorización previa de salida (despacho), otorgada por la Administración Marítima. La navegación en espacios marítimos españoles respeta la Convención de Montego Bay de 1982. Los buques deben portar nombre, matrícula, número OMI y pabellón. Los submarinos extranjeros deben navegar en superficie y con su pabellón desplegado en el mar territorial.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a21",
+          "quote": "El derecho a navegar no incluirá el de detenerse o fondear fuera de las zonas de servicio de los puertos, salvo caso de fuerza mayor"
+        }
+      ]
+    },
+    {
+      "titulo": "Zona contigua, buques pesqueros e investigación científica",
+      "texto": "En la zona contigua España ejerce control para prevenir y sancionar infracciones aduaneras, fiscales, sanitarias y de extranjería. La pesca de buques extranjeros en mar territorial y aguas interiores está prohibida salvo autorización. La investigación científica desde buques extranjeros en espacios marítimos españoles requiere autorización administrativa y fin exclusivamente pacífico.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a23",
+          "quote": "En la zona contigua, el Estado ejercerá sobre los buques extranjeros el control para prevenir las infracciones de las leyes y reglamentos aduaneros"
+        }
+      ]
+    },
+    {
+      "titulo": "Reglas de navegación, señalización, tráfico y prevención de la contaminación",
+      "texto": "Todos los buques deben cumplir el Reglamento Internacional para prevenir los abordajes en la mar. El Ministerio de Defensa elabora cartas náuticas y Libros de Derroteros. La Administración Marítima aprueba el plan nacional de contaminación, y los capitanes (nacionales o extranjeros) están obligados a notificar sin demora todo evento o acto de contaminación marina.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a33",
+          "quote": "Los capitanes de los buques nacionales deberán notificar sin demora a la Administración Marítima española y a la autoridad competente del Estado ribereño más próximo"
+        }
+      ]
+    },
+    {
+      "titulo": "Régimen del paso inocente por el mar territorial",
+      "texto": "Los buques extranjeros gozan del derecho de paso inocente por el mar territorial español, el cual debe ser rápido y sin interrupción. Se prohíbe el paso no inocente (investigación no autorizada, actos de contaminación intencional y grave, o maniobras militares). El Gobierno puede suspender temporalmente el paso inocente en zonas determinadas por razones de seguridad.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a37",
+          "quote": "La navegación por el mar territorial de todos los buques extranjeros, incluidos los de Estado, se sujetará al régimen de paso inocente."
+        }
+      ]
+    },
+    {
+      "titulo": "Régimen de buques de Estado extranjeros y derechos de persecución y visita",
+      "texto": "Los buques de guerra extranjeros requieren autorización del Ministerio de Defensa por vía diplomática para entrar en aguas interiores o visitar puertos. Gozan de inmunidad soberana. Si infringen las normas, la Armada les requerirá para que depongan su actitud o abandonen las aguas. Los derechos de persecución y visita se rigen por los convenios internacionales.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a51",
+          "quote": "Los buques extranjeros de guerra podrán entrar en las aguas interiores marítimas y visitar los puertos abiertos previa autorización, en cada caso, del Ministerio de Defensa"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Hasta qué límite de los ríos se considera navegación marítima la realizada por sus aguas cuando sean accesibles para los buques desde el mar?",
+      "opciones": [
+        "Hasta donde se haga sensible el efecto de las mareas, así como en los tramos navegables de los ríos hasta donde existan puertos de interés general.",
+        "Hasta el límite de la provincia marítima correspondiente.",
+        "Únicamente hasta la desembocadura o línea de base recta costera.",
+        "Hasta el primer puente fijo o presa que impida el paso de embarcaciones."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 1.2 establece que se considera navegación marítima la realizada por ríos, canales, lagos o embalses accesibles desde el mar, pero sólo hasta donde se haga sensible el efecto de las mareas, así como en los tramos navegables de los ríos hasta donde existan puertos de interés general.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a1",
+          "quote": "pero sólo hasta donde se haga sensible el efecto de las mareas, así como en los tramos navegables de los ríos hasta donde existan puertos de interés general."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿A qué órgano corresponde ordenar el cierre temporal de puertos y terminales a la navegación de buques?",
+      "opciones": [
+        "A la Capitanía Marítima con el visto bueno del Capitán Marítimo.",
+        "A la Autoridad Portuaria correspondiente, previo informe de la Capitanía Marítima.",
+        "A la Dirección General de la Marina Mercante previo dictamen del Ministerio de Defensa.",
+        "Exclusivamente al Ministerio de Transportes y Movilidad Sostenible."
+      ],
+      "correcta": 1,
+      "explicacion": "Según el artículo 8.1, corresponde a la Autoridad Portuaria correspondiente ordenar el cierre temporal de puertos y terminales a la navegación de buques, previo informe de la Capitanía Marítima.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a8",
+          "quote": "Corresponde a la Autoridad Portuaria correspondiente, de acuerdo con la normativa vigente, ordenar el cierre temporal de puertos y terminales a la navegación de buques"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué buques extranjeros en puertos nacionales están exentos de la obligación general de contar con un consignatario?",
+      "opciones": [
+        "Los buques que transporten mercancías no peligrosas.",
+        "Las embarcaciones de recreo, que podrán ser directamente representadas por su propietario o capitán.",
+        "Los buques pesqueros de menos de 50 metros de eslora.",
+        "Los buques mercantes de Estados miembros de la Unión Europea."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 10.2 determina que todo buque extranjero deberá tener un consignatario en los puertos nacionales, con la excepción de las embarcaciones de recreo, que podrán ser directamente representadas por su propietario o capitán.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a10",
+          "quote": "con la excepción de las embarcaciones de recreo, que podrán ser directamente representadas por su propietario o capitán."
+        }
+      ]
+    },
+    {
+      "pregunta": "En caso de desembarco o repatriación de polizones de un buque por precisarse asistencia humanitaria o médica, ¿quiénes están solidariamente obligados a satisfacer los costes generados?",
+      "opciones": [
+        "El armador y el consignatario del buque que los hubiera transportado.",
+        "La Administración Marítima y la Autoridad Portuaria.",
+        "El Estado del pabellón del buque exclusivamente.",
+        "El capitán del buque y la empresa aseguradora."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 11.2 dispone que el armador y el consignatario del buque que hubiera transportado a los polizones vendrán solidariamente obligados a satisfacer el coste de su manutención, alojamiento, asistencia y repatriación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a11",
+          "quote": "el armador y el consignatario del buque que los hubiera transportado vendrán solidariamente obligados a satisfacer el coste"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿De qué modo deben navegar los buques submarinos extranjeros cuando transiten por las aguas interiores marítimas y el mar territorial españoles?",
+      "opciones": [
+        "En inmersión pero obligatoriamente escoltados por un buque de la Armada.",
+        "En inmersión a profundidad de seguridad y emitiendo señales acústicas.",
+        "En cualquier modalidad siempre que informen por radio cada doce horas.",
+        "En superficie y con su pabellón desplegado."
+      ],
+      "correcta": 3,
+      "explicacion": "Conforme al artículo 22.3, los buques submarinos extranjeros y otros vehículos sumergibles deberán navegar en superficie y con su pabellón desplegado cuando naveguen por las aguas interiores marítimas y por el mar territorial españoles.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a22",
+          "quote": "Los buques submarinos extranjeros y otros vehículos sumergibles deberán navegar en superficie y con su pabellón desplegado"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué departamento u órgano es competente para elaborar y publicar las cartas náuticas y las publicaciones complementarias (Libros de Derroteros)?",
+      "opciones": [
+        "El Ministerio de Defensa.",
+        "El Instituto Geográfico Nacional.",
+        "Puertos del Estado.",
+        "La Dirección General de la Marina Mercante."
+      ],
+      "correcta": 0,
+      "explicacion": "Según el artículo 28.2, el Ministerio de Defensa será responsable de la elaboración y publicación de las cartas náuticas y de las publicaciones complementarias (Libros de Derroteros).",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a28",
+          "quote": "El Ministerio de Defensa será responsable de la elaboración y publicación de las cartas náuticas y de las publicaciones complementarias (Libros de Derroteros)"
+        }
+      ]
+    },
+    {
+      "pregunta": "Con carácter general, ¿cuál es el radio máximo a partir del borde exterior para establecer zonas de seguridad alrededor de artefactos navales o plataformas fijas?",
+      "opciones": [
+        "Una milla náutica.",
+        "Tres millas náuticas.",
+        "Doscientos metros.",
+        "Quinientos metros."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 31.2 especifica que en torno a artefactos navales o plataformas fijas se establecerán zonas de seguridad de la navegación en un radio que no exceda de quinientos metros a partir de su borde exterior.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a31",
+          "quote": "en un radio que no exceda de quinientos metros a partir de su borde exterior"
+        }
+      ]
+    },
+    {
+      "pregunta": "Si un buque sufre detenciones o demoras innecesarias por medidas de policía de la navegación adoptadas por la Administración Marítima, ¿qué consecuencia legal se prevé?",
+      "opciones": [
+        "La exención automática de las tasas portuarias del año en curso.",
+        "La obligación de la Administración responsable de resarcir los daños y perjuicios que resulten probados.",
+        "La imposibilidad de reclamación judicial si la medida se tomó de buena fe.",
+        "El pago de un estipendio fijo sancionador a favor del armador."
+      ],
+      "correcta": 1,
+      "explicacion": "El artículo 36.2 indica que las detenciones o demoras innecesarias obligarán a la Administración responsable de la medida a resarcir los daños y perjuicios que resulten probados.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a36",
+          "quote": "Las detenciones o demoras innecesarias a que se refiere el apartado anterior obligarán a la Administración responsable de la medida a resarcir los daños y perjuicios"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿A qué tributos o gravámenes vienen obligados los buques extranjeros por el solo hecho de su paso por el mar territorial español?",
+      "opciones": [
+        "Al pago de la tasa consular de abanderamiento temporal.",
+        "A ninguna contraprestación económica bajo ningún concepto.",
+        "Sólo al pago de los servicios que se les hayan prestado durante su paso.",
+        "A un peaje especial de tránsito en mar territorial."
+      ],
+      "correcta": 2,
+      "explicacion": "El artículo 41 establece que los buques extranjeros sólo vendrán obligados al pago de los servicios que se les hayan prestado durante su paso por el mar territorial (considerando el servicio de señalización marítima prestado).",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a41",
+          "quote": "Los buques extranjeros sólo vendrán obligados al pago de los servicios que se les hayan prestado durante su paso por el mar territorial."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué autoridad debe otorgar la autorización previa para la entrada en aguas interiores marítimas y visita a puertos abiertos de los buques extranjeros de guerra?",
+      "opciones": [
+        "El Ministerio de Defensa, tramitada por vía diplomática.",
+        "La Autoridad Portuaria del puerto de arribada exclusivamente.",
+        "El Ministerio del Interior de forma directa.",
+        "La Dirección General de la Marina Mercante mediante resolución motivada."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 51.1 establece que los buques extranjeros de guerra podrán entrar en las aguas interiores marítimas y visitar los puertos abiertos previa autorización, en cada caso, del Ministerio de Defensa, que se tramitará por vía diplomática.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a51",
+          "quote": "Los buques extranjeros de guerra podrán entrar en las aguas interiores marítimas y visitar los puertos abiertos previa autorización, en cada caso, del Ministerio de Defensa"
+        }
+      ]
+    }
+  ],
+  "descartes": []
+}

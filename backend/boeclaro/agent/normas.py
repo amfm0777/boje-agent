@@ -31,7 +31,7 @@ _UE = re.compile(r"\bReglamento\s+\((?:UE|CE|CEE)\)\s+(?:n\.?\s?[ºo]\.?\s*)?(\d
 _DIRECTIVA = re.compile(r"\bDirectiva\s+(?:\(UE\)\s+)?(\d{4})/(\d+)")
 # Partes del tema que no están en la legislación consolidada.
 _SIN_TEXTO = re.compile(
-    r"\bConvenio\b|\bConvención\b|\bCódigo\b|\bResolución\b|\bOMI\b|\bProtocolo\b"
+    r"\bConvenio\b|\bConvención\b|\bCódigo\b|\bResolución\b|\bOMI\b|\bProtocolo\b|\bPlan Nacional\b"
 )
 
 # Las leyes antiguas numeran en letra: «Artículo primero», «Artículo treinta y uno».
@@ -81,9 +81,17 @@ class Clave(_Base):
     parcial: bool = False  # parte del tema es doctrina, no norma
 
 
+class Acotacion(_Base):
+    """Artículos que pide un tema que cita la ley pero solo estudia una parte."""
+
+    patron: str
+    normas: list[RefArticulos]
+
+
 class TablaNormas(_Base):
     normas: dict[str, Norma] = Field(default_factory=dict)
     claves: list[Clave] = Field(default_factory=list)
+    acotaciones: list[Acotacion] = Field(default_factory=list)
 
 
 class Enlace(BaseModel):
@@ -168,7 +176,12 @@ def fuentes(texto: str, tabla: TablaNormas) -> FuentesTema:
                 return FuentesTema(
                     clave=c.clave, enlaces=enlaces, parcial=c.parcial or bool(c.externos)
                 )
-    enlaces = [_enlace(r, tabla) for r in refs] + ue
+    articulos: dict[str, str | None] = {}
+    for a in tabla.acotaciones:
+        if re.search(a.patron, texto, re.IGNORECASE):
+            articulos = {r.ref: r.articulos for r in a.normas}
+            break
+    enlaces = [_enlace(r, tabla, articulos.get(r)) for r in refs] + ue
     digest = hashlib.sha256(normalize(texto).encode()).hexdigest()[:12]
     parcial = bool(_SIN_TEXTO.search(texto)) or any(e.id is None for e in enlaces)
     return FuentesTema(clave=f"tema-{digest}", enlaces=enlaces, parcial=parcial)

@@ -91,3 +91,36 @@ claves:
       - { ref: Ley 4/2023, articulos: "1-16" }
       - { ref: Real Decreto Legislativo 1/2013, articulos: "1-7" }
       - { ref: Ley 39/2006, articulos: "1-15" }
+
+# Temas que citan la ley pero solo piden unos títulos o capítulos. Sin acotar, el material trata
+# materias de otros temas o la ley no cabe en una petición. Gana el primer patrón que coincida;
+# las leyes del tema que no aparezcan aquí se usan enteras.
+acotaciones:
+  - patron: "Navegación Marítima \\(1\\): Título preliminar.*Título I\\."
+    normas: [{ ref: Ley 14/2014, articulos: "1-55" }]
+  - patron: "Navegación Marítima \\(2\\): Título II\\..*Título III\\."
+    normas: [{ ref: Ley 14/2014, articulos: "56-64,78-107,145-187" }]
+  - patron: "Navegación Marítima \\(3\\): Título IV\\..*Título VI\\."
+    normas: [{ ref: Ley 14/2014, articulos: "188-391" }]
+  - patron: "Puertos del Estado.*Título preliminar.*Libro primero.*Título VI\\. Prestación de servicios"
+    normas: [{ ref: Real Decreto Legislativo 2/2011, articulos: "1-35,62-141" }]
+  - patron: "Puertos del Estado.*Libro Segundo\\. Marina Mercante: Título I\\."
+    normas: [{ ref: Real Decreto Legislativo 2/2011, articulos: "251-266,278" }]
+  - patron: "Puertos del Estado.*Libro Tercero\\. Régimen de Policía"
+    normas: [{ ref: Real Decreto Legislativo 2/2011, articulos: "295-330" }]
+  - patron: "Libro Segundo\\. Título II\\. Capítulo III\\. Sociedad de Salvamento"
+    normas: [{ ref: Real Decreto Legislativo 2/2011, articulos: "267-277" }]
+  - patron: "Ley 22/1988.*Título I\\..*Título III\\..*Título VI\\. Competencias"
+    normas: [{ ref: Ley 22/1988, articulos: "1-6,31-41,110-119" }]
+  - patron: "Real Decreto 1561/1995.*Subsección 5"
+    normas: [{ ref: Real Decreto 1561/1995, articulos: "1-2,8-9,15-18" }]
+  - patron: "Real Decreto 145/1989.*Capítulo III-10.*Título VI\\."
+    normas:
+      - { ref: Real Decreto 145/1989, articulos: "1-53,97-108,123-132" }
+      - { ref: Real Decreto 130/2017, articulos: "163-171" }
+  - patron: "Real Decreto 141/2026.*Capítulo III\\. Estructura orgánica"
+    normas: [{ ref: Real Decreto 141/2026, articulos: "1-27" }]
+  - patron: "Ley 41/2010.*\\(Título IV\\)"
+    normas: [{ ref: Ley 41/2010, articulos: "31-35" }]
+  - patron: "Real Decreto 98/2016.*Capítulo I\\."
+    normas: [{ ref: Real Decreto 98/2016, articulos: "1-6" }]

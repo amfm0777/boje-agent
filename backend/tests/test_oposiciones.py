@@ -349,6 +349,20 @@ def test_tabla_cubre_los_temas_comunes_de_marina_civil() -> None:
     assert claves == [c.clave for c in tabla.claves]
 
 
+def test_acota_los_articulos_que_pide_cada_tema() -> None:
+    tabla = load_tabla(DATA)
+    acotadas = [
+        {e.ref: e.articulos for e in fuentes(t.texto, tabla).enlaces if e.articulos}
+        for t in extract_temario(marina())[17:]
+    ]
+    assert acotadas[1] == {"Ley 14/2014": "56-64,78-107,145-187"}
+    assert acotadas[9] == {"Real Decreto Legislativo 2/2011": "267-277"}
+    assert fuentes(extract_temario(marina())[26].texto, tabla).parcial  # Plan Nacional
+    # Cada acotación se aplica a un solo tema y con todas sus leyes.
+    esperadas = [{r.ref: r.articulos for r in a.normas} for a in tabla.acotaciones]
+    assert sorted(map(str, filter(None, acotadas))) == sorted(map(str, esperadas))
+
+
 def test_busca_solo_la_norma_estatal() -> None:
     items = [
         {

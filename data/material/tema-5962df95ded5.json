@@ -1,0 +1,349 @@
+{
+  "clave": "tema-5962df95ded5",
+  "enunciado": "Espacios marítimos españoles y el dominio público marítimo-terrestre: Ley 10/1977, de 4 de enero, sobre mar territorial. Ley 15/1978, de 20 de febrero, sobre zona económica. Real Decreto 236/2013, de 5 de abril, por el que se establece la Zona Económica Exclusiva de España en el Mediterráneo noroccidental. Ley 22/1988, de 28 de julio, de Costas: Título preliminar. Objeto y finalidades de la Ley. Título I. Bienes de dominio público marítimo-terrestre: Capítulo I. Clasificación y definiciones. Título III. Utilización del dominio público marítimo-terrestre: Capítulo I. Disposiciones generales. Título VI. Competencias administrativas.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-26T15:52:15.486880Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-1977-465",
+      "titulo": "Ley 10/1977, de 4 de enero, sobre mar territorial.",
+      "articulos": null,
+      "versiones": {
+        "ap": "19770128",
+        "as": "19770128",
+        "at": "19770128",
+        "ac": "19770128",
+        "aq": "19770128",
+        "df": "19770128",
+        "df-2": "19770128",
+        "dt": "19770128"
+      }
+    },
+    {
+      "id": "BOE-A-1978-5340",
+      "titulo": "Ley 15/1978, de 20 de febrero, sobre zona económica.",
+      "articulos": null,
+      "versiones": {
+        "aprimero": "19780315",
+        "asegundo": "19780315",
+        "atercero": "19780315",
+        "acuarto": "19780315",
+        "aquinto": "19780315",
+        "primera": "19780315",
+        "segunda": "19780315",
+        "tercera": "19780315"
+      }
+    },
+    {
+      "id": "BOE-A-2013-4049",
+      "titulo": "Real Decreto 236/2013, de 5 de abril, por el que se establece la Zona Económica Exclusiva de España en el Mediterráneo noroccidental.",
+      "articulos": null,
+      "versiones": {
+        "a1": "20130417",
+        "a2": "20130417",
+        "df": "20130417"
+      }
+    },
+    {
+      "id": "BOE-A-1988-18762",
+      "titulo": "Ley 22/1988, de 28 de julio, de Costas.",
+      "articulos": "1-6,31-41,110-119",
+      "versiones": {
+        "a1": "19880729",
+        "a2": "20130531",
+        "a3": "20130531",
+        "a4": "20130531",
+        "a5": "19880729",
+        "a6": "20130531",
+        "a31": "19880729",
+        "a32": "19880729",
+        "a33": "20130531",
+        "a34": "19910729",
+        "a35": "19910729",
+        "a36": "19880729",
+        "a37": "19880729",
+        "a38": "20130531",
+        "a39": "19880729",
+        "a40": "19880729",
+        "a41": "19880729",
+        "a110": "19910729",
+        "a111": "20030101",
+        "a112": "19880729",
+        "a113": "19880729",
+        "a114": "20121017",
+        "a115": "19880729",
+        "a116": "19880729",
+        "a117": "19880729",
+        "a118": "19910729",
+        "a119": "20130531"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Soberanía y delimitación del mar territorial español",
+      "texto": "La soberanía del Estado español se extiende al mar territorial adyacente a sus costas, incluyendo la columna de agua, lecho, subsuelo y espacio aéreo. Su límite interior se fija por la bajamar escorada o líneas de base rectas, y el exterior a doce millas náuticas de dichas líneas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1977-465#ap",
+          "quote": "La soberanía del Estado español se extiende, fuera de su territorio y de sus aguas interiores, al mar territorial adyacente a sus costas"
+        },
+        {
+          "ancla": "BOE-A-1977-465#at",
+          "quote": "El límite exterior del mar territorial estará determinado por una línea trazada de modo que los puntos que la constituyen se encuentren a una distancia de doce millas náuticas"
+        }
+      ]
+    },
+    {
+      "titulo": "Zona Económica Exclusiva y zona noroccidental del Mediterráneo",
+      "texto": "Se establece la zona económica exclusiva desde el límite exterior del mar territorial hasta doscientas millas náuticas, donde España ejerce derechos soberanos para la exploración y explotación de recursos, contemplando asimismo la ZEE en el Mediterráneo noroccidental.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-5340#aprimero",
+          "quote": "una zona marítima denominada zona económica exclusiva, que se extiende desde el límite exterior del mar territorial español hasta una distancia de doscientas millas náuticas"
+        },
+        {
+          "ancla": "BOE-A-2013-4049#a1",
+          "quote": "Se establece en el área noroccidental del mar Mediterráneo una zona económica exclusiva de España que se extiende desde el límite exterior del mar territorial"
+        }
+      ]
+    },
+    {
+      "titulo": "Objeto y finalidades de la Ley de Costas",
+      "texto": "La Ley 22/1988 tiene por objeto la determinación, protección, utilización y policía del dominio público marítimo-terrestre, persiguiendo garantizar su integridad, el uso público del mar y la conservación de la calidad de sus aguas y ribera.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a1",
+          "quote": "La presente Ley tiene por objeto la determinación, protección, utilización y policía del dominio público marítimo-terrestre y especialmente de la ribera del mar."
+        },
+        {
+          "ancla": "BOE-A-1988-18762#a2",
+          "quote": "La actuación administrativa sobre el dominio público marítimo-terrestre perseguirá los siguientes fines"
+        }
+      ]
+    },
+    {
+      "titulo": "Bienes de dominio público marítimo-terrestre estatal",
+      "texto": "Integran el dominio público marítimo-terrestre la ribera del mar (zona marítimo-terrestre y playas), el mar territorial, las aguas interiores, y los recursos naturales de la zona económica y la plataforma continental, junto con otros terrenos y obras definidos legalmente.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a3",
+          "quote": "Son bienes de dominio público marítimo-terrestre estatal, en virtud de lo dispuesto en el artículo 132.2 de la Constitución"
+        }
+      ]
+    },
+    {
+      "titulo": "Utilización general y especial del dominio público",
+      "texto": "La utilización del dominio público marítimo-terrestre es libre, gratuita y pública para los usos comunes acordes a su naturaleza. Los usos con circunstancias especiales de intensidad o que requieran obras precisan reserva, adscripción, autorización o concesión.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a31",
+          "quote": "La utilización del dominio público marítimo-terrestre y, en todo caso, del mar y su ribera será libre, pública y gratuita para los usos comunes"
+        }
+      ]
+    },
+    {
+      "titulo": "Régimen de ocupación y restricciones en playas",
+      "texto": "Solo se permite la ocupación del dominio público para actividades que no tengan otra ubicación. Las playas no serán de uso privado y sus instalaciones de ocupación no excederán la mitad de su superficie en pleamar, prohibiéndose acampadas y circulación no autorizada de vehículos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a32",
+          "quote": "Únicamente se podrá permitir la ocupación del dominio público marítimo-terrestre para aquellas actividades o instalaciones que, por su naturaleza, no puedan tener otra ubicación."
+        },
+        {
+          "ancla": "BOE-A-1988-18762#a33",
+          "quote": "Las playas no serán de uso privado, sin perjuicio de lo establecido en la presente Ley sobre las reservas demaniales."
+        }
+      ]
+    },
+    {
+      "titulo": "Competencias de la Administración del Estado",
+      "texto": "Corresponde a la Administración del Estado el deslinde, gestión, tutela y policía del dominio público marítimo-terrestre, así como la calificación, ejecución y declaración de obras de interés general y la emisión de informes preceptivos y vinculantes.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a110",
+          "quote": "Corresponde a la Administración del Estado, en los términos establecidos en la presente Ley"
+        },
+        {
+          "ancla": "BOE-A-1988-18762#a111",
+          "quote": "Tendrán la calificación de obras de interés general y serán competencia de la Administración del Estado"
+        }
+      ]
+    },
+    {
+      "titulo": "Competencias de las Comunidades Autónomas y de las Entidades Locales",
+      "texto": "Las Comunidades Autónomas ejercen competencias en ordenación territorial, litoral, urbanismo y puertos conforme a sus Estatutos. Los municipios pueden informar deslindes, explotar servicios de temporada y mantener las playas limpias y seguras.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a114",
+          "quote": "Las Comunidades Autónomas ejercerán las competencias que, en las materias de ordenación territorial y del litoral, puertos, urbanismo, vertidos al mar"
+        },
+        {
+          "ancla": "BOE-A-1988-18762#a115",
+          "quote": "Las competencias municipales, en los términos previstos por la legislación que dicten las Comunidades Autónomas, podrán abarcar los siguientes extremos"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "¿Cuál es el límite exterior del mar territorial español medido desde las líneas de base?",
+      "opciones": [
+        "Diez millas náuticas",
+        "Seis millas náuticas",
+        "Doscientas millas náuticas",
+        "Doce millas náuticas"
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo tercero de la Ley 10/1977 establece que el límite exterior del mar territorial estará a una distancia de doce millas náuticas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1977-465#at",
+          "quote": "El límite exterior del mar territorial estará determinado por una línea trazada de modo que los puntos que la constituyen se encuentren a una distancia de doce millas náuticas"
+        }
+      ]
+    },
+    {
+      "pregunta": "Según la Ley 15/1978, ¿hasta qué distancia se extiende la zona económica exclusiva española?",
+      "opciones": [
+        "12 millas náuticas",
+        "50 millas náuticas",
+        "100 millas náuticas",
+        "200 millas náuticas"
+      ],
+      "correcta": 3,
+      "explicacion": "La zona económica exclusiva se extiende desde el límite exterior del mar territorial hasta una distancia de doscientas millas náuticas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1978-5340#aprimero",
+          "quote": "una zona marítima denominada zona económica exclusiva, que se extiende desde el límite exterior del mar territorial español hasta una distancia de doscientas millas náuticas"
+        }
+      ]
+    },
+    {
+      "pregunta": "De conformidad con la Ley de Costas, ¿qué comprende la zona marítimo-terrestre?",
+      "opciones": [
+        "El espacio entre la línea de bajamar escorada o máxima viva equinoccial y el límite hasta donde alcancen las olas en los mayores temporales conocidos",
+        "Todo el mar territorial y las aguas interiores",
+        "Exclusivamente las playas de arena y grava",
+        "Únicamente los acantilados verticales"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 3 la define como el espacio comprendido entre la línea de bajamar escorada o máxima viva equinoccial y el límite hasta donde alcancen las olas en los mayores temporales conocidos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a3",
+          "quote": "la zona marítimo-terrestre o espacio comprendido entre la línea de bajamar escorada o máxima viva equinoccial, y el límite hasta donde alcancen las olas en los mayores temporales conocidos"
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 31 de la Ley de Costas, la utilización del mar y su ribera para usos comunes es:",
+      "opciones": [
+        "Privativa para los colindantes",
+        "Sujeta siempre a concesión administrativa",
+        "Libre, pública y gratuita",
+        "Prohibida sin autorización previa del Consejo de Ministros"
+      ],
+      "correcta": 2,
+      "explicacion": "La utilización del dominio público marítimo-terrestre y del mar y su ribera es libre, pública y gratuita para los usos comunes.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a31",
+          "quote": "La utilización del dominio público marítimo-terrestre y, en todo caso, del mar y su ribera será libre, pública y gratuita para los usos comunes"
+        }
+      ]
+    },
+    {
+      "pregunta": "En relación con las playas, la Ley de Costas dispone que la ocupación por instalaciones de servicios de temporada:",
+      "opciones": [
+        "Solo podrá instalarse en tramos naturales",
+        "Queda terminantemente prohibida en cualquier época del año",
+        "No podrá exceder, en conjunto, de la mitad de la superficie de aquélla en pleamar",
+        "Podrá ocupar la totalidad de la playa"
+      ],
+      "correcta": 2,
+      "explicacion": "La ocupación de la playa por instalaciones de cualquier tipo, incluyendo servicios de temporada, no podrá exceder de la mitad de su superficie en pleamar.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a33",
+          "quote": "La ocupación de la playa por instalaciones de cualquier tipo, incluyendo las correspondientes a servicios de temporada, no podrá exceder, en conjunto, de la mitad de la superficie de aquélla en pleamar"
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué requisito deben exigir las empresas suministradoras de energía eléctrica o agua para contratar servicios en la zona marítimo-terrestre?",
+      "opciones": [
+        "La presentación del título administrativo requerido por la Ley",
+        "Un certificado de empadronamiento",
+        "El consentimiento de la comunidad de vecinos",
+        "La autorización de la autoridad portuaria local"
+      ],
+      "correcta": 0,
+      "explicacion": "Las empresas suministradoras exigirán la presentación del título administrativo requerido según la Ley para obras o instalaciones en playas, zona marítimo-terrestre o mar.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a39",
+          "quote": "Las empresas suministradoras de energía eléctrica, agua, gas y telefonía exigirán para la contratación de sus respectivos servicios, la presentación del título administrativo requerido"
+        }
+      ]
+    },
+    {
+      "pregunta": "En los casos de grave riesgo, catástrofe o calamidad pública, la Administración competente respecto al dominio público ocupado:",
+      "opciones": [
+        "Debe iniciar un procedimiento de expropiación ordinario",
+        "Podrá disponer inmediatamente y sin tramitación ni indemnización previa del dominio público ocupado",
+        "Debe notificarlo con un mes de antelación al titular",
+        "No puede intervenir sin autorización judicial previa"
+      ],
+      "correcta": 1,
+      "explicacion": "En estado de necesidad o catástrofe, la Administración puede disponer inmediatamente y sin tramitación ni indemnización previa del dominio público ocupado.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a41",
+          "quote": "la Administración competente podrá disponer inmediatamente y sin tramitación ni indemnización previa, del dominio público ocupado y de las obras e instalaciones concedidas"
+        }
+      ]
+    },
+    {
+      "pregunta": "Según el artículo 110, ¿cuál de las siguientes competencias corresponde a la Administración del Estado?",
+      "opciones": [
+        "La titularidad exclusiva de todos los puertos autonómicos",
+        "La emisión de licencias de obras urbanísticas locales",
+        "El deslinde de los bienes de dominio público marítimo-terrestre",
+        "La aprobación de los planes generales de ordenación urbana municipales"
+      ],
+      "correcta": 2,
+      "explicacion": "Corresponde a la Administración del Estado el deslinde de los bienes de dominio público marítimo-terrestre.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a110",
+          "quote": "Corresponde a la Administración del Estado, en los términos establecidos en la presente Ley: a) El deslinde de los bienes de dominio público marítimo-terrestre"
+        }
+      ]
+    },
+    {
+      "pregunta": "Las obras públicas calificadas legalmente como de interés general y competencia del Estado:",
+      "opciones": [
+        "Requieren la aprobación definitiva del pleno municipal",
+        "Pueden ser suspendidas por los Ayuntamientos en todo momento",
+        "Están sometidas a licencia municipal ordinaria",
+        "No estarán sometidas a licencia o cualquier otro acto de control por parte de las Administraciones locales"
+      ],
+      "correcta": 3,
+      "explicacion": "Las obras públicas de interés general no estarán sometidas a licencia o cualquier otro acto de control por parte de las Administraciones locales.",
+      "citas": [
+        {
+          "ancla": "BOE-A-1988-18762#a111",
+          "quote": "Las obras públicas de interés general citadas en el apartado 1 de este artículo no estarán sometidas a licencia o cualquier otro acto de control por parte de las Administraciones locales"
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "pregunta con sin cita válida: Entre las competencias municipales previstas en la Ley de Costas se encuentra:"
+  ]
+}

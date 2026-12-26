@@ -11,17 +11,21 @@
    `R2_BUCKET`. Claude no puede verlos ni copiarlos por ti.
 3. Ya hecho: clave de Gemini y claves de R2 en `.env`; bucket `boje-agent-pages` con acceso público;
    botón de donar arriba a la derecha en todas las páginas.
+4. **Bases de Cortes de la Frontera y Mijas:** descargar los PDF de https://www.bopmalaga.es/ y
+   dejarlos en `backend/tests/fixtures/`: BOP n.º 225 (23-11-2026, Cortes), n.º 135 (15-7-2026,
+   Mijas) y n.º 144 (28-7-2026, rectificación de Mijas). La web prohíbe el acceso automático.
 
 ## Para la próxima sesión (Claude)
 
 0. **Oposiciones:** fases 1 y 2 en marcha (diseño en `docs/superpowers/specs/`, proceso en
    `data/plantillas/oposicion.md`). Pendiente:
-   - Material de los temas específicos de Marina Civil (50 previstos): lo genera la tarea diaria
+   - Material de los temas específicos de Marina Civil (43 por hacer de 50): lo genera la tarea diaria
      `.github/workflows/material.yml` en la rama `material-pendiente`, cuando exista el secreto
      `GEMINI_API_KEY`. Leer preguntas y explicaciones, corregir o borrar en esa rama y fusionar.
      Si se edita algo, `boeclaro actualizar-material` antes del commit.
-   - Fase 3: leer las bases del BOP de Málaga (Cortes de la Frontera y Mijas). Antes, comprobar
-     robots.txt y condiciones de uso.
+   - Tema 2-23: acotar sus artículos en `data/normas.yaml` (pide una disposición adicional).
+   - Fase 3 (bases de Cortes de la Frontera y Mijas): el BOP de Málaga prohíbe el acceso automático,
+     así que depende de los PDF que descargue el usuario (punto 4 de arriba).
 1. **Tarea diaria** (GitHub Actions, gratis): `crawl --match` de lo prioritario (p. ej. «malaga»)
    → `summarize` con Gemini → `export-web` → `upload-pages` → commit y push (Cloudflare despliega).
    - Necesita los secretos del punto 2 de arriba. El almacén (`data/store`) no está en el repo:

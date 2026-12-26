@@ -1,0 +1,510 @@
+{
+  "clave": "tema-39723d9a13ab",
+  "enunciado": "Ley 14/2014, de 24 de julio, de Navegación Marítima (3): Título IV. De los contratos de utilización del buque. Título V. De los contratos auxiliares de la navegación. Título VI. De los accidentes de la navegación.",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "tema-v1",
+  "created_at": "2026-12-26T15:53:34.452801Z",
+  "parcial": false,
+  "pendiente_revision": false,
+  "normas": [
+    {
+      "id": "BOE-A-2014-7877",
+      "titulo": "Ley 14/2014, de 24 de julio, de Navegación Marítima.",
+      "articulos": "188-391",
+      "versiones": {
+        "a188": "20140925",
+        "a189": "20140925",
+        "a190": "20140925",
+        "a191": "20140925",
+        "a192": "20140925",
+        "a193": "20140925",
+        "a194": "20140925",
+        "a195": "20140925",
+        "a196": "20140925",
+        "a197": "20140925",
+        "a198": "20140925",
+        "a199": "20140925",
+        "a200": "20140925",
+        "a201": "20140925",
+        "a202": "20140925",
+        "a203": "20140925",
+        "a204": "20140925",
+        "a205": "20140925",
+        "a206": "20140925",
+        "a207": "20140925",
+        "a208": "20140925",
+        "a209": "20140925",
+        "a210": "20140925",
+        "a211": "20140925",
+        "a212": "20140925",
+        "a213": "20140925",
+        "a214": "20140925",
+        "a215": "20140925",
+        "a216": "20140925",
+        "a217": "20140925",
+        "a218": "20140925",
+        "a219": "20140925",
+        "a220": "20140925",
+        "a221": "20140925",
+        "a222": "20140925",
+        "a223": "20140925",
+        "a224": "20140925",
+        "a225": "20140925",
+        "a226": "20140925",
+        "a227": "20140925",
+        "a228": "20140925",
+        "a229": "20140925",
+        "a230": "20140925",
+        "a231": "20140925",
+        "a232": "20140925",
+        "a233": "20140925",
+        "a234": "20140925",
+        "a235": "20140925",
+        "a236": "20140925",
+        "a237": "20140925",
+        "a238": "20140925",
+        "a239": "20140925",
+        "a240": "20140925",
+        "a241": "20140925",
+        "a242": "20140925",
+        "a243": "20140925",
+        "a244": "20140925",
+        "a245": "20140925",
+        "a246": "20140925",
+        "a247": "20140925",
+        "a248": "20140925",
+        "a249": "20140925",
+        "a250": "20140925",
+        "a251": "20140925",
+        "a252": "20140925",
+        "a253": "20140925",
+        "a254": "20140925",
+        "a255": "20140925",
+        "a256": "20140925",
+        "a257": "20140925",
+        "a258": "20140925",
+        "a259": "20140925",
+        "a260": "20140925",
+        "a261": "20140925",
+        "a262": "20140925",
+        "a263": "20140925",
+        "a264": "20140925",
+        "a265": "20140925",
+        "a266": "20140925",
+        "a267": "20140925",
+        "a268": "20140925",
+        "a269": "20140925",
+        "a270": "20140925",
+        "a271": "20140925",
+        "a272": "20140925",
+        "a273": "20140925",
+        "a274": "20140925",
+        "a275": "20140925",
+        "a276": "20140925",
+        "a277": "20140925",
+        "a278": "20140925",
+        "a279": "20140925",
+        "a280": "20140925",
+        "a281": "20140925",
+        "a282": "20140925",
+        "a283": "20140925",
+        "a284": "20140925",
+        "a285": "20140925",
+        "a286": "20140925",
+        "a287": "20140925",
+        "a288": "20140925",
+        "a289": "20140925",
+        "a290": "20140925",
+        "a291": "20140925",
+        "a292": "20140925",
+        "a293": "20140925",
+        "a294": "20140925",
+        "a295": "20140925",
+        "a296": "20140925",
+        "a297": "20140925",
+        "a298": "20140925",
+        "a299": "20140925",
+        "a300": "20140925",
+        "a301": "20140925",
+        "a302": "20140925",
+        "a303": "20140925",
+        "a304": "20140925",
+        "a305": "20140925",
+        "a306": "20140925",
+        "a307": "20140925",
+        "a308": "20140925",
+        "a309": "20140925",
+        "a310": "20140925",
+        "a311": "20140925",
+        "a312": "20140925",
+        "a313": "20140925",
+        "a314": "20140925",
+        "a315": "20140925",
+        "a316": "20140925",
+        "a317": "20140925",
+        "a318": "20140925",
+        "a319": "20140925",
+        "a320": "20140925",
+        "a321": "20140925",
+        "a322": "20140925",
+        "a323": "20140925",
+        "a324": "20140925",
+        "a325": "20140925",
+        "a326": "20140925",
+        "a327": "20140925",
+        "a328": "20140925",
+        "a329": "20140925",
+        "a330": "20140925",
+        "a331": "20140925",
+        "a332": "20140925",
+        "a333": "20140925",
+        "a334": "20140925",
+        "a335": "20140925",
+        "a336": "20140925",
+        "a337": "20140925",
+        "a338": "20140925",
+        "a339": "20140925",
+        "a340": "20140925",
+        "a341": "20140925",
+        "a342": "20140925",
+        "a343": "20140925",
+        "a344": "20140925",
+        "a345": "20140925",
+        "a346": "20140925",
+        "a347": "20140925",
+        "a348": "20140925",
+        "a349": "20140925",
+        "a350": "20140925",
+        "a351": "20140925",
+        "a352": "20140925",
+        "a353": "20140925",
+        "a354": "20140925",
+        "a355": "20140925",
+        "a356": "20140925",
+        "a357": "20140925",
+        "a358": "20140925",
+        "a359": "20140925",
+        "a360": "20140925",
+        "a361": "20140925",
+        "a362": "20140925",
+        "a363": "20140925",
+        "a364": "20140925",
+        "a365": "20140925",
+        "a366": "20140925",
+        "a367": "20140925",
+        "a368": "20140925",
+        "a369": "20140925",
+        "a370": "20140925",
+        "a371": "20140925",
+        "a372": "20140925",
+        "a373": "20140925",
+        "a374": "20140925",
+        "a375": "20140925",
+        "a376": "20140925",
+        "a377": "20140925",
+        "a378": "20140925",
+        "a379": "20140925",
+        "a380": "20140925",
+        "a381": "20140925",
+        "a382": "20140925",
+        "a383": "20140925",
+        "a384": "20140925",
+        "a385": "20140925",
+        "a386": "20140925",
+        "a387": "20140925",
+        "a388": "20140925",
+        "a389": "20140925",
+        "a390": "20140925",
+        "a391": "20140925"
+      }
+    }
+  ],
+  "esquema": [
+    {
+      "titulo": "Concepto y forma del contrato de arrendamiento de buque",
+      "texto": "Por el contrato de arrendamiento de buque el arrendador se obliga, a cambio de un precio cierto, a entregar un buque determinado al arrendatario para que éste lo use temporalmente conforme a lo pactado o, en su defecto, según su naturaleza y características. El contrato constará por escrito y, para que pueda ser opuesto a terceros de buena fe, deberá figurar inscrito en el Registro de Bienes Muebles.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a188",
+          "quote": "Por el contrato de arrendamiento de buque el arrendador se obliga, a cambio de un precio cierto, a entregar un buque determinado"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a189",
+          "quote": "El contrato de arrendamiento de buque constará por escrito."
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a190",
+          "quote": "Para que pueda ser opuesto a terceros de buena fe, el contrato de arrendamiento del buque deberá figurar inscrito en el Registro de Bienes Muebles."
+        }
+      ]
+    },
+    {
+      "titulo": "Concepto y modalidades del fletamento",
+      "texto": "Por el contrato de transporte marítimo de mercancías, también denominado fletamento, se obliga el porteador, a cambio del pago de un flete, a transportar por mar mercancías y entregarlas al destinatario en el puerto o lugar de destino. Cuando el fletamento se refiera a toda o parte de la cabida del buque podrá concertarse por tiempo o por viaje.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a203",
+          "quote": "Por el contrato de transporte marítimo de mercancías, también denominado fletamento, se obliga el porteador, a cambio del pago de un flete"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a204",
+          "quote": "Cuando el fletamento se refiera a toda o parte de la cabida del buque podrá concertarse por tiempo o por viaje."
+        }
+      ]
+    },
+    {
+      "titulo": "El conocimiento de embarque",
+      "texto": "Una vez que las mercancías estén a bordo del buque, el porteador, el capitán o el agente del porteador deberán entregar al cargador un conocimiento de embarque, que documente el derecho a la restitución de esas mercancías en el puerto de destino. Los conocimientos de embarque pueden ser al portador, a la orden o nominativos.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a246",
+          "quote": "el porteador, el capitán o el agente del porteador deberán entregar al cargador un conocimiento de embarque"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a250",
+          "quote": "Los conocimientos de embarque pueden ser al portador, a la orden o nominativos."
+        }
+      ]
+    },
+    {
+      "titulo": "Contrato de pasaje marítimo y billete",
+      "texto": "Por el contrato de pasaje marítimo el porteador se obliga, a cambio del pago de un precio, a transportar por mar a una persona y, en su caso, su equipaje. El porteador extenderá inexcusablemente el billete de pasaje, que contendrá las menciones legalmente previstas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a287",
+          "quote": "Por el contrato de pasaje marítimo el porteador se obliga, a cambio del pago de un precio, a transportar por mar a una persona"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a288",
+          "quote": "El porteador extenderá inexcusablemente el billete de pasaje, que contendrá, al menos, las siguientes menciones"
+        }
+      ]
+    },
+    {
+      "titulo": "Contrato de remolque",
+      "texto": "Por el contrato de remolque el armador de un buque se obliga, a cambio de un precio, a realizar con él la maniobra necesaria para el desplazamiento de otro buque, embarcación o artefacto naval, o bien a prestar su colaboración para las maniobras del buque remolcado o, en su caso, el acompañamiento o puesta a disposición del buque.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a301",
+          "quote": "Por el contrato de remolque el armador de un buque se obliga, a cambio de un precio, a realizar con él la maniobra necesaria"
+        }
+      ]
+    },
+    {
+      "titulo": "Contratos auxiliares de la navegación: gestión naval y consignación",
+      "texto": "Por el contrato de gestión naval una persona se compromete, a cambio de una remuneración, a gestionar, por cuenta y en nombre del armador, todos o alguno de los aspectos implicados en la explotación del buque. Por su parte, se entiende por consignatario a la persona que por cuenta del armador o del naviero se ocupa de las gestiones materiales y jurídicas necesarias para el despacho y demás atenciones al buque en puerto.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a314",
+          "quote": "Por el contrato de gestión naval una persona se compromete, a cambio de una remuneración, a gestionar, por cuenta y en nombre del armador"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a319",
+          "quote": "Se entiende por consignatario a la persona que por cuenta del armador o del naviero se ocupa de las gestiones materiales y jurídicas"
+        }
+      ]
+    },
+    {
+      "titulo": "Accidentes de la navegación: El abordaje",
+      "texto": "Se entiende por abordaje el choque en el que intervengan buques, embarcaciones o artefactos navales, del que resulten daños para alguno de ellos o para las personas o las cosas. Los daños que un buque cause a otro sin contacto como consecuencia de una maniobra incorrecta también se regularán por estas normas.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a339",
+          "quote": "Se entiende por abordaje el choque en el que intervengan buques, embarcaciones o artefactos navales, del que resulten daños"
+        }
+      ]
+    },
+    {
+      "titulo": "Avería gruesa",
+      "texto": "Existe acto de avería gruesa cuando, intencionada y razonablemente, se causa un daño o gasto extraordinario para la salvación común de los bienes comprometidos en un viaje marítimo con ocasión de estar todos ellos amenazados por un peligro.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a347",
+          "quote": "Existe acto de avería gruesa cuando, intencionada y razonablemente, se causa un daño o gasto extraordinario para la salvación común"
+        }
+      ]
+    },
+    {
+      "titulo": "Salvamento marítimo",
+      "texto": "Se considera salvamento todo acto emprendido para auxiliar o asistir a un buque, embarcación o artefacto naval, o para salvaguardar o recuperar cualesquiera otros bienes que se encuentren en peligro en cualesquiera aguas navegables.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a358",
+          "quote": "Se considera salvamento todo acto emprendido para auxiliar o asistir a un buque, embarcación o artefacto naval"
+        }
+      ]
+    },
+    {
+      "titulo": "Responsabilidad civil por daños por contaminación",
+      "texto": "Se regirá por este capítulo la responsabilidad civil derivada de daños por contaminación sufridos en las costas y los espacios marítimos españoles, que proceda de buques, embarcaciones, artefactos navales y plataformas fijas. Estará obligado a indemnizar el armador del buque o el titular del uso o explotación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a384",
+          "quote": "Se regirá por lo dispuesto en este capítulo la responsabilidad civil derivada de daños por contaminación sufridos en las costas"
+        },
+        {
+          "ancla": "BOE-A-2014-7877#a385",
+          "quote": "Estará obligado a indemnizar los daños por contaminación el armador del buque o el titular del uso o explotación"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "pregunta": "Para que el contrato de arrendamiento de buque pueda ser opuesto a terceros de buena fe, ¿qué requisito debe cumplir?",
+      "opciones": [
+        "Debe figurar inscrito en el Registro de Bienes Muebles.",
+        "Debe publicarse en el Boletín Oficial del Estado.",
+        "Debe ser notificado a la Capitanía Marítima.",
+        "Debe constar en escritura pública ante notario."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 190 establece que para que el contrato de arrendamiento del buque pueda ser opuesto a terceros de buena fe, deberá figurar inscrito en el Registro de Bienes Muebles.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a190",
+          "quote": "Para que pueda ser opuesto a terceros de buena fe, el contrato de arrendamiento del buque deberá figurar inscrito en el Registro de Bienes Muebles."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo de prescripción de las acciones derivadas del contrato de arrendamiento de buque?",
+      "opciones": [
+        "Dos años.",
+        "Seis meses.",
+        "Un año.",
+        "Cinco años."
+      ],
+      "correcta": 2,
+      "explicacion": "Según el artículo 202, las acciones derivadas del contrato de arrendamiento de buque prescriben en el plazo de un año.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a202",
+          "quote": "Las acciones derivadas del contrato de arrendamiento de buque prescriben en el plazo de un año"
+        }
+      ]
+    },
+    {
+      "pregunta": "En el fletamento por tiempo, ¿quién asume la gestión comercial del buque y, salvo pacto en otro sentido, los gastos variables de explotación?",
+      "opciones": [
+        "El porteador.",
+        "El capitán del buque.",
+        "El consignatario.",
+        "El fletador."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 204.2 dispone que el fletador por tiempo asume la gestión comercial del buque y, salvo pacto en otro sentido, serán de su cuenta todos los gastos variables de explotación.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a204",
+          "quote": "El fletador por tiempo asume la gestión comercial del buque y, salvo pacto en otro sentido, serán de su cuenta todos los gastos variables de explotación."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se transmiten los conocimientos de embarque emitidos a la orden?",
+      "opciones": [
+        "Mediante inscripción registral.",
+        "Mediante cesión según las normas de créditos no endosables.",
+        "Mediante su simple entrega física.",
+        "Mediante su endoso."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 250.2 establece que los emitidos a la orden se transmitirán mediante su endoso.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a250",
+          "quote": "los emitidos a la orden mediante su endoso y los nominativos mediante cesión"
+        }
+      ]
+    },
+    {
+      "pregunta": "En relación con el contrato de pasaje, ¿cuándo se extingue si el pasajero no embarca en la fecha fijada?",
+      "opciones": [
+        "Queda extinguido haciendo suyo el porteador el precio del pasaje, salvo excepciones por muerte o enfermedad notificadas o sustitución.",
+        "Se extingue aplicando una penalización del 10% al pasajero.",
+        "No se extingue nunca y queda abierto para el siguiente viaje.",
+        "Se extingue siempre devolviendo el porteador el 50% del importe."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 297 a) determina la extinción cuando el pasajero no embarcase en la fecha fijada, haciendo suyo el porteador el precio, salvo causa de muerte o enfermedad o sustitución.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a297",
+          "quote": "Cuando el pasajero no embarcase en la fecha fijada, en cuyo caso el porteador hará suyo el precio del pasaje, salvo que la causa... sea la muerte o enfermedad"
+        }
+      ]
+    },
+    {
+      "pregunta": "En el contrato de remolque transporte donde el remolcador se compromete al desplazamiento del artefacto y los elementos han sido entregados al remolcador:",
+      "opciones": [
+        "Se entiende que este asume la custodia de ellos, con la consiguiente responsabilidad.",
+        "La custodia corresponde al consignatario del puerto de salida.",
+        "Ninguno de los dos asume la custodia.",
+        "La custodia recae exclusivamente sobre el capitán del buque remolcado."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 302.2 establece que en los casos en que los elementos remolcados hayan sido entregados al remolcador se entenderá que este asume la custodia de ellos, con la consiguiente responsabilidad.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a302",
+          "quote": "En los casos en que los elementos remolcados hayan sido entregados al remolcador se entenderá que este asume la custodia de ellos, con la consiguiente responsabilidad."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el plazo de prescripción de las acciones nacidas del contrato de remolque?",
+      "opciones": [
+        "Tres meses.",
+        "Seis meses.",
+        "Tres años.",
+        "Un año."
+      ],
+      "correcta": 3,
+      "explicacion": "El artículo 306 señala expresamente que las acciones nacidas del contrato de remolque prescriben en el plazo de un año.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a306",
+          "quote": "Las acciones nacidas del contrato de remolque prescriben en el plazo de un año."
+        }
+      ]
+    },
+    {
+      "pregunta": "En caso de abordaje causado por culpa compartida entre dos buques donde no pueda establecerse el grado de culpa o las faltas sean equivalentes:",
+      "opciones": [
+        "La responsabilidad se atribuirá a ambos armadores a partes iguales.",
+        "Se presume la culpa exclusiva del buque mayor.",
+        "Ninguno de los armadores indemniza al otro.",
+        "Se reparte el 70% para el buque embestidor y el 30% para el embestido."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 341.2 dispone que cuando no pueda establecerse el grado de culpa o las faltas resulten equivalentes, la responsabilidad se atribuirá a ambos armadores a partes iguales.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a341",
+          "quote": "cuando no pueda establecerse el grado de culpa debido a las circunstancias del hecho, o cuando las faltas cometidas resulten equivalentes, la responsabilidad se atribuirá a ambos armadores a partes iguales."
+        }
+      ]
+    },
+    {
+      "pregunta": "En relación con la avería gruesa, ¿cuándo prescribe el derecho para exigir la contribución a la misma?",
+      "opciones": [
+        "Al año de terminar el viaje en el que tuvo lugar, entendiéndose para cada partida de mercancías al ser descargadas definitivamente.",
+        "A los seis meses de terminar el viaje.",
+        "A los dos años desde la emisión de la liquidación.",
+        "A los tres años desde el inicio del viaje."
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 355 establece que el derecho para exigir la contribución a la avería gruesa prescribe al año de terminar el viaje, entendiéndose para cada partida en el momento de su descarga definitiva.",
+      "citas": [
+        {
+          "ancla": "BOE-A-2014-7877#a355",
+          "quote": "El derecho para exigir la contribución a la avería gruesa prescribe al año de terminar el viaje en el que esta tuvo lugar, entendiéndose que para cada partida de mercancías termina en el momento de su descarga definitiva."
+        }
+      ]
+    }
+  ],
+  "descartes": [
+    "pregunta con sin cita válida: Durante la ejecución del practicaje, ¿cómo afecta la presencia del práctico a bordo a la autoridad del capitán?"
+  ]
+}
